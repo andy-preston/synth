@@ -6,14 +6,14 @@
 
 CC	=	gcc
 CXX	=	g++
-CFLAGS	=       @CFLAGS@ @FLTK_CFLAGS@
-CXXFLAGS=       @CXXFLAGS@ @FLTK_CXXFLAGS@
-INCPATH	=	-I../../../ -I/usr/X11R6/include
+CFLAGS	=       @CFLAGS@
+CXXFLAGS=       @CXXFLAGS@
+INCPATH	=	-I../../../
 LINK	=	g++ -shared
 LFLAGS	=
-LIBS	=   @FLTK_LIBS@ @LRDFLIBS@
+LIBS	=   @LRDFLIBS@
 MOC     = moc
-UIC	=	
+UIC	=
 
 TAR	=	tar -cf
 GZIP	=	gzip -9f

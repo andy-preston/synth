@@ -44,55 +44,28 @@ SpiralPlugins = $(libdir)/SpiralPlugins
 
 HEADERS =	SpiralSynthModular.h \
 		GraphSort.h \
-		SettingsWindow.h \
 		SpiralSynthPluginLocation.h \
-                GUI/Widgets/SpiralGUI.H \
-		GUI/Widgets/Fl_DeviceGUI.h \
-		GUI/Widgets/Fl_CommentGUI.h \
-		GUI/Widgets/Fl_DragBar.H \
-		GUI/Widgets/Fl_Canvas.h \
-		GUI/Widgets/PawfalYesNo.h \
-		GUI/Widgets/PawfalInput.h \
 		SpiralSound/SpiralInfo.h \
 		SpiralSound/Sample.h \
 		SpiralSound/PluginManager.h \
 		SpiralSound/ChannelHandler.h \
-		SpiralSound/Plugins/SpiralPlugin.h \
-		SpiralSound/Plugins/SpiralPluginGUI.h
+		SpiralSound/Plugins/SpiralPlugin.h
 SOURCES =	main.cpp \
 		SpiralSynthModular.C \
 		GraphSort.C \
-		SettingsWindow.C \
-                GUI/Widgets/SpiralGUI.C \
-		GUI/Widgets/Fl_DeviceGUI.C \
-		GUI/Widgets/Fl_CommentGUI.C \
-		GUI/Widgets/Fl_DragBar.cxx \
-		GUI/Widgets/Fl_Canvas.C \
-		GUI/Widgets/PawfalYesNo.C \
-		GUI/Widgets/PawfalInput.C \
 		SpiralSound/SpiralInfo.C \
 		SpiralSound/Sample.C \
 		SpiralSound/PluginManager.C \
 		SpiralSound/ChannelHandler.C \
-		SpiralSound/Plugins/SpiralPlugin.C \
-		SpiralSound/Plugins/SpiralPluginGUI.C
+		SpiralSound/Plugins/SpiralPlugin.C
 OBJECTS =	main.o \
 		SpiralSynthModular.o \
 		GraphSort.o \
-		SettingsWindow.o \
-                GUI/Widgets/SpiralGUI.o \
-		GUI/Widgets/Fl_DeviceGUI.o \
-		GUI/Widgets/Fl_CommentGUI.o \
-		GUI/Widgets/Fl_DragBar.o \
-		GUI/Widgets/Fl_Canvas.o \
-		GUI/Widgets/PawfalYesNo.o \
-		GUI/Widgets/PawfalInput.o \
 		SpiralSound/SpiralInfo.o \
 		SpiralSound/Sample.o \
 		SpiralSound/PluginManager.o \
 		SpiralSound/ChannelHandler.o \
-		SpiralSound/Plugins/SpiralPlugin.o \
-		SpiralSound/Plugins/SpiralPluginGUI.o
+		SpiralSound/Plugins/SpiralPlugin.o
 INTERFACES =
 UICDECLS =
 UICIMPLS =
@@ -179,19 +152,6 @@ main.o : 	main.cpp \
 SpiralSynthModular.o: SpiralSynthModular.C \
 		SpiralSynthModular.h \
 		SpiralSound/SpiralInfo.h \
-		SettingsWindow.h \
-		GUI/SSM.xpm \
-		GUI/load.xpm \
-		GUI/save.xpm \
-		GUI/new.xpm \
-		GUI/options.xpm \
-		GUI/comment.xpm \
-                GUI/Widgets/SpiralGUI.H \
-                GUI/Widgets/Fl_DeviceGUI.h \
-		GUI/Widgets/Fl_CommentGUI.h \
-		GUI/Widgets/Fl_Canvas.h \
-		GUI/Widgets/PawfalYesNo.h \
-		GUI/Widgets/PawfalInput.h \
 		SpiralSound/PluginManager.h \
 		SpiralSound/Plugins/SpiralPlugin.h
 
@@ -200,38 +160,6 @@ GraphSort.o: GraphSort.C \
 
 SpiralSound/ChannelHandler.o: SpiralSound/ChannelHandler.C \
 		SpiralSound/ChannelHandler.h
-
-GUI/Widgets/Fl_DeviceGUI.o: GUI/Widgets/Fl_DeviceGUI.C \
-                GUI/Widgets/SpiralGUI.H \
-		GUI/Widgets/Fl_DeviceGUI.h \
-		GUI/Widgets/Fl_DragBar.H \
-		GUI/Widgets/Fl_Canvas.h \
-		GraphSort.h \
-		SpiralSound/SpiralInfo.h
-
-GUI/Widgets/Fl_CommentGUI.o: GUI/Widgets/Fl_CommentGUI.C \
-                GUI/Widgets/SpiralGUI.H \
-		GUI/Widgets/Fl_CommentGUI.h \
-		GUI/Widgets/Fl_DeviceGUI.h \
-		GUI/Widgets/Fl_DragBar.H \
-		SpiralSound/SpiralInfo.h
-
-GUI/Widgets/Fl_DragBar.o: GUI/Widgets/Fl_DragBar.cxx \
-		GUI/Widgets/Fl_DragBar.H
-
-GUI/Widgets/Fl_Canvas.o: GUI/Widgets/Fl_Canvas.C \
-		GUI/Widgets/Fl_Canvas.h \
-                GUI/Widgets/SpiralGUI.H \
-		GUI/Widgets/Fl_DeviceGUI.h \
-		GUI/Widgets/Fl_DragBar.H \
-		GraphSort.h \
-		SpiralSound/SpiralInfo.h
-
-GUI/Widgets/PawfalInput.o: GUI/Widgets/PawfalInput.C \
-		GUI/Widgets/PawfalInput.h
-
-GUI/Widgets/PawfalYesNo.o: GUI/Widgets/PawfalYesNo.C \
-		GUI/Widgets/PawfalYesNo.h
 
 SpiralSound/SpiralInfo.o: SpiralSound/SpiralInfo.C \
 		SpiralSynthPluginLocation.h \
@@ -248,30 +176,9 @@ SpiralSound/Plugins/SpiralPlugin.o: SpiralSound/Plugins/SpiralPlugin.C \
 		SpiralSound/SpiralInfo.h \
 		SpiralSound/Sample.h
 
-SpiralSound/Plugins/SpiralPluginGUI.o: SpiralSound/Plugins/SpiralPluginGUI.C \
-		SpiralSound/Plugins/SpiralPluginGUI.h \
-		SpiralSound/Plugins/SpiralPlugin.h \
-		SpiralSound/Sample.h \
-		SpiralSound/SpiralInfo.h \
-		SpiralSound/Sample.h
-
 SpiralSound/PluginManager.o: SpiralSound/PluginManager.C \
 		SpiralSound/PluginManager.h \
 		SpiralSound/Sample.h \
 		SpiralSound/SpiralInfo.h \
 		SpiralSound/Sample.h \
 		SpiralSound/Plugins/SpiralPlugin.h
-
-SettingsWindow.o: SettingsWindow.C \
-		SettingsWindow.h \
-		SpiralSynthModular.h \
-		GraphSort.h \
-		SpiralSound/SpiralInfo.h \
-		SpiralSound/Sample.h \
-		SpiralSound/Plugins/SpiralPlugin.h \
-                GUI/Widgets/SpiralGUI.H \
-		GUI/Widgets/Fl_DeviceGUI.h \
-		GUI/Widgets/Fl_DragBar.H \
-		GUI/Widgets/Fl_CommentGUI.h \
-		GUI/Widgets/Fl_Canvas.h \
-		GUI/options.xpm

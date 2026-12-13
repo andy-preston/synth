@@ -19,33 +19,16 @@
 #ifndef SPIRALSYNTHMODULAR
 #define SPIRALSYNTHMODULAR
 
-#include <FL/Fl.H>
-#include <FL/x.H>
-#include <FL/Fl_Double_Window.H>
-#include <FL/Fl_Group.H>
-#include <FL/Fl_Box.H>
-#include <FL/Fl_Button.H>
-#include <FL/Fl_Pixmap.H>
-#include <FL/Fl_Scroll.H>
-#include <FL/Fl_Pack.H>
-#include <FL/Fl_Tile.H>
-#include <FL/Fl_Tabs.H>
 #include <sstream>
 #include <iostream>
 #include <map>
-#include "GUI/Widgets/Fl_DeviceGUI.h"
-#include "GUI/Widgets/Fl_CommentGUI.h"
-#include "GUI/Widgets/Fl_Canvas.h"
 #include "SpiralSound/Plugins/SpiralPlugin.h"
 #include "SpiralSound/ChannelHandler.h"
-#include "SettingsWindow.h"
 
 const static string VER_STRING = "0.2.2";
 
 typedef Fl_Double_Window SpiralWindowType;
 // typedef Fl_Window SpiralWindowType;
-
-class SettingsWindow;
 
 class DeviceWin
 {
@@ -61,7 +44,7 @@ public:
 class Fl_ToolButton : public Fl_Button
 {
 public:
-	Fl_ToolButton(int x, int y, int w, int h, const char *n=NULL) : 
+	Fl_ToolButton(int x, int y, int w, int h, const char *n=NULL) :
 		Fl_Button(x,y,w,h,n) {}
 	virtual void draw() { draw_label(); }
 };
@@ -135,12 +118,6 @@ private:
 	Fl_Scroll	*m_CanvasScroll;
 
 	map<string,Fl_Pack*> m_PluginGroupMap;
-
-	SettingsWindow  *m_SettingsWindow;
-
-	SpiralWindowType* m_TopWindow;
-
-	vector<Fl_Button*> m_DeviceVec;
 
 	ChannelHandler m_CH; // used for threadsafe communication
 	bool m_PauseAudio;

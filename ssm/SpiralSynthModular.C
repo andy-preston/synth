@@ -119,7 +119,7 @@ void SynthModular::ClearUp()
 		if (i->second->m_Device)
 		{
 			if (i->second->m_Device->Kill());
-		}			
+		}
 		i->second->m_DeviceGUI->Clear();
 
 		if (i->second->m_DeviceGUI->GetPluginWindow())
@@ -150,7 +150,7 @@ void SynthModular::Update()
 	for(map<int,DeviceWin*>::iterator i=m_DeviceWinMap.begin();
 		i!=m_DeviceWinMap.end(); i++)
 	{
-		if (i->second->m_Device && i->second->m_Device->IsDead())			
+		if (i->second->m_Device && i->second->m_Device->IsDead())
 		{
 			//Delete Device
 			delete i->second->m_Device;
@@ -216,14 +216,14 @@ void SynthModular::UpdatePluginGUIs()
 		if (i->second->m_DeviceGUI && i->second->m_DeviceGUI->Killed())
 		{
 			bool erase = true;
-			
+
 			//Stop processing of audio if any
 			if (i->second->m_Device)
 			{
 				if (i->second->m_Device->Kill());
 				erase = false;
-			}			
-	
+			}
+
 			//Clear GUI Device
 			i->second->m_DeviceGUI->Clear();
 
@@ -372,9 +372,6 @@ SpiralWindowType *SynthModular::CreateWindow()
 	m_Canvas->SetUnconnectCallback((Fl_Callback*)cb_Unconnect);
 	m_Canvas->SetAddDeviceCallback((Fl_Callback*)cb_NewDeviceFromMenu);
 	m_CanvasScroll->add(m_Canvas);
-
-	m_SettingsWindow = new SettingsWindow;
-	m_SettingsWindow->RegisterApp(this);
 
 	return m_TopWindow;
 }
@@ -990,20 +987,6 @@ ostream &operator<<(ostream &s, SynthModular &o)
 
 //////////////////////////////////////////////////////////
 
-inline void SynthModular::cb_Close_i(Fl_Window* o, void* v)
-{
-	m_SettingsWindow->hide();
-	delete m_SettingsWindow;
-	m_TopWindow->hide();
-	delete m_TopWindow;
-	o->hide();
-}
-
-void SynthModular::cb_Close(Fl_Window* o, void* v)
-{((SynthModular*)(o->user_data()))->cb_Close_i(o,v);}
-
-//////////////////////////////////////////////////////////
-
 inline void SynthModular::cb_Load_i(Fl_Button* o, void* v)
 {
 	if (m_DeviceWinMap.size()>0 && !Pawfal_YesNo("Load - Lose changes to current patch?"))
@@ -1125,30 +1108,6 @@ void SynthModular::cb_GroupTab(Fl_Tabs* o, void* v)
 
 //////////////////////////////////////////////////////////
 
-inline void SynthModular::cb_Rload_i(Fl_Button* o, void* v)
-{
-	m_SettingsWindow->show();
-
-	/*PluginManager::Get()->UnloadAll();
-
-	m_ToolBox->remove(m_ToolPack);
-	delete m_ToolPack;
-
-	m_ToolPack = new Fl_Pack(5,20,TOOLBOX_WIDTH-10, TOOLBOX_HEIGHT-40,"");
-    m_ToolPack->type(FL_VERTICAL);
-	m_ToolPack->box(FL_NO_BOX);
-	m_ToolPack->color(SpiralInfo::GUICOL_Tool);
-    m_ToolPack->user_data((void*)(this));
-	m_ToolBox->add(m_ToolPack);
-	m_ToolBox->redraw();
-
-	LoadPlugins();*/
-}
-void SynthModular::cb_Rload(Fl_Button* o, void* v)
-{((SynthModular*)(o->parent()->user_data()))->cb_Rload_i(o,v);}
-
-//////////////////////////////////////////////////////////
-
 inline void SynthModular::cb_Connection_i(Fl_Canvas* o, void* v)
 {
 	CanvasWire *Wire;
@@ -1162,32 +1121,32 @@ inline void SynthModular::cb_Connection_i(Fl_Canvas* o, void* v)
 		SpiralInfo::Alert("Warning: Connection problem - can't find source "+string(num));
 		return;
 	}
-	
+
 	map<int,DeviceWin*>::iterator di=m_DeviceWinMap.find(Wire->InputID);
 	if (di==m_DeviceWinMap.end())
 	{
-		char num[32]; 
+		char num[32];
 		sprintf(num,"%d",Wire->InputID);
 		SpiralInfo::Alert("Warning: Connection problem - can't find destination "+string(num));
 		return;
 	}
 
 	Sample *sample=NULL;
-	
+
 	if (!si->second->m_Device->GetOutput(Wire->OutputPort,&sample))
-	{ 
-		char num[32]; 
+	{
+		char num[32];
 		sprintf(num,"%d,%d",Wire->OutputID,Wire->OutputPort);
 		SpiralInfo::Alert("Warning: Connection problem - can't find source output "+string(num));
-		return; 
+		return;
 	}
-	
+
 	if (!di->second->m_Device->SetInput(Wire->InputPort,(const Sample*)sample))
-	{ 
-		char num[32]; 
+	{
+		char num[32];
 		sprintf(num,"%d,%d",Wire->InputID,Wire->InputPort);
 		SpiralInfo::Alert("Warning: Connection problem - can't find source input "+string(num));
-		return;	
+		return;
 	}
 }
 void SynthModular::cb_Connection(Fl_Canvas* o, void* v)
@@ -1199,9 +1158,9 @@ inline void SynthModular::cb_Unconnect_i(Fl_Canvas* o, void* v)
 {
 	CanvasWire *Wire;
 	Wire=(CanvasWire*)v;
-	
+
 	//cerr<<Wire->InputID<<" "<<Wire->InputPort<<endl;
-	
+
 	map<int,DeviceWin*>::iterator di=m_DeviceWinMap.find(Wire->InputID);
 	if (di==m_DeviceWinMap.end())
 	{
@@ -1236,9 +1195,9 @@ void SynthModular::LoadPatch(const char *fn)
 {
     ifstream inf(fn);
 
-    if (inf) 
-	{	
-	    m_FilePath=fn;	
+    if (inf)
+	{
+	    m_FilePath=fn;
 
 		ClearUp();
 	    inf>>*this;
