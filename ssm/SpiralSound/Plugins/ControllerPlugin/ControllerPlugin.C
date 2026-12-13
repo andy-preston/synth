@@ -14,13 +14,10 @@
  *  You should have received a copy of the GNU General Public License
  *  along with this program; if not, write to the Free Software
  *  Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA 02111-1307, USA.
-*/ 
+*/
 
 #include <stdio.h>
 #include "ControllerPlugin.h"
-#include "ControllerPluginGUI.h"
-#include <FL/Fl_Button.h>
-#include "SpiralIcon.xpm"
 
 using namespace std;
 
@@ -28,11 +25,6 @@ extern "C" {
 SpiralPlugin* SpiralPlugin_CreateInstance()
 {
 	return new ControllerPlugin;
-}
-
-char** SpiralPlugin_GetIcon()
-{
-	return SpiralIcon_xpm;
 }
 
 int SpiralPlugin_GetID()
@@ -70,7 +62,7 @@ m_Num(4)
 		m_MaxVal[n]=1.0f;
 		m_Names[n]="Name";
 	}
-	
+
 	m_AudioCH->Register("Number",&m_GUIArgs.Number);
 	m_AudioCH->Register("Value",&m_GUIArgs.Value);
 	m_AudioCH->Register("Min",&m_GUIArgs.Min);
@@ -83,7 +75,7 @@ ControllerPlugin::~ControllerPlugin()
 }
 
 PluginInfo &ControllerPlugin::Initialise(const HostInfo *Host)
-{	
+{
 	return SpiralPlugin::Initialise(Host);
 }
 
@@ -99,7 +91,7 @@ void ControllerPlugin::Execute()
 	for(int c=0; c<m_Num; c++)
 	{
 		for (int n=0; n<m_HostInfo->BUFSIZE; n++)
-		{			
+		{
 			SetOutput(c,n,m_ChannelVal[c]);
 		}
 	}
@@ -153,12 +145,12 @@ void ControllerPlugin::SetNum(int n)
 		RemoveOutput();
 		m_PluginInfo.NumOutputs--;
 	}
-	
+
 	m_Num=n;
 	m_PluginInfo.NumOutputs=n;
 
 	// do the actual update
-	UpdatePluginInfoWithHost();	
+	UpdatePluginInfoWithHost();
 }
 
 // use with caution

@@ -18,9 +18,6 @@
 
 #include <stdio.h>
 #include "MixerPlugin.h"
-#include "MixerPluginGUI.h"
-#include <FL/Fl_Button.h>
-#include "SpiralIcon.xpm"
 
 using namespace std;
 
@@ -28,10 +25,6 @@ extern "C" {
 
     SpiralPlugin* SpiralPlugin_CreateInstance() {
         return new MixerPlugin;
-    }
-
-    char** SpiralPlugin_GetIcon() {
-        return SpiralIcon_xpm;
     }
 
     int SpiralPlugin_GetID() {

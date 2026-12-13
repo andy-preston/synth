@@ -126,39 +126,13 @@ install:
 		../../ChannelHandler.h \
 		../../Sample.h
 
-../SpiralPluginGUI.o: ../SpiralPluginGUI.C \
-		../SpiralPluginGUI.h \
-		../SpiralPlugin.h \
-		../../ChannelHandler.h \
-		../../../GUI/Widgets/SpiralGUI.H
-
-../Widgets/Fl_Knob.o: ../Widgets/Fl_Knob.cxx \
-		../Widgets/Fl_Knob.H
-
-../../../GUI/Widgets/SpiralGUI.o: ../../../GUI/Widgets/SpiralGUI.C \
-		../../../GUI/Widgets/SpiralGUI.H
-
 ../../Sample.o: ../../Sample.C \
 		../../Sample.h
 
 EnvFollowerPlugin.o: EnvFollowerPlugin.C \
 		EnvFollowerPlugin.h \
-		EnvFollowerPluginGUI.h \
 		../SpiralPlugin.h \
-		../SpiralPluginGUI.h \
-		../../Sample.h \
-		../Widgets/Fl_Knob.H \
-		../../../GUI/Widgets/SpiralGUI.H \
-		SpiralIcon.xpm
-
-EnvFollowerPluginGUI.o: EnvFollowerPluginGUI.C \
-		EnvFollowerPlugin.h \
-		EnvFollowerPluginGUI.h \
-		../SpiralPluginGUI.h \
-		../SpiralPlugin.h \
-		../../Sample.h \
-		../Widgets/Fl_Knob.H \
-		../../../GUI/Widgets/SpiralGUI.H
+		../../Sample.h
 
 ../../ChannelHandler.o: ../../ChannelHandler.C \
 		../../ChannelHandler.h

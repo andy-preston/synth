@@ -16,9 +16,6 @@
  *  Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA 02111-1307, USA.
 */
 #include "NoteSnapPlugin.h"
-#include "NoteSnapPluginGUI.h"
-#include <FL/Fl_Button.h>
-#include "SpiralIcon.xpm"
 #include "../../NoteTable.h"
 
 using namespace std;
@@ -27,11 +24,6 @@ extern "C" {
 SpiralPlugin* SpiralPlugin_CreateInstance()
 {
 	return new NoteSnapPlugin;
-}
-
-char** SpiralPlugin_GetIcon()
-{
-	return SpiralIcon_xpm;
 }
 
 int SpiralPlugin_GetID()
@@ -55,15 +47,15 @@ m_Out(0)
 	m_PluginInfo.Height=80;
 	m_PluginInfo.NumInputs=1;
 	m_PluginInfo.NumOutputs=2;
-	m_PluginInfo.PortTips.push_back("Input");	
+	m_PluginInfo.PortTips.push_back("Input");
 	m_PluginInfo.PortTips.push_back("Output");
 	m_PluginInfo.PortTips.push_back("Changed Trigger");
-	
+
 	for (int n=0; n<12; n++)
 	{
 		m_Filter[n]=true;
 	}
-	
+
 	m_AudioCH->Register("Note",&m_Note);
 }
 
@@ -72,7 +64,7 @@ NoteSnapPlugin::~NoteSnapPlugin()
 }
 
 PluginInfo &NoteSnapPlugin::Initialise(const HostInfo *Host)
-{	
+{
 	return SpiralPlugin::Initialise(Host);
 }
 
@@ -84,22 +76,22 @@ SpiralGUIType *NoteSnapPlugin::CreateGUI()
 }
 
 void NoteSnapPlugin::Execute()
-{	
+{
 	float Freq=0;
-	
+
 	for (int n=0; n<m_HostInfo->BUFSIZE; n++)
 	{
 		Freq=GetInputPitch(0,n);
-		
-		SetOutput(1,n,0);	
+
+		SetOutput(1,n,0);
 		if (Freq!=m_LastFreq) // if it's changed
 		{
 			for (int i=0; i<131; i++) // for every note
-			{			
+			{
 				if (m_Filter[(i+1)%12] && Freq>=NoteTable[i] && Freq<NoteTable[i+1])
-				{		
+				{
 					m_Out=NoteTable[i];
-					if (i!=m_LastNote) 
+					if (i!=m_LastNote)
 					{
 						SetOutput(1,n,1);
 						m_LastNote=i;
@@ -107,9 +99,9 @@ void NoteSnapPlugin::Execute()
 				}
 			}
 		}
-		
+
 		m_LastFreq=Freq;
-		SetOutputPitch(0,n,m_Out);		
+		SetOutputPitch(0,n,m_Out);
 	}
 }
 
@@ -124,8 +116,8 @@ void NoteSnapPlugin::ExecuteCommands()
 		}
 	}
 }
-	
-void NoteSnapPlugin::StreamOut(ostream &s) 
+
+void NoteSnapPlugin::StreamOut(ostream &s)
 {
 	s<<m_Version<<endl;
 	for (int n=0; n<12; n++)
@@ -135,7 +127,7 @@ void NoteSnapPlugin::StreamOut(ostream &s)
 
 }
 
-void NoteSnapPlugin::StreamIn(istream &s) 
+void NoteSnapPlugin::StreamIn(istream &s)
 {
 // Pre-version 1 - check for blank line
 	if (s.peek() == 10) {

@@ -8,12 +8,12 @@ SHELL = @SHELL@
 
 CC	=	gcc
 CXX	=	g++
-CFLAGS	=	@CFLAGS@ @FLTK_CFLAGS@
-CXXFLAGS=	@CXXFLAGS@ @FLTK_CXXFLAGS@
+CFLAGS	=	@CFLAGS@
+CXXFLAGS=	@CXXFLAGS@
 INCPATH	=
 LINK	=	g++
 LFLAGS	=
-LIBS	=   @FLTK_LIBS@ -lm -ldl -lpthread
+LIBS	=  -lm -ldl -lpthread
 MOC     = moc
 UIC	=
 

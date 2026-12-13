@@ -126,37 +126,13 @@ install:
 		../../ChannelHandler.h \
 		../../Sample.h
 
-../SpiralPluginGUI.o: ../SpiralPluginGUI.C \
-		../SpiralPluginGUI.h \
-		../SpiralPlugin.h \
-		../../ChannelHandler.h \
-		../../../GUI/Widgets/SpiralGUI.H
-
-../Widgets/Fl_Knob.o: ../Widgets/Fl_Knob.cxx \
-		../Widgets/Fl_Knob.H
-
-../../../GUI/Widgets/SpiralGUI.o: ../../../GUI/Widgets/SpiralGUI.C \
-		../../../GUI/Widgets/SpiralGUI.H
-
 ../../Sample.o: ../../Sample.C \
 		../../Sample.h
 
 RingModPlugin.o: RingModPlugin.C \
 		RingModPlugin.h \
-		RingModPluginGUI.h \
-		../SpiralPluginGUI.h \
 		../SpiralPlugin.h \
-		../../Sample.h \
-		SpiralIcon.xpm
-
-RingModPluginGUI.o: RingModPluginGUI.C \
-		RingModPluginGUI.h \
-		RingModPlugin.h \
-		../SpiralPluginGUI.h \
-		../SpiralPlugin.h \
-		../../Sample.h \
-		../../../GUI/Widgets/SpiralGUI.H \
-		../Widgets/Fl_Knob.H
+		../../Sample.h
 
 ../../ChannelHandler.o: ../../ChannelHandler.C \
 		../../ChannelHandler.h

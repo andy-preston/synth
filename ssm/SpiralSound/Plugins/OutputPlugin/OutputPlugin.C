@@ -14,7 +14,7 @@
  *  You should have received a copy of the GNU General Public License
  *  along with this program; if not, write to the Free Software
  *  Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA 02111-1307, USA.
-*/ 
+*/
 
 // for lrintf()
 #define	_ISOC9X_SOURCE	1
@@ -40,9 +40,6 @@
 #include <limits.h>
 
 #include "OutputPlugin.h"
-#include "OutputPluginGUI.h"
-#include <FL/fl_file_chooser.H>
-#include "SpiralIcon.xpm"
 
 using namespace std;
 
@@ -70,11 +67,6 @@ extern "C"
 SpiralPlugin* SpiralPlugin_CreateInstance()
 {
 	return new OutputPlugin;
-}
-
-char** SpiralPlugin_GetIcon()
-{	
-	return SpiralIcon_xpm;
 }
 
 int SpiralPlugin_GetID()
@@ -148,9 +140,9 @@ bool OutputPlugin::Kill()
 
 void OutputPlugin::Execute()
 {
-	if (m_IsDead) 
+	if (m_IsDead)
 		return;
-	
+
         if (m_Mode==NO_MODE && m_RefCount==1)
 	{
 		if (OSSOutput::Get()->OpenWrite())
@@ -172,7 +164,7 @@ void OutputPlugin::Execute()
 
 void OutputPlugin::ExecuteCommands()
 {
-	if (m_IsDead) 
+	if (m_IsDead)
 		return;
 
 	// Only Play() once per set of plugins
@@ -259,14 +251,14 @@ void OSSOutput::AllocateBuffer()
 	if (m_Buffer[0]==NULL)
 	{
 		m_BufSizeBytes=host->BUFSIZE*m_Channels*2;
-		
+
 		// initialise for stereo
 		m_Buffer[0] = (short*) calloc(m_BufSizeBytes/2,m_BufSizeBytes);
 		m_Buffer[1] = (short*) calloc(m_BufSizeBytes/2,m_BufSizeBytes);
 		m_InBuffer[0] = (short*) calloc(m_BufSizeBytes/2,m_BufSizeBytes);
 		m_InBuffer[1] = (short*) calloc(m_BufSizeBytes/2,m_BufSizeBytes);
 	}
-	
+
 	m_Wav.SetSamplerate(host->SAMPLERATE);
 }
 
@@ -275,7 +267,7 @@ void OSSOutput::DeallocateBuffer()
 	if (m_Buffer[0]!=NULL)
 	{
 		m_BufSizeBytes=0;
-		
+
 		// initialise for stereo
 		free(m_Buffer[0]);
 		free(m_Buffer[1]);
@@ -286,18 +278,18 @@ void OSSOutput::DeallocateBuffer()
 
 //////////////////////////////////////////////////////////////////////
 
-void OSSOutput::SendStereo(const Sample *ldata,const Sample *rdata) 
+void OSSOutput::SendStereo(const Sample *ldata,const Sample *rdata)
 {
 	if (m_Channels!=2) return;
-	
+
 	int on=0;
 	float t;
 	for (int n=0; n<host->BUFSIZE; n++)
 	{
 		if (m_IsDead) return;
 
-		// stereo channels - interleave	
-		if (ldata) 
+		// stereo channels - interleave
+		if (ldata)
 		{
 			t=(*ldata)[n]*m_Amp;
 			if (t>1) t=1;
@@ -305,14 +297,14 @@ void OSSOutput::SendStereo(const Sample *ldata,const Sample *rdata)
 			m_Buffer[m_WriteBufferNum][on]+=lrintf(t*SHRT_MAX);
 		}
 		on++;
-		
-		if (rdata) 
+
+		if (rdata)
 		{
 			t=(*rdata)[n]*m_Amp;
 			if (t>1) t=1;
 			if (t<-1) t=-1;
 			m_Buffer[m_WriteBufferNum][on]+=lrintf(t*SHRT_MAX);
-		}		
+		}
 		on++;
 	}
 }
@@ -322,20 +314,20 @@ void OSSOutput::SendStereo(const Sample *ldata,const Sample *rdata)
 void OSSOutput::Play()
 {
     int BufferToSend=!m_WriteBufferNum;
-	
+
     #if __BYTE_ORDER == BIG_ENDIAN
     for (int n=0; n<host->BUFSIZE*m_Channels; n++)
-    {		
+    {
 		m_Buffer[BufferToSend][n]=(short)((m_Buffer[BufferToSend][n]<<8)&0xff00)|
 		                                 ((m_Buffer[BufferToSend][n]>>8)&0xff);
     }
-    #endif	
+    #endif
 	if (m_OutputOk)
 	{
 		write(m_Dspfd,m_Buffer[BufferToSend],m_BufSizeBytes);
 	}
-		
-    if(m_Wav.Recording()) 
+
+    if(m_Wav.Recording())
     {
         m_Wav.Save(m_Buffer[BufferToSend],m_BufSizeBytes);
     }
@@ -346,16 +338,16 @@ void OSSOutput::Play()
 
 //////////////////////////////////////////////////////////////////////
 
-void OSSOutput::GetStereo(Sample *ldata,Sample *rdata) 
+void OSSOutput::GetStereo(Sample *ldata,Sample *rdata)
 {
 	if (m_Channels!=2) return;
-	
+
 	int on=0;
 	for (int n=0; n<host->BUFSIZE; n++)
 	{
 		if (m_IsDead) return;
 
-		// stereo channels - interleave	
+		// stereo channels - interleave
 		if (ldata) ldata->Set(n,(m_InBuffer[m_ReadBufferNum][on]*m_Amp)/(float)SHRT_MAX);
 		on++;
 		if (rdata) rdata->Set(n,(m_InBuffer[m_ReadBufferNum][on]*m_Amp)/(float)SHRT_MAX);
@@ -371,56 +363,56 @@ void OSSOutput::Read()
 
 	if (m_OutputOk)
 		read(m_Dspfd,m_InBuffer[BufferToRead],m_BufSizeBytes);
-	
+
     #if __BYTE_ORDER == BIG_ENDIAN
     for (int n=0; n<host->BUFSIZE*m_Channels; n++)
-    {		
+    {
 		m_InBuffer[BufferToRead][n]=(short)((m_InBuffer[BufferToRead][n]<<8)&0xff00)|
 		                                   ((m_InBuffer[BufferToRead][n]>>8)&0xff);
     }
-    #endif	
-    
+    #endif
+
 	m_ReadBufferNum=BufferToRead;
 }
 
 //////////////////////////////////////////////////////////////////////
 
 bool OSSOutput::Close()
-{ 	
+{
 	cerr<<"Closing dsp output"<<endl;
 	close(m_Dspfd);
-	
+
 	return true;
 }
 
 //////////////////////////////////////////////////////////////////////
 
 bool OSSOutput::OpenWrite()
-{ 	
+{
 	int result,val;
 	cerr<<"Opening dsp output"<<endl;
-  
-	m_Dspfd = open(host->OUTPUTFILE.c_str(),O_WRONLY);  
-	if(m_Dspfd<0) 
+
+	m_Dspfd = open(host->OUTPUTFILE.c_str(),O_WRONLY);
+	if(m_Dspfd<0)
 	{
 		fprintf(stderr,"Can't open audio driver for writing.\n");
 		m_OutputOk=false;
 		return false;
 	}
-   
+
 	result = ioctl(m_Dspfd,SNDCTL_DSP_RESET,NULL);
 
 	CHECK_AND_REPORT_ERROR;
-			 
+
 	short fgmtsize=0;
-	int numfgmts=host->FRAGCOUNT;	 	 
+	int numfgmts=host->FRAGCOUNT;
 	if (host->FRAGCOUNT==-1) numfgmts=0x7fff;
-	
+
 	for (int i=0; i<32; i++)
-	{	 	
-		if ((host->FRAGSIZE)==(1<<i)) 
+	{
+		if ((host->FRAGSIZE)==(1<<i))
 		{
-			fgmtsize=i; 
+			fgmtsize=i;
 			break;
 		}
 	}
@@ -430,29 +422,29 @@ bool OSSOutput::OpenWrite()
 		cerr<<"Fragment size ["<<host->FRAGSIZE<<"] must be power of two!"<<endl;
 		fgmtsize=256;
 	}
- 	 	
+
 	numfgmts=numfgmts<<16;
 	val=numfgmts|(int)fgmtsize;
 	result=ioctl(m_Dspfd, SNDCTL_DSP_SETFRAGMENT, &val);
 	CHECK_AND_REPORT_ERROR;
-	
+
 	val = 1;
 	result = ioctl(m_Dspfd, SOUND_PCM_WRITE_CHANNELS, &val);
 	CHECK_AND_REPORT_ERROR;
-	
+
 	val = AFMT_S16_LE;
-	result = ioctl(m_Dspfd,SNDCTL_DSP_SETFMT,&val);	 
+	result = ioctl(m_Dspfd,SNDCTL_DSP_SETFMT,&val);
 	CHECK_AND_REPORT_ERROR;
 
 	if (m_Channels==2) val=1;
 	else val=0;
 	result = ioctl(m_Dspfd,SNDCTL_DSP_STEREO,&val);
 	CHECK_AND_REPORT_ERROR;
-		
+
 	val = host->SAMPLERATE;
 	result = ioctl(m_Dspfd,SNDCTL_DSP_SPEED,&val);
 	CHECK_AND_REPORT_ERROR;
-	
+
 	m_OutputOk=true;
 	return true;
 }
@@ -460,66 +452,66 @@ bool OSSOutput::OpenWrite()
 //////////////////////////////////////////////////////////////////////
 
 bool OSSOutput::OpenRead()
-{ 	
+{
 	int result,val;
-  
+
 	cerr<<"Opening dsp input"<<endl;
 
-	m_Dspfd = open(host->OUTPUTFILE.c_str(),O_RDONLY);  
-	if(m_Dspfd<0) 
+	m_Dspfd = open(host->OUTPUTFILE.c_str(),O_RDONLY);
+	if(m_Dspfd<0)
 	{
 		fprintf(stderr,"Can't open audio driver for reading.\n");
 		m_OutputOk=false;
 		return false;
 	}
-   
+
 	result = ioctl(m_Dspfd,SNDCTL_DSP_RESET,NULL);
 	CHECK_AND_REPORT_ERROR;
-	
+
 	val = 1;
 	result = ioctl(m_Dspfd, SOUND_PCM_READ_CHANNELS, &val);
 	CHECK_AND_REPORT_ERROR;
-	
+
 	val = AFMT_S16_LE;
-	result = ioctl(m_Dspfd,SNDCTL_DSP_SETFMT,&val);	 
+	result = ioctl(m_Dspfd,SNDCTL_DSP_SETFMT,&val);
 	CHECK_AND_REPORT_ERROR;
-	
+
 	val = host->SAMPLERATE;
 	result = ioctl(m_Dspfd,SNDCTL_DSP_SPEED,&val);
 	CHECK_AND_REPORT_ERROR;
 	m_OutputOk=true;
-	
+
 	return true;
 }
 
 //////////////////////////////////////////////////////////////////////
 
 bool OSSOutput::OpenReadWrite()
-{ 	
+{
 	int result,val;
 	cerr<<"Opening dsp output (duplex)"<<endl;
-  
-	m_Dspfd = open(host->OUTPUTFILE.c_str(),O_RDWR);  
-	if(m_Dspfd<0) 
+
+	m_Dspfd = open(host->OUTPUTFILE.c_str(),O_RDWR);
+	if(m_Dspfd<0)
 	{
 		fprintf(stderr,"Can't open audio driver for writing.\n");
 		m_OutputOk=false;
 		return false;
 	}
-   
+
 	result = ioctl(m_Dspfd,SNDCTL_DSP_RESET,NULL);
 
 	CHECK_AND_REPORT_ERROR;
-			 
+
 	short fgmtsize=0;
-	int numfgmts=host->FRAGCOUNT;	 	 
+	int numfgmts=host->FRAGCOUNT;
 	if (host->FRAGCOUNT==-1) numfgmts=0x7fff;
-	
+
 	for (int i=0; i<32; i++)
-	{	 	
-		if ((host->FRAGSIZE)==(1<<i)) 
+	{
+		if ((host->FRAGSIZE)==(1<<i))
 		{
-			fgmtsize=i; 
+			fgmtsize=i;
 			break;
 		}
 	}
@@ -529,29 +521,29 @@ bool OSSOutput::OpenReadWrite()
 		cerr<<"Fragment size ["<<host->FRAGSIZE<<"] must be power of two!"<<endl;
 		fgmtsize=256;
 	}
- 	 	
+
 	numfgmts=numfgmts<<16;
 	val=numfgmts|(int)fgmtsize;
 	result=ioctl(m_Dspfd, SNDCTL_DSP_SETFRAGMENT, &val);
 	CHECK_AND_REPORT_ERROR;
-	
+
 	val = 1;
 	result = ioctl(m_Dspfd, SOUND_PCM_WRITE_CHANNELS, &val);
 	CHECK_AND_REPORT_ERROR;
-	
+
 	val = AFMT_S16_LE;
-	result = ioctl(m_Dspfd,SNDCTL_DSP_SETFMT,&val);	 
+	result = ioctl(m_Dspfd,SNDCTL_DSP_SETFMT,&val);
 	CHECK_AND_REPORT_ERROR;
 
 	if (m_Channels==2) val=1;
 	else val=0;
 	result = ioctl(m_Dspfd,SNDCTL_DSP_STEREO,&val);
 	CHECK_AND_REPORT_ERROR;
-		
+
 	val = host->SAMPLERATE;
 	result = ioctl(m_Dspfd,SNDCTL_DSP_SPEED,&val);
 	CHECK_AND_REPORT_ERROR;
 	m_OutputOk=true;
-	
+
     return true;
 }

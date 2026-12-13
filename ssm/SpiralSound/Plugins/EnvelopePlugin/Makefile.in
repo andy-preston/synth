@@ -126,36 +126,13 @@ install:
 		../../ChannelHandler.h \
 		../../Sample.h
 
-../SpiralPluginGUI.o: ../SpiralPluginGUI.C \
-		../SpiralPluginGUI.h \
-		../SpiralPlugin.h \
-		../../ChannelHandler.h \
-		../../../GUI/Widgets/SpiralGUI.H
-
-../Widgets/Fl_Knob.o: ../Widgets/Fl_Knob.cxx \
-		../Widgets/Fl_Knob.H
-
-../../../GUI/Widgets/SpiralGUI.o: ../../../GUI/Widgets/SpiralGUI.C \
-		../../../GUI/Widgets/SpiralGUI.H
-
 ../../Sample.o: ../../Sample.C \
 		../../Sample.h
 
 EnvelopePlugin.o: EnvelopePlugin.C \
 		EnvelopePlugin.h \
-		EnvelopePluginGUI.h \
-		../SpiralPluginGUI.h \
 		../SpiralPlugin.h \
-		../../Sample.h \
-		SpiralIcon.xpm
-
-EnvelopePluginGUI.o: EnvelopePluginGUI.C \
-		EnvelopePluginGUI.h \
-		EnvelopePlugin.h \
-		../SpiralPluginGUI.h \
-		../SpiralPlugin.h \
-		../../Sample.h \
-		../../../GUI/Widgets/SpiralGUI.H
+		../../Sample.h
 
 ../../ChannelHandler.o: ../../ChannelHandler.C \
 		../../ChannelHandler.h

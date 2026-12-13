@@ -14,11 +14,8 @@
  *  You should have received a copy of the GNU General Public License
  *  along with this program; if not, write to the Free Software
  *  Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA 02111-1307, USA.
-*/ 
+*/
 #include "DistributorPlugin.h"
-#include "DistributorPluginGUI.h"
-#include <FL/Fl_Button.h>
-#include "SpiralIcon.xpm"
 
 using namespace std;
 
@@ -26,10 +23,6 @@ extern "C" {
 
 SpiralPlugin* SpiralPlugin_CreateInstance() {
       return new DistributorPlugin;
-}
-
-char** SpiralPlugin_GetIcon() {
-       return SpiralIcon_xpm;
 }
 
 int SpiralPlugin_GetID() {

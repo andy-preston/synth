@@ -25,24 +25,10 @@
 #include <dirent.h>
 #include <dlfcn.h>
 
-#include <FL/Fl.H>
-#include <FL/Enumerations.H>
-#include <FL/fl_file_chooser.h>
-#include <FL/Fl_Box.h>
-#include <FL/Fl_Tooltip.h>
-
 #include "SpiralSynthModular.h"
 #include "SpiralSound/PluginManager.h"
 #include "SpiralSound/SpiralInfo.h"
 #include "SpiralSound/Plugins/SpiralPluginGUI.h"
-
-#include "GUI/SSM.xpm"
-#include "GUI/load.xpm"
-#include "GUI/save.xpm"
-#include "GUI/new.xpm"
-#include "GUI/options.xpm"
-#include "GUI/comment.xpm"
-#include "GUI/Widgets/PawfalYesNo.h"
 
 //#define DEBUG_PLUGINS
 //#define DEBUG_STREAM
@@ -251,133 +237,6 @@ void SynthModular::UpdatePluginGUIs()
 
 //////////////////////////////////////////////////////////
 
-SpiralWindowType *SynthModular::CreateWindow()
-{
-	m_TopWindow = new SpiralWindowType(MAIN_WIDTH, MAIN_HEIGHT, LABEL.c_str());
-	//m_TopWindow->resizable(m_TopWindow);
-
-	int but=50;
-        int ToolbarHeight=but+0;
-
-        m_Topbar = new Fl_Pack (0, 0, MAIN_WIDTH, ToolbarHeight, "");
-        m_Topbar->user_data((void*)(this));
-       	m_Topbar->type(FL_HORIZONTAL);
-		m_Topbar->color(SpiralInfo::GUICOL_Button);
-        m_TopWindow->add(m_Topbar);
-
-        m_ToolbarPanel = new Fl_Pack (0, 0, but*5, ToolbarHeight, "");
-        m_ToolbarPanel->user_data((void*)(this));
-       	m_ToolbarPanel->type(FL_VERTICAL);
-		m_ToolbarPanel->color(SpiralInfo::GUICOL_Button);
-        m_Topbar->add(m_ToolbarPanel);
-
-        m_Toolbar = new Fl_Pack (0, 0, but*5, but, "");
-        m_Toolbar->user_data((void*)(this));
-       	m_Toolbar->type(FL_HORIZONTAL);
-		m_Toolbar->color(SpiralInfo::GUICOL_Button);
-        m_ToolbarPanel->add(m_Toolbar);
-
-        m_Load = new Fl_Button(0, 0, but, but, "");
-	Fl_Pixmap *tPix = new Fl_Pixmap(load_xpm);
-	m_Load->image(tPix->copy());
-	delete tPix;
-        m_Load->type(0);
-	m_Load->box(FL_PLASTIC_UP_BOX);
-	m_Load->color(SpiralInfo::GUICOL_Button);
-	m_Load->selection_color(SpiralInfo::GUICOL_Tool);
-        m_Load->labelsize (1);
-        m_Load->tooltip("Load a patch file");
-	m_Load->callback((Fl_Callback*)cb_Load);
-	m_Toolbar->add(m_Load);
-
-	m_Save = new Fl_Button(0, 0, but, but, "");
-	tPix = new Fl_Pixmap(save_xpm);
-	m_Save->image(tPix->copy());
-	delete tPix;
-        m_Save->type(0);
-	m_Save->box(FL_PLASTIC_UP_BOX);
-	m_Save->color(SpiralInfo::GUICOL_Button);
-	m_Save->selection_color(SpiralInfo::GUICOL_Tool);
-        m_Save->labelsize (1);
- 	m_Save->tooltip("Save a patch file");
-	m_Save->callback((Fl_Callback*)cb_Save);
-	m_Toolbar->add(m_Save);
-
-	m_New = new Fl_Button(0, 0, but, but, "");
-	tPix = new Fl_Pixmap(new_xpm);
-	m_New->image(tPix->copy());
-	delete tPix;
-        m_New->type(0);
-	m_New->box(FL_PLASTIC_UP_BOX);
-	m_New->color(SpiralInfo::GUICOL_Button);
-	m_New->selection_color(SpiralInfo::GUICOL_Tool);
-  	m_New->labelsize (1);
-        m_New->tooltip("New patch");
-	m_New->callback((Fl_Callback*)cb_New);
-	m_Toolbar->add(m_New);
-
-	m_Options = new Fl_Button(0, 0, but, but, "");
-	tPix = new Fl_Pixmap(options_xpm);
-	m_Options->image(tPix->copy());
-	delete tPix;
-        m_Options->type(0);
-	m_Options->box(FL_PLASTIC_UP_BOX);
-	m_Options->color(SpiralInfo::GUICOL_Button);
-	m_Options->selection_color(SpiralInfo::GUICOL_Tool);
- 	m_Options->labelsize (1);
-        m_Options->tooltip("Options");
-	m_Options->callback((Fl_Callback*)cb_Rload);
-	m_Toolbar->add(m_Options);
-
-	m_NewComment = new Fl_Button(0, 0, but, but, "");
-	tPix = new Fl_Pixmap(comment_xpm);
-	m_NewComment->image(tPix->copy());
-	delete tPix;
-        m_NewComment->type(0);
-	m_NewComment->box(FL_PLASTIC_UP_BOX);
-	m_NewComment->color(SpiralInfo::GUICOL_Button);
-	m_NewComment->selection_color(SpiralInfo::GUICOL_Tool);
-        m_NewComment->labelsize (1);
-        m_NewComment->tooltip("New comment");
-	m_NewComment->callback((Fl_Callback*)cb_NewComment);
-	m_Toolbar->add(m_NewComment);
-
-        m_GroupFiller = new Fl_Group (0, 0, 0, ToolbarHeight, "");
-		m_GroupFiller->color(SpiralInfo::GUICOL_Button);
-	m_Topbar->add (m_GroupFiller);
-
-       	m_GroupTab = new Fl_Tabs (0, 0, MAIN_WIDTH-m_GroupFiller->w()-but*5, ToolbarHeight, "");
-        m_GroupTab->user_data ((void*)(this));
-		m_GroupTab->box(FL_PLASTIC_DOWN_BOX);
-		m_GroupTab->color(SpiralInfo::GUICOL_Button);
-        m_GroupTab->callback((Fl_Callback*)cb_GroupTab);
-	m_Topbar->add (m_GroupTab);
-
-       	m_Topbar->resizable(m_GroupTab);
-
-        /////////////////
-
-	m_CanvasScroll = new Fl_Scroll(0, ToolbarHeight, MAIN_WIDTH, MAIN_HEIGHT-ToolbarHeight, "");
-        m_TopWindow->add(m_CanvasScroll);
-	m_TopWindow->resizable(m_CanvasScroll);
-
-	m_Canvas = new Fl_Canvas(-5000, -5000, 10000, 10000, "");
-        m_Canvas->type(1);
-	m_Canvas->box(FL_FLAT_BOX);
-        m_Canvas->labeltype(FL_ENGRAVED_LABEL);
-        m_Canvas->align(FL_ALIGN_TOP_LEFT|FL_ALIGN_INSIDE);
-	m_Canvas->color(SpiralInfo::GUICOL_Canvas);
-	m_Canvas->user_data((void*)(this));
-	m_Canvas->SetConnectionCallback((Fl_Callback*)cb_Connection);
-	m_Canvas->SetUnconnectCallback((Fl_Callback*)cb_Unconnect);
-	m_Canvas->SetAddDeviceCallback((Fl_Callback*)cb_NewDeviceFromMenu);
-	m_CanvasScroll->add(m_Canvas);
-
-	return m_TopWindow;
-}
-
-//////////////////////////////////////////////////////////
-
 vector<string> SynthModular::BuildPluginList (const string &Path) {
 	// Scan plugin path for plugins.
 	DIR *dp;
@@ -431,23 +290,6 @@ void SynthModular::LoadPlugins(string pluginPath)
 	int SWidth  = 256;
 	int SHeight = 256;
 
-	Fl_Pixmap pic(SSM_xpm);
-
-	Fl_Double_Window* Splash = new Fl_Double_Window((Fl::w()/2)-(SWidth/2),
-									                (Fl::h()/2)-(SHeight/2),
-									                SWidth,SHeight,"SSM");
-	Splash->border(0);
-
-	Fl_Box* pbut = new Fl_Box(0,8,SWidth,SHeight,"");
-	pbut->box(FL_NO_BOX);
-	pic.label(pbut);
-	Fl_Box *splashtext = new Fl_Box(5,SHeight-20,200,20,"Loading...");
-	splashtext->labelsize(10);
-	splashtext->box(FL_NO_BOX);
-	splashtext->align(FL_ALIGN_INSIDE|FL_ALIGN_LEFT);
-	Splash->add(pbut);
-	Splash->add(splashtext);
-	Splash->show();
 
         int ID=-1;
 
@@ -483,156 +325,13 @@ void SynthModular::LoadPlugins(string pluginPath)
 		ID=PluginManager::Get()->LoadPlugin(Fullpath.c_str());
 		if (ID!=PluginError)
 		{
-			#ifdef DEBUG_PLUGINS
 			cerr << ID << " = Plugin [" << *i << "]" << endl;
-			#endif
-
-			Fl_ToolButton *NewButton = new Fl_ToolButton(0,0,Width,Height,"");
-                        NewButton->user_data((void*)(this));
-			NewButton->labelsize(1);
-			Fl_Pixmap *tPix = new Fl_Pixmap(PluginManager::Get()->GetPlugin(ID)->GetIcon());
-			NewButton->image(tPix->copy(tPix->w(),tPix->h()));
-			delete tPix;
-
-			string GroupName = PluginManager::Get()->GetPlugin(ID)->GetGroupName();
-                        Fl_Pack* the_group=NULL;
-
-                        // find or create this group, and add an icon
-			map<string,Fl_Pack*>::iterator gi=m_PluginGroupMap.find(GroupName);
-			if (gi==m_PluginGroupMap.end())
-			{
-                                the_group = new Fl_Pack (m_GroupTab->x(), 16, m_GroupTab->w(), m_GroupTab->h()-15, GroupName.c_str());
-	                        the_group->type(FL_HORIZONTAL);
-                                the_group->labelsize(8);
-								the_group->color(SpiralInfo::GUICOL_Button);
-                                the_group->user_data((void*)(this));
-	                        //m_GroupTab->add(the_group);
-                                m_GroupTab->value(the_group);
-				m_PluginGroupMap[GroupName]=the_group;
-			}
-			else
-			{
-				the_group=gi->second;
-			}
-                        NewButton->type(0);
-			NewButton->box(FL_NO_BOX);
-			NewButton->down_box(FL_NO_BOX);
-			//NewButton->color(SpiralInfo::GUICOL_Button);
-			//NewButton->selection_color(SpiralInfo::GUICOL_Button);
-			the_group->add(NewButton);
-
-			string tooltip=*i;
-            		// find the first / if there is one, and get rid of everything before and including it
-			unsigned int p = tooltip.find ('/');
-			if (p < tooltip.length()) tooltip.erase (0, p);
-			// find last . and get rid of everything after and including it
-			p = tooltip.rfind ('.');
-			unsigned int l = tooltip.length ();
-			if (p < l) tooltip.erase (p, l);
-			m_Canvas->AddPluginName (tooltip, PluginManager::Get()->GetPlugin(ID)->ID);
-			splashtext->label (tooltip.c_str());
-               		Splash->redraw();
-			NewButton->tooltip (tooltip.c_str());
-
-			NewButton->callback((Fl_Callback*)cb_NewDevice,&Numbers[ID]);
-			NewButton->show();
-			m_DeviceVec.push_back(NewButton);
-
-			the_group->redraw();
-
-//			m_NextPluginButton++;
-			Fl::check();
 		}
 	}
-        map<string,Fl_Pack*>::iterator PlugGrp;
-
-        for (PlugGrp = m_PluginGroupMap.begin(); PlugGrp!= m_PluginGroupMap.end(); ++PlugGrp)
-		{
-                m_GroupTab->add(PlugGrp->second);
-				PlugGrp->second->add(new Fl_Box(0,0,600,100,""));
-		}
-
-	// try to show the SpiralSound group
-        PlugGrp = m_PluginGroupMap.find("SpiralSound");
-	// can't find it - show the first plugin group
-	if (PlugGrp==m_PluginGroupMap.end()) PlugGrp=m_PluginGroupMap.begin();
-        m_GroupTab->value(PlugGrp->second);
-
-	Splash->hide();
-	delete Splash;
 }
 
 //////////////////////////////////////////////////////////
 
-DeviceGUIInfo SynthModular::BuildDeviceGUIInfo(PluginInfo &PInfo)
-{
-	DeviceGUIInfo Info;
-	int Height=50;
-
-	// tweak the size if we have too many ins/outs
-	if (PInfo.NumInputs>4 || PInfo.NumOutputs>4)
-	{
-		if (PInfo.NumInputs<PInfo.NumOutputs)
-		{
-			Height=PInfo.NumOutputs*10+5;
-		}
-		else
-		{
-			Height=PInfo.NumInputs*10+5;
-		}
-	}
-
-	// Make the guiinfo struct
-	Info.XPos       = 0;
-	Info.YPos       = 0;
-	Info.Width      = 40;
-	Info.Height     = Height;
-	Info.NumInputs  = PInfo.NumInputs;
-	Info.NumOutputs = PInfo.NumOutputs;
-	Info.Name       = PInfo.Name;
-	Info.PortTips   = PInfo.PortTips;
-	Info.PortTypes  = PInfo.PortTypes;
-
-	return Info;
-}
-
-//////////////////////////////////////////////////////////
-
-DeviceWin* SynthModular::NewDeviceWin(int n, int x, int y)
-{
-	DeviceWin *nlw = new DeviceWin;
-	const HostsideInfo* Plugin=PluginManager::Get()->GetPlugin(n);
-
-	if (!Plugin) return NULL;
-
-	nlw->m_Device=Plugin->CreateInstance();
-
-	if (!nlw->m_Device) return NULL;
-
-        nlw->m_Device->SetBlockingCallback(cb_Blocking);
-	nlw->m_Device->SetUpdateCallback(cb_Update);
-	nlw->m_Device->SetParent((void*)this);
-
-	PluginInfo PInfo    = nlw->m_Device->Initialise(&m_Info);
-	SpiralGUIType *temp = nlw->m_Device->CreateGUI();
-	Fl_Pixmap *Pix      = new Fl_Pixmap(Plugin->GetIcon());
-	nlw->m_PluginID     = n;
-
-	if (temp) temp->position(x+10,y);
-
-	DeviceGUIInfo Info=BuildDeviceGUIInfo(PInfo);
-
-	Info.XPos       = x; //TOOLBOX_WIDTH+(rand()%400);
-	Info.YPos       = y; //rand()%400;
-
-	nlw->m_DeviceGUI = new Fl_DeviceGUI(Info, temp, Pix, nlw->m_Device->IsTerminal());
-	m_Canvas->add(nlw->m_DeviceGUI);
-	m_Canvas->redraw();
-
-	return nlw;
-}
-
-//////////////////////////////////////////////////////////
 
 void SynthModular::AddDevice(int n, int x=-1, int y=-1)
 {
@@ -640,65 +339,13 @@ void SynthModular::AddDevice(int n, int x=-1, int y=-1)
 
 	if (x==-1)
 	{
-		x = m_CanvasScroll->x()+50;
-		y = m_CanvasScroll->y()+50;
 	}
 
-	DeviceWin* temp = NewDeviceWin(n,x,y);
 	if (temp)
 	{
 		int ID=m_NextID++;
 		//cerr<<"adding device "<<ID<<endl;
-		temp->m_DeviceGUI->SetID(ID);
 		temp->m_Device->SetUpdateInfoCallback(ID,cb_UpdatePluginInfo);
-		m_DeviceWinMap[ID]=temp;
-	}
-}
-
-//////////////////////////////////////////////////////////
-
-DeviceWin* SynthModular::NewComment(int n, int x=-1, int y=-1)
-{
-	DeviceWin *nlw = new DeviceWin;
-
-	if (x==-1)
-	{
-		x = m_CanvasScroll->x()+50;
-		y = m_CanvasScroll->y()+50;
-	}
-
-	nlw->m_Device=NULL;
-	nlw->m_PluginID  = COMMENT_ID;
-
-	DeviceGUIInfo Info;
-
-	Info.XPos       = x;
-	Info.YPos       = y;
-	Info.Width      = 50;
-	Info.Height     = 20;
-	Info.NumInputs  = 0;
-	Info.NumOutputs = 0;
-	Info.Name = "";
-
-	nlw->m_DeviceGUI = new Fl_CommentGUI(Info, NULL, NULL);
-
-	m_Canvas->add(nlw->m_DeviceGUI);
-	m_Canvas->redraw();
-
-	return nlw;
-}
-
-//////////////////////////////////////////////////////////
-
-void SynthModular::AddComment(int n)
-{
-	//cerr<<"Adding "<<m_NextID<<endl;
-	DeviceWin* temp = NewComment(n);
-	if (temp)
-	{
-		int ID=m_NextID++;
-		//cerr<<"adding comment "<<ID<<endl;
-		temp->m_DeviceGUI->SetID(ID);
 		m_DeviceWinMap[ID]=temp;
 	}
 }

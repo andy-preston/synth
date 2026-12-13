@@ -16,9 +16,6 @@
  *  Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA 02111-1307, USA.
 */
 #include "PoshSamplerPlugin.h"
-#include "PoshSamplerPluginGUI.h"
-#include <FL/Fl_Button.h>
-#include "SpiralIcon.xpm"
 #include "../../NoteTable.h"
 #include <stdio.h>
 
@@ -39,11 +36,6 @@ SpiralPlugin* SpiralPlugin_CreateInstance()
 	return new PoshSamplerPlugin;
 }
 
-char** SpiralPlugin_GetIcon()
-{
-	return SpiralIcon_xpm;
-}
-
 int SpiralPlugin_GetID()
 {
 	return 32;
@@ -57,11 +49,11 @@ string SpiralPlugin_GetGroupName()
 
 ///////////////////////////////////////////////////////
 
-static void 
+static void
 InitializeSampleDescription(SampleDesc* NewDesc, const string &Pathname, int Note)
 {
 	  if (NewDesc) {
-		NewDesc->Pathname   = Pathname; 
+		NewDesc->Pathname   = Pathname;
 		NewDesc->Volume     = 1.0f;
 		NewDesc->Velocity   = 1.0f;
 		NewDesc->Pitch      = 1.0f;
@@ -69,7 +61,7 @@ InitializeSampleDescription(SampleDesc* NewDesc, const string &Pathname, int Not
 		NewDesc->SamplePos  = -1;
 		NewDesc->Loop       = false;
 		NewDesc->PingPong   = false;
-		NewDesc->Note       = Note;	
+		NewDesc->Note       = Note;
 		NewDesc->Octave     = 0;
 		NewDesc->TriggerUp  = true;
 		NewDesc->SamplePos  = -1;

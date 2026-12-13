@@ -14,12 +14,10 @@
  *  You should have received a copy of the GNU General Public License
  *  along with this program; if not, write to the Free Software
  *  Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA 02111-1307, USA.
-*/ 
+*/
 
 #include "KeyboardPlugin.h"
-#include "KeyboardPluginGUI.h"
 #include "../../NoteTable.h"
-#include "SpiralIcon.xpm"
 
 using namespace std;
 
@@ -27,11 +25,6 @@ extern "C" {
 SpiralPlugin* SpiralPlugin_CreateInstance()
 {
 	return new KeyboardPlugin;
-}
-
-char** SpiralPlugin_GetIcon()
-{
-	return SpiralIcon_xpm;
 }
 
 int SpiralPlugin_GetID()
@@ -60,7 +53,7 @@ m_TriggerLevel(0)
 	m_PluginInfo.NumOutputs=2;
 	m_PluginInfo.PortTips.push_back("Note CV");
 	m_PluginInfo.PortTips.push_back("Trigger CV");
-		
+
 	m_AudioCH->Register("Note",&m_GUIArgs.Note);
 }
 
@@ -80,7 +73,7 @@ void KeyboardPlugin::Execute()
 	for (int n=0; n<m_HostInfo->BUFSIZE; n++)
 	{
 		SetOutputPitch(0,n,m_NoteLevel);
-		SetOutput(1,n,m_TriggerLevel);				
+		SetOutput(1,n,m_TriggerLevel);
 	}
 }
 
@@ -91,21 +84,21 @@ void  KeyboardPlugin::ExecuteCommands()
 	{
 		switch (m_AudioCH->GetCommand())
 		{
-			case NOTE_ON  : 
-				m_NoteLevel=NoteTable[m_GUIArgs.Note]; 
-				m_TriggerLevel=1.0f; 
+			case NOTE_ON  :
+				m_NoteLevel=NoteTable[m_GUIArgs.Note];
+				m_TriggerLevel=1.0f;
 				break;
 			case NOTE_OFF : m_TriggerLevel=0.0f; break;
 		};
 	}
 }
 
-void KeyboardPlugin::StreamOut(ostream &s) 
+void KeyboardPlugin::StreamOut(ostream &s)
 {
 	s<<m_Version<<endl;
 }
 
-void KeyboardPlugin::StreamIn(istream &s) 
+void KeyboardPlugin::StreamIn(istream &s)
 {
 	int version;
 	s>>version;

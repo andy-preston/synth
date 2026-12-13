@@ -129,18 +129,6 @@ install:
 		../../ChannelHandler.h \
 		../../Sample.h
 
-../SpiralPluginGUI.o: ../SpiralPluginGUI.C \
-		../SpiralPluginGUI.h \
-		../SpiralPlugin.h \
-		../../ChannelHandler.h \
-		../../../GUI/Widgets/SpiralGUI.H
-
-../Widgets/Fl_Knob.o: ../Widgets/Fl_Knob.cxx \
-		../Widgets/Fl_Knob.H
-
-../../../GUI/Widgets/SpiralGUI.o: ../../../GUI/Widgets/SpiralGUI.C \
-		../../../GUI/Widgets/SpiralGUI.H
-
 ../../Sample.o: ../../Sample.C \
 		../../Sample.h
 
@@ -150,22 +138,10 @@ install:
 
 MidiPlugin.o: MidiPlugin.C \
 		MidiPlugin.h \
-		MidiPluginGUI.h \
-		../SpiralPluginGUI.h \
 		../SpiralPlugin.h \
 		../../Sample.h \
 		../../NoteTable.h \
-		../../Midi.h \
-		SpiralIcon.xpm
-
-MidiPluginGUI.o: MidiPluginGUI.C \
-		MidiPluginGUI.h \
-		MidiPlugin.h \
-		../SpiralPluginGUI.h \
-		../SpiralPlugin.h \
-		../../Sample.h \
-		../Widgets/Fl_Knob.H \
-		../../../GUI/Widgets/SpiralGUI.H
+		../../Midi.h
 
 ../../ChannelHandler.o: ../../ChannelHandler.C \
 		../../ChannelHandler.h

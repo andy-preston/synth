@@ -17,9 +17,6 @@
 */
 #include <math.h>
 #include "XFadePlugin.h"
-#include "XFadePluginGUI.h"
-#include <FL/Fl_Button.h>
-#include "SpiralIcon.xpm"
 
 using namespace std;
 
@@ -27,11 +24,6 @@ extern "C" {
 SpiralPlugin* SpiralPlugin_CreateInstance()
 {
 	return new XFadePlugin;
-}
-
-char** SpiralPlugin_GetIcon()
-{
-	return SpiralIcon_xpm;
 }
 
 int SpiralPlugin_GetID()
@@ -85,28 +77,28 @@ SpiralGUIType *XFadePlugin::CreateGUI()
 void XFadePlugin::Execute()
 {
  	float x;
-	
+
 	for (int n=0; n<m_HostInfo->BUFSIZE; n++)
 	{
-		if (InputExists(0)) x=(1+GetInput(0,n))/2.0f;		
+		if (InputExists(0)) x=(1+GetInput(0,n))/2.0f;
 		else x=m_Mix;
-		
-		SetOutput(0,n,GetInput(1,n)*x + GetInput(3,n)*(1-x));	
-		SetOutput(1,n,GetInput(2,n)*x + GetInput(4,n)*(1-x));	 
-	}		
+
+		SetOutput(0,n,GetInput(1,n)*x + GetInput(3,n)*(1-x));
+		SetOutput(1,n,GetInput(2,n)*x + GetInput(4,n)*(1-x));
+	}
 }
-	
+
 void XFadePlugin::Randomise()
 {
 }
-	
+
 void XFadePlugin::StreamOut(ostream &s)
 {
 	s<<m_Version<<" "<<m_Mix<<" "<<endl;
 }
 
 void XFadePlugin::StreamIn(istream &s)
-{	
+{
 	int version;
 	s>>version;
 	s>>m_Mix;

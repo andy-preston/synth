@@ -126,37 +126,13 @@ install:
 		../../ChannelHandler.h \
 		../../Sample.h
 
-../SpiralPluginGUI.o: ../SpiralPluginGUI.C \
-		../SpiralPluginGUI.h \
-		../SpiralPlugin.h \
-		../../ChannelHandler.h \
-		../../../GUI/Widgets/SpiralGUI.H
-
-../Widgets/Fl_Knob.o: ../Widgets/Fl_Knob.cxx \
-		../Widgets/Fl_Knob.H
-
-../../../GUI/Widgets/SpiralGUI.o: ../../../GUI/Widgets/SpiralGUI.C \
-		../../../GUI/Widgets/SpiralGUI.H
-
 ../../Sample.o: ../../Sample.C \
 		../../Sample.h
 
 AnotherFilterPlugin.o: AnotherFilterPlugin.C \
 		AnotherFilterPlugin.h \
-		AnotherFilterPluginGUI.h \
 		../SpiralPlugin.h \
-		../SpiralPluginGUI.h \
-		../../Sample.h \
-		SpiralIcon.xpm
-
-AnotherFilterPluginGUI.o: AnotherFilterPluginGUI.C \
-		AnotherFilterPluginGUI.h \
-		AnotherFilterPlugin.h \
-		../SpiralPlugin.h \
-		../SpiralPluginGUI.h \
-		../Widgets/Fl_Knob.H \
-		../../Sample.h \
-		../../../GUI/Widgets/SpiralGUI.H
+		../../Sample.h
 
 ../../ChannelHandler.o: ../../ChannelHandler.C \
 		../../ChannelHandler.h

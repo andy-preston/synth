@@ -126,37 +126,13 @@ install:
 		../../ChannelHandler.h \
 		../../Sample.h
 
-../SpiralPluginGUI.o: ../SpiralPluginGUI.C \
-		../SpiralPluginGUI.h \
-		../SpiralPlugin.h \
-		../../ChannelHandler.h \
-		../../../GUI/Widgets/SpiralGUI.H
-
 ../../Sample.o: ../../Sample.C \
 		../../Sample.h
 
-../Widgets/Fl_LED_Button.o: ../Widgets/Fl_LED_Button.cxx \
-		../Widgets/Fl_LED_Button.H
-
-../../../GUI/Widgets/SpiralGUI.o: ../../../GUI/Widgets/SpiralGUI.C \
-		../../../GUI/Widgets/SpiralGUI.H
-
 MixerPlugin.o: MixerPlugin.C \
 		MixerPlugin.h \
-		MixerPluginGUI.h \
-		../SpiralPluginGUI.h \
 		../SpiralPlugin.h \
-		../../Sample.h \
-		SpiralIcon.xpm
-
-MixerPluginGUI.o: MixerPluginGUI.C \
-		MixerPluginGUI.h \
-		MixerPlugin.h \
-		../SpiralPlugin.h \
-		../SpiralPluginGUI.h \
-		../../Sample.h \
-		../../../GUI/Widgets/SpiralGUI.H \
-		../Widgets/Fl_LED_Button.H
+		../../Sample.h
 
 ../../ChannelHandler.o: ../../ChannelHandler.C \
 		../../ChannelHandler.h

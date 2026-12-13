@@ -129,40 +129,12 @@ install:
 		../../ChannelHandler.h \
 		../../Sample.h
 
-../SpiralPluginGUI.o: ../SpiralPluginGUI.C \
-		../SpiralPluginGUI.h \
-		../SpiralPlugin.h \
-		../../ChannelHandler.h \
-		../../../GUI/Widgets/SpiralGUI.H
-
-../../../GUI/Widgets/SpiralGUI.o: ../../../GUI/Widgets/SpiralGUI.C \
-		../../../GUI/Widgets/SpiralGUI.H
-
-../Widgets/Fl_VU_Meter.o: ../Widgets/Fl_VU_Meter.cxx \
-		../Widgets/Fl_VU_Meter.h
-
-../Widgets/Fl_SevenSeg.o: ../Widgets/Fl_SevenSeg.cxx \
-		../Widgets/Fl_SevenSeg.H
-
 ../../Sample.o: ../../Sample.C \
 		../../Sample.h
 
 MeterPlugin.o: MeterPlugin.C \
 		MeterPlugin.h \
-		MeterPluginGUI.h \
-                ../SpiralPluginGUI.h \
 		../SpiralPlugin.h \
-		../../Sample.h \
-		SpiralIcon.xpm
-
-MeterPluginGUI.o: MeterPluginGUI.C \
-		MeterPluginGUI.h \
-		MeterPlugin.h \
-		../SpiralPluginGUI.h \
-		../SpiralPlugin.h \
-		../../../GUI/Widgets/SpiralGUI.H \
-		../Widgets/Fl_VU_Meter.h \
-		../Widgets/Fl_SevenSeg.H \
 		../../Sample.h
 
 ../../ChannelHandler.o: ../../ChannelHandler.C \

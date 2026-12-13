@@ -119,36 +119,14 @@ install:
 		../../ChannelHandler.h \
 		../../Sample.h
 
-../SpiralPluginGUI.o: ../SpiralPluginGUI.C \
-		../SpiralPluginGUI.h \
-		../SpiralPlugin.h \
-		../../ChannelHandler.h \
-		../../../GUI/Widgets/SpiralGUI.H
-
-../Widgets/Fl_Knob.o: ../Widgets/Fl_Knob.cxx \
-		../Widgets/Fl_Knob.H
-
-../../../GUI/Widgets/SpiralGUI.o: ../../../GUI/Widgets/SpiralGUI.C \
-		../../../GUI/Widgets/SpiralGUI.H
-
 ../../Sample.o: ../../Sample.C \
 		../../Sample.h
 
 FlipflopPlugin.o: FlipflopPlugin.C \
 		FlipflopPlugin.h \
-		FlipflopPluginGUI.h \
 		../../NoteTable.h \
-		../SpiralPlugin.h \
-		../SpiralPluginGUI.h \
-		SpiralIcon.xpm
+		../SpiralPlugin.h
 
-FlipflopPluginGUI.o: FlipflopPluginGUI.C \
-		FlipflopPlugin.h \
-		FlipflopPluginGUI.h \
-		../SpiralPlugin.h \
-		../SpiralPluginGUI.h \
-		../Widgets/Fl_Knob.H \
-		../../../GUI/Widgets/SpiralGUI.H
 
 ../../ChannelHandler.o: ../../ChannelHandler.C \
 		../../ChannelHandler.h

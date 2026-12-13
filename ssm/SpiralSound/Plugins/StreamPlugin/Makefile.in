@@ -131,21 +131,6 @@ install:
 		../../ChannelHandler.h \
 		../../Sample.h
 
-../SpiralPluginGUI.o: ../SpiralPluginGUI.C \
-		../SpiralPluginGUI.h \
-		../SpiralPlugin.h \
-		../../ChannelHandler.h \
-		../../../GUI/Widgets/SpiralGUI.H
-
-../Widgets/Fl_Knob.o: ../Widgets/Fl_Knob.cxx \
-		../Widgets/Fl_Knob.H
-
-../../../GUI/Widgets/SpiralGUI.o: ../../../GUI/Widgets/SpiralGUI.C \
-		../../../GUI/Widgets/SpiralGUI.H
-
-../Widgets/Fl_SevenSeg.o: ../Widgets/Fl_SevenSeg.cxx \
-		../Widgets/Fl_SevenSeg.H
-
 ../../Sample.o: ../../Sample.C \
 		../../Sample.h
 
@@ -155,24 +140,10 @@ install:
 
 StreamPlugin.o: StreamPlugin.C \
 		StreamPlugin.h \
-		StreamPluginGUI.h \
-		../SpiralPluginGUI.h \
 		../SpiralPlugin.h \
 		../../Sample.h \
 		../../RiffWav.h \
-		SpiralIcon.xpm \
 		../../NoteTable.h
-
-StreamPluginGUI.o: StreamPluginGUI.C \
-		StreamPluginGUI.h \
-		StreamPlugin.h \
-		../SpiralPlugin.h \
-		../SpiralPluginGUI.h \
-		../../Sample.h \
-		../../RiffWav.h \
-		../../../GUI/Widgets/SpiralGUI.H \
-		../Widgets/Fl_Knob.H \
-		../Widgets/Fl_SevenSeg.H
 
 ../../ChannelHandler.o: ../../ChannelHandler.C \
 		../../ChannelHandler.h

@@ -116,32 +116,13 @@ install:
 		../../ChannelHandler.h \
 		../../Sample.h
 
-../SpiralPluginGUI.o: ../SpiralPluginGUI.C \
-		../SpiralPluginGUI.h \
-		../SpiralPlugin.h \
-		../../ChannelHandler.h \
-		../../../GUI/Widgets/SpiralGUI.H
-
-../../../GUI/Widgets/SpiralGUI.o: ../../../GUI/Widgets/SpiralGUI.C \
-		../../../GUI/Widgets/SpiralGUI.H
-
 ../../Sample.o: ../../Sample.C \
 		../../Sample.h
 
 TransposePlugin.o: TransposePlugin.C \
 		TransposePlugin.h \
-		TransposePluginGUI.h \
 		../../NoteTable.h \
-		../SpiralPlugin.h \
-		../SpiralPluginGUI.h \
-		SpiralIcon.xpm
-
-TransposePluginGUI.o: TransposePluginGUI.C \
-		TransposePlugin.h \
-		TransposePluginGUI.h \
-                ../SpiralPlugin.h \
-		../SpiralPluginGUI.h \
-		../../../GUI/Widgets/SpiralGUI.H
+		../SpiralPlugin.h
 
 ../../ChannelHandler.o: ../../ChannelHandler.C \
 		../../ChannelHandler.h

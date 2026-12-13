@@ -27,9 +27,6 @@
 //#include <unistd.h>
 //#include <limits.h>
 #include "DiskWriterPlugin.h"
-#include "DiskWriterPluginGUI.h"
-#include <FL/fl_file_chooser.H>
-#include "SpiralIcon.xpm"
 
 using namespace std;
 
@@ -45,10 +42,6 @@ extern "C"
 {
 
 SpiralPlugin* SpiralPlugin_CreateInstance() { return new DiskWriterPlugin; }
-
-char** SpiralPlugin_GetIcon() { return SpiralIcon_xpm; }
-
-int SpiralPlugin_GetID() { return 41; }
 
 string SpiralPlugin_GetGroupName() { return "InputOutput"; }
 

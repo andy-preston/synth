@@ -1,7 +1,7 @@
 #! /bin/sh
 
 # Guess values for system-dependent variables and create Makefiles.
-# Generated automatically using autoconf version 2.13 
+# Generated automatically using autoconf version 2.13
 # Copyright (C) 1992, 93, 94, 95, 96 Free Software Foundation, Inc.
 #
 # This configure script is free software; the Free Software Foundation
@@ -1103,7 +1103,7 @@ fi
 echo "$ac_t""$ac_cv_c_const" 1>&6
 if test $ac_cv_c_const = no; then
   cat >> confdefs.h <<\EOF
-#define const 
+#define const
 EOF
 
 fi
@@ -1139,7 +1139,7 @@ echo "$ac_t""$ac_cv_c_inline" 1>&6
 case "$ac_cv_c_inline" in
   inline | yes) ;;
   no) cat >> confdefs.h <<\EOF
-#define inline 
+#define inline
 EOF
  ;;
   *)  cat >> confdefs.h <<EOF
@@ -1428,11 +1428,11 @@ fi
 fi
 if test "$use_liblrdf" = "y"; then
    cat >> confdefs.h <<\EOF
-#define HAVE_LIBLRDF 
+#define HAVE_LIBLRDF
 EOF
 
    LRDFLIBS="-llrdf"
-   
+
 fi
 
 amidi_message=""
@@ -1526,14 +1526,14 @@ fi
 fi
 if test "$use_alsa_midi" = "y"; then
    cat >> confdefs.h <<\EOF
-#define USE_ALSA_MIDI 
+#define USE_ALSA_MIDI
 EOF
 
    AMIDILIBS="-lasound"
-   
+
 else
    cat >> confdefs.h <<\EOF
-#define USE_OSS_MIDI 
+#define USE_OSS_MIDI
 EOF
 
 fi
@@ -1629,11 +1629,11 @@ fi
 fi
 if test "$use_sndfile" = "y"; then
    cat >> confdefs.h <<\EOF
-#define USE_LIBSNDFILE 
+#define USE_LIBSNDFILE
 EOF
 
    SFLIBS="-lsndfile"
-   
+
 fi
 
 
@@ -1671,7 +1671,7 @@ if eval "test \"`echo '$ac_cv_header_'$ac_safe`\" = yes"; then
   cat >> confdefs.h <<EOF
 #define $ac_tr_hdr 1
 EOF
- 
+
 else
   echo "$ac_t""no" 1>&6
 fi
@@ -1737,13 +1737,13 @@ else
   /*)
   ac_cv_path_FLTK_CONFIG="$FLTK_CONFIG" # Let the user override the test with a path.
   ;;
-  ?:/*)			 
+  ?:/*)
   ac_cv_path_FLTK_CONFIG="$FLTK_CONFIG" # Let the user override the test with a dos path.
   ;;
   *)
   IFS="${IFS= 	}"; ac_save_ifs="$IFS"; IFS=":"
   ac_dummy="$PATH"
-  for ac_dir in $ac_dummy; do 
+  for ac_dir in $ac_dummy; do
     test -z "$ac_dir" && ac_dir=.
     if test -f $ac_dir/$ac_word; then
       ac_cv_path_FLTK_CONFIG="$ac_dir/$ac_word"
@@ -1849,35 +1849,11 @@ else
   # Look for the header file in a standard set of common directories.
 # Check X11 before X11Rn because it is often a symlink to the current release.
   for ac_dir in               \
-    /usr/X11/include          \
-    /usr/X11R6/include        \
-    /usr/X11R5/include        \
-    /usr/X11R4/include        \
-                              \
-    /usr/include/X11          \
-    /usr/include/X11R6        \
-    /usr/include/X11R5        \
-    /usr/include/X11R4        \
-                              \
-    /usr/local/X11/include    \
-    /usr/local/X11R6/include  \
-    /usr/local/X11R5/include  \
-    /usr/local/X11R4/include  \
-                              \
-    /usr/local/include/X11    \
-    /usr/local/include/X11R6  \
-    /usr/local/include/X11R5  \
-    /usr/local/include/X11R4  \
-                              \
-    /usr/X386/include         \
-    /usr/x386/include         \
-    /usr/XFree86/include/X11  \
                               \
     /usr/include              \
     /usr/local/include        \
     /usr/unsupported/include  \
     /usr/athena/include       \
-    /usr/local/x11r5/include  \
     /usr/lpp/Xamples/include  \
                               \
     /usr/openwin/include      \
@@ -1924,40 +1900,10 @@ else
 # First see if replacing the include by lib works.
 # Check X11 before X11Rn because it is often a symlink to the current release.
 for ac_dir in `echo "$ac_x_includes" | sed s/include/lib/` \
-    /usr/X11/lib          \
-    /usr/X11R6/lib        \
-    /usr/X11R5/lib        \
-    /usr/X11R4/lib        \
-                          \
-    /usr/lib/X11          \
-    /usr/lib/X11R6        \
-    /usr/lib/X11R5        \
-    /usr/lib/X11R4        \
-                          \
-    /usr/local/X11/lib    \
-    /usr/local/X11R6/lib  \
-    /usr/local/X11R5/lib  \
-    /usr/local/X11R4/lib  \
-                          \
-    /usr/local/lib/X11    \
-    /usr/local/lib/X11R6  \
-    /usr/local/lib/X11R5  \
-    /usr/local/lib/X11R4  \
-                          \
-    /usr/X386/lib         \
-    /usr/x386/lib         \
-    /usr/XFree86/lib/X11  \
                           \
     /usr/lib              \
     /usr/local/lib        \
     /usr/unsupported/lib  \
-    /usr/athena/lib       \
-    /usr/local/x11r5/lib  \
-    /usr/lpp/Xamples/lib  \
-    /lib/usr/lib/X11	  \
-                          \
-    /usr/openwin/lib      \
-    /usr/openwin/share/lib \
     ; \
 do
   for ac_extension in a so sl; do
@@ -2633,7 +2579,7 @@ if eval "test \"`echo '$ac_cv_header_'$ac_safe`\" = yes"; then
   cat >> confdefs.h <<EOF
 #define $ac_tr_hdr 1
 EOF
- 
+
 else
   echo "$ac_t""no" 1>&6
 fi
@@ -2715,7 +2661,7 @@ if eval "test \"`echo '$ac_cv_header_'$ac_safe`\" = yes"; then
   cat >> confdefs.h <<EOF
 #define $ac_tr_hdr 1
 EOF
- 
+
 else
   echo "$ac_t""no" 1>&6
 fi
@@ -2814,7 +2760,7 @@ if eval "test \"`echo '$ac_cv_header_'$ac_safe`\" = yes"; then
   cat >> confdefs.h <<EOF
 #define $ac_tr_hdr 1
 EOF
- 
+
 else
   echo "$ac_t""no" 1>&6
 fi
@@ -3070,14 +3016,10 @@ s%@PLUGINDIR@%$PLUGINDIR%g
 s%@LRDFLIBS@%$LRDFLIBS%g
 s%@AMIDILIBS@%$AMIDILIBS%g
 s%@SFLIBS@%$SFLIBS%g
-s%@FLTK_CONFIG@%$FLTK_CONFIG%g
 s%@X_CFLAGS@%$X_CFLAGS%g
 s%@X_PRE_LIBS@%$X_PRE_LIBS%g
 s%@X_LIBS@%$X_LIBS%g
 s%@X_EXTRA_LIBS@%$X_EXTRA_LIBS%g
-s%@FLTK_CXXFLAGS@%$FLTK_CXXFLAGS%g
-s%@FLTK_CFLAGS@%$FLTK_CFLAGS%g
-s%@FLTK_LIBS@%$FLTK_LIBS%g
 s%@PLUGINLIST@%$PLUGINLIST%g
 
 CEOF

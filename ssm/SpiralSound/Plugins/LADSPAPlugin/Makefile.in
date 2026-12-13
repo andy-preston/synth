@@ -134,21 +134,6 @@ install:
 		../../ChannelHandler.h \
 		../../Sample.h
 
-../SpiralPluginGUI.o: ../SpiralPluginGUI.C \
-		../SpiralPluginGUI.h \
-		../SpiralPlugin.h \
-		../../ChannelHandler.h \
-		../../../GUI/Widgets/SpiralGUI.H
-
-../Widgets/Fl_Knob.o: ../Widgets/Fl_Knob.cxx \
-		../Widgets/Fl_Knob.H
-
-../Widgets/Fl_LED_Button.o: ../Widgets/Fl_LED_Button.cxx \
-		../Widgets/Fl_LED_Button.H
-
-../../../GUI/Widgets/SpiralGUI.o: ../../../GUI/Widgets/SpiralGUI.C \
-		../../../GUI/Widgets/SpiralGUI.H
-
 ../../Sample.o: ../../Sample.C \
 		../../Sample.h
 
@@ -156,20 +141,7 @@ LADSPAPlugin.o: LADSPAPlugin.C \
 		LADSPAPlugin.h \
 		../SpiralPlugin.h \
 		../../Sample.h \
-		LADSPAPluginGUI.h \
-		../SpiralPluginGUI.h \
-		LADSPAInfo.h \
-		SpiralIcon.xpm
-
-LADSPAPluginGUI.o: LADSPAPluginGUI.C \
-		LADSPAPluginGUI.h \
-		../Widgets/Fl_Knob.H \
-		LADSPAPlugin.h \
-		../SpiralPlugin.h \
-		../../Sample.h \
-		../SpiralPluginGUI.h \
-		../Widgets/Fl_Knob.H \
-		../Widgets/Fl_LED_Button.H
+		LADSPAInfo.h
 
 ../../ChannelHandler.o: ../../ChannelHandler.C \
 		../../ChannelHandler.h

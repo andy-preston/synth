@@ -123,33 +123,13 @@ install:
 		../../ChannelHandler.h \
 		../../Sample.h
 
-../SpiralPluginGUI.o: ../SpiralPluginGUI.C \
-		../SpiralPluginGUI.h \
-		../SpiralPlugin.h \
-		../../ChannelHandler.h \
-		../../../GUI/Widgets/SpiralGUI.H
-
-../../../GUI/Widgets/SpiralGUI.o: ../../../GUI/Widgets/SpiralGUI.C \
-		../../../GUI/Widgets/SpiralGUI.H
-
 ../../Sample.o: ../../Sample.C \
 		../../Sample.h
 
 SplitSwitchPlugin.o: SplitSwitchPlugin.C \
 		SplitSwitchPlugin.h \
-		SplitSwitchPluginGUI.h \
-		../SpiralPluginGUI.h \
 		../SpiralPlugin.h \
-		../../Sample.h \
-		SpiralIcon.xpm
-
-SplitSwitchPluginGUI.o: SplitSwitchPluginGUI.C \
-		SplitSwitchPluginGUI.h \
-		SplitSwitchPlugin.h \
-		../SpiralPluginGUI.h \
-		../SpiralPlugin.h \
-		../../Sample.h \
-		../../../GUI/Widgets/SpiralGUI.H
+		../../Sample.h
 
 ../../ChannelHandler.o: ../../ChannelHandler.C \
 		../../ChannelHandler.h

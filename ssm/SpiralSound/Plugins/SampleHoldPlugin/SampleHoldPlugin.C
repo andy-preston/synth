@@ -16,9 +16,6 @@
  *  Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA 02111-1307, USA.
 */
 #include "SampleHoldPlugin.h"
-#include "SampleHoldPluginGUI.h"
-#include <FL/Fl_Button.h>
-#include "SpiralIcon.xpm"
 
 using namespace std;
 
@@ -26,11 +23,6 @@ extern "C" {
 SpiralPlugin* SpiralPlugin_CreateInstance()
 {
 	return new SampleHoldPlugin;
-}
-
-char** SpiralPlugin_GetIcon()
-{
-	return SpiralIcon_xpm;
 }
 
 int SpiralPlugin_GetID()
@@ -54,7 +46,7 @@ SampleHoldPlugin::SampleHoldPlugin()
 	m_PluginInfo.NumInputs=2;
 	m_PluginInfo.NumOutputs=1;
 	m_PluginInfo.PortTips.push_back("Input");
-	m_PluginInfo.PortTips.push_back("Clock");	
+	m_PluginInfo.PortTips.push_back("Clock");
 	m_PluginInfo.PortTips.push_back("Out");
 }
 
@@ -63,7 +55,7 @@ SampleHoldPlugin::~SampleHoldPlugin()
 }
 
 PluginInfo &SampleHoldPlugin::Initialise(const HostInfo *Host)
-{	
+{
 	PluginInfo& Info = SpiralPlugin::Initialise(Host);
 	m_val = 0;
 	m_flag = 0;
@@ -83,8 +75,8 @@ void SampleHoldPlugin::Execute()
 	{
 		for (int i=0;i<m_HostInfo->BUFSIZE;i++)
 		{
-			float v = GetInput(0,i); 
-			float c = GetInput(1,i); 
+			float v = GetInput(0,i);
+			float c = GetInput(1,i);
 			if (c > 0.666)
 			{
 				if (!m_flag)

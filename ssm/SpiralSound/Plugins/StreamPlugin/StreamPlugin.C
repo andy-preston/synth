@@ -16,9 +16,6 @@
  *  Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA 02111-1307, USA.
 */
 #include "StreamPlugin.h"
-#include "StreamPluginGUI.h"
-#include <FL/Fl_Button.h>
-#include "SpiralIcon.xpm"
 #include "../../NoteTable.h"
 #include <stdio.h>
 
@@ -33,11 +30,6 @@ extern "C" {
 SpiralPlugin* SpiralPlugin_CreateInstance()
 {
 	return new StreamPlugin;
-}
-
-char** SpiralPlugin_GetIcon()
-{
-	return SpiralIcon_xpm;
 }
 
 int SpiralPlugin_GetID()
@@ -114,7 +106,7 @@ void StreamPlugin::Execute() {
                m_StreamPos = 0;
             }
 
-            if (m_Pos<0) {	
+            if (m_Pos<0) {
                m_Pos = m_SampleSize - 1;
                m_StreamPos -= m_SampleSize;
                FinTrig = m_StreamPos < 0;
@@ -127,7 +119,7 @@ void StreamPlugin::Execute() {
                if ((m_File.GetSize() - m_StreamPos) < 256)
 		 m_SampleSize = m_File.GetSize() - m_StreamPos;
  	       else
-		 m_SampleSize = 256;	
+		 m_SampleSize = 256;
 
                m_File.LoadChunk (m_SampleSize, m_SampleL, m_SampleR);
             }
@@ -144,7 +136,7 @@ void StreamPlugin::Execute() {
                if ((m_File.GetSize() - m_StreamPos) < 256)
 		 m_SampleSize = m_File.GetSize() - m_StreamPos;
  	       else
-		 m_SampleSize = 256;	
+		 m_SampleSize = 256;
 
                m_File.LoadChunk (m_SampleSize, m_SampleL, m_SampleR);
             }
@@ -206,7 +198,7 @@ void StreamPlugin::OpenStream (void) {
      if (m_File.GetSize() < 256)
        m_SampleSize = m_File.GetSize();
      else
-       m_SampleSize = 256;	
+       m_SampleSize = 256;
 
      m_SampleL.Allocate (m_SampleSize);
      m_SampleR.Allocate (m_SampleSize);

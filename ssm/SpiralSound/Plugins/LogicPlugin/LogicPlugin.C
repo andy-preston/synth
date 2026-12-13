@@ -17,9 +17,6 @@
 */
 #include <stdio.h>
 #include "LogicPlugin.h"
-#include "LogicPluginGUI.h"
-#include <FL/Fl_Button.h>
-#include "SpiralIcon.xpm"
 #include "../../NoteTable.h"
 
 using namespace std;
@@ -28,11 +25,6 @@ extern "C" {
 SpiralPlugin* SpiralPlugin_CreateInstance()
 {
 	return new LogicPlugin;
-}
-
-char** SpiralPlugin_GetIcon()
-{
-	return SpiralIcon_xpm;
 }
 
 int SpiralPlugin_GetID()

@@ -17,9 +17,6 @@
 */
 #include <math.h>
 #include "AmpPlugin.h"
-#include "AmpPluginGUI.h"
-#include <FL/Fl_Button.h>
-#include "SpiralIcon.xpm"
 
 #define PI 3.141592654
 
@@ -29,11 +26,6 @@ extern "C" {
 SpiralPlugin* SpiralPlugin_CreateInstance()
 {
 	return new AmpPlugin;
-}
-
-char** SpiralPlugin_GetIcon()
-{
-	return SpiralIcon_xpm;
 }
 
 int SpiralPlugin_GetID()
@@ -85,28 +77,28 @@ SpiralGUIType *AmpPlugin::CreateGUI()
 void AmpPlugin::Execute()
 {
 	float in;
-	
+
 	for (int n=0; n<m_HostInfo->BUFSIZE; n++)
 	{
 		in = GetInput(0,n);
 		in *= m_Gain+GetInput(1,n);
 		in += (-m_DC)+GetInput(2,n);
 		SetOutput(0,n,in);
-                //cerr << m_Gain << " ";	 
-	}		
+                //cerr << m_Gain << " ";
+	}
 }
-	
+
 void AmpPlugin::Randomise()
 {
 }
-	
+
 void AmpPlugin::StreamOut(ostream &s)
 {
 	s<<m_Version<<" "<<m_Gain<<" "<<m_DC<<" ";
 }
 
 void AmpPlugin::StreamIn(istream &s)
-{	
+{
 	int version;
 	s>>version;
 	s>>m_Gain>>m_DC;

@@ -16,10 +16,7 @@
  *  Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA 02111-1307, USA.
 */
 #include "OscillatorPlugin.h"
-#include "OscillatorPluginGUI.h"
-#include <FL/Fl_Button.h>
 #include <limits.h>
-#include "SpiralIcon.xpm"
 
 using namespace std;
 
@@ -33,11 +30,6 @@ extern "C" {
 SpiralPlugin* SpiralPlugin_CreateInstance()
 {
 	return new OscillatorPlugin;
-}
-
-char** SpiralPlugin_GetIcon()
-{
-	return SpiralIcon_xpm;
 }
 
 int SpiralPlugin_GetID()
@@ -85,7 +77,7 @@ m_SHModBuf(NULL)
 	m_AudioCH->Register("PulseWidth",&m_PulseWidth);
 	m_AudioCH->Register("Type",(char*)&m_Type);
 	m_AudioCH->Register("SHLen",&m_SHLen);
-	m_AudioCH->Register("ModAmount",&m_ModAmount);	
+	m_AudioCH->Register("ModAmount",&m_ModAmount);
 }
 
 OscillatorPlugin::~OscillatorPlugin()

@@ -137,48 +137,13 @@ install:
 		../../ChannelHandler.h \
 		../../Sample.h
 
-../SpiralPluginGUI.o: ../SpiralPluginGUI.C \
-		../SpiralPluginGUI.h \
-		../SpiralPlugin.h \
-		../../ChannelHandler.h \
-		../../../GUI/Widgets/SpiralGUI.H
-
-../Widgets/Fl_Knob.o: ../Widgets/Fl_Knob.cxx \
-		../Widgets/Fl_Knob.H
-
-../Widgets/Fl_LED_Button.o: ../Widgets/Fl_LED_Button.cxx \
-		../Widgets/Fl_LED_Button.H
-
-../../../GUI/Widgets/SpiralGUI.o: ../../../GUI/Widgets/SpiralGUI.C \
-		../../../GUI/Widgets/SpiralGUI.H
-
 ../../Sample.o: ../../Sample.C \
 		../../Sample.h
 
 WaveTablePlugin.o: WaveTablePlugin.C \
 		WaveTablePlugin.h \
-		WaveTablePluginGUI.h \
 		../SpiralPlugin.h \
-		../SpiralPluginGUI.h \
-		../../Sample.h \
-		SpiralIcon.xpm
-
-WaveTablePluginGUI.o: WaveTablePluginGUI.C \
-		WaveTablePluginGUI.h \
-		WaveTablePlugin.h \
-                ../SpiralPluginGUI.h \
-		../SpiralPlugin.h \
-		../Widgets/Fl_Knob.H \
-		../Widgets/Fl_LED_Button.H \
-		../../../GUI/Widgets/SpiralGUI.H \
-                ../GUI/WS_Square.h \
-                ../GUI/WS_Saw.h \
-                ../GUI/WS_RevSaw.h \
-                ../GUI/WS_Tri.h \
-                ../GUI/WS_Sine.h \
-                ../GUI/WS_Pulse1.h \
-                ../GUI/WS_Pulse2.h \
-                ../GUI/WS_InvSine.h
+		../../Sample.h
 
 ../../ChannelHandler.o: ../../ChannelHandler.C \
 		../../ChannelHandler.h

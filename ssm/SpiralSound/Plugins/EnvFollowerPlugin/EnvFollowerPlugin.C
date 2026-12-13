@@ -16,9 +16,6 @@
  *  Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA 02111-1307, USA.
 */
 #include "EnvFollowerPlugin.h"
-#include "EnvFollowerPluginGUI.h"
-#include <FL/Fl_Button.h>
-#include "SpiralIcon.xpm"
 
 using namespace std;
 
@@ -26,11 +23,6 @@ extern "C" {
 SpiralPlugin* SpiralPlugin_CreateInstance()
 {
 	return new EnvFollowerPlugin;
-}
-
-char** SpiralPlugin_GetIcon()
-{
-	return SpiralIcon_xpm;
 }
 
 int SpiralPlugin_GetID()
@@ -85,15 +77,15 @@ void EnvFollowerPlugin::Execute()
 	for (int n=0; n<m_HostInfo->BUFSIZE; n++)
 	{
 		Value = fabs(GetInput(0,n));
-		
+
 		if (Value>m_Value) m_Value+=(m_Attack*100);
 		else m_Value-=(m_Decay*100);
-		
+
 		SetOutput(0,n,m_Value);
 	}
 }
 
-void EnvFollowerPlugin::StreamOut(ostream &s) 
+void EnvFollowerPlugin::StreamOut(ostream &s)
 {
 	s<<m_Version<<" ";
 	s<<m_Attack<<" "<<m_Decay;

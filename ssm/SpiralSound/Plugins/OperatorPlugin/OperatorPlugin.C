@@ -14,11 +14,8 @@
  *  You should have received a copy of the GNU General Public License
  *  along with this program; if not, write to the Free Software
  *  Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA 02111-1307, USA.
-*/ 
+*/
 #include "OperatorPlugin.h"
-#include "OperatorPluginGUI.h"
-#include <FL/Fl_Button.h>
-#include "SpiralIcon.xpm"
 #include "../../NoteTable.h"
 
 using namespace std;
@@ -27,11 +24,6 @@ extern "C" {
 SpiralPlugin* SpiralPlugin_CreateInstance()
 {
 	return new OperatorPlugin;
-}
-
-char** SpiralPlugin_GetIcon()
-{
-	return SpiralIcon_xpm;
 }
 
 int SpiralPlugin_GetID()
@@ -58,10 +50,10 @@ m_Constant(0)
 	m_PluginInfo.Height=80;
 	m_PluginInfo.NumInputs=2;
 	m_PluginInfo.NumOutputs=1;
-	m_PluginInfo.PortTips.push_back("Input 1");	
-	m_PluginInfo.PortTips.push_back("Input 2");	
+	m_PluginInfo.PortTips.push_back("Input 1");
+	m_PluginInfo.PortTips.push_back("Input 2");
 	m_PluginInfo.PortTips.push_back("Output");
-		
+
 	m_AudioCH->Register("Operator",(int*)&m_Operator);
 	m_AudioCH->Register("Constant",&m_Constant);
 }
@@ -71,7 +63,7 @@ OperatorPlugin::~OperatorPlugin()
 }
 
 PluginInfo &OperatorPlugin::Initialise(const HostInfo *Host)
-{	
+{
 	return SpiralPlugin::Initialise(Host);
 }
 
@@ -83,50 +75,50 @@ SpiralGUIType *OperatorPlugin::CreateGUI()
 }
 
 void OperatorPlugin::Execute()
-{	
+{
 	float Freq=0, OldFreq=0;
-	switch (m_Operator) 
+	switch (m_Operator)
 	{
-		case ADD : 
+		case ADD :
 			if (InputExists(1))
 			{
 				for (int n=0; n<m_HostInfo->BUFSIZE; n++)
 				{
 					SetOutput(0,n,GetInput(0,n)+GetInput(1,n));
-				} 
+				}
 			}
 			else
 			{
 				for (int n=0; n<m_HostInfo->BUFSIZE; n++)
 				{
 					SetOutput(0,n,GetInput(0,n)+m_Constant);
-				} 
+				}
 			}
 			break;
-		case SUB : 
+		case SUB :
 			if (InputExists(1))
 			{
 				for (int n=0; n<m_HostInfo->BUFSIZE; n++)
 				{
 					SetOutput(0,n,GetInput(0,n)-GetInput(1,n));
-				} 
+				}
 			}
 			else
 			{
 				for (int n=0; n<m_HostInfo->BUFSIZE; n++)
 				{
 					SetOutput(0,n,GetInput(0,n)-m_Constant);
-				} 
+				}
 			}
 			break;
-		case DIV : 
+		case DIV :
 			if (InputExists(1))
 			{
 				for (int n=0; n<m_HostInfo->BUFSIZE; n++)
 				{
 					if (GetInput(1,n)==0) SetOutput(0,n,0);
 					else SetOutput(0,n,GetInput(0,n)/GetInput(1,n));
-				} 
+				}
 			}
 			else
 			{
@@ -134,7 +126,7 @@ void OperatorPlugin::Execute()
 				{
 					if (m_Constant==0) SetOutput(0,n,0);
 					else SetOutput(0,n,GetInput(0,n)/m_Constant);
-				} 
+				}
 			}
 			break;
 		case MUL :
@@ -169,7 +161,7 @@ void OperatorPlugin::StreamOut(ostream &s)
 	s<<(int)m_Operator<<" ";
 }
 
-void OperatorPlugin::StreamIn(istream &s) 
+void OperatorPlugin::StreamIn(istream &s)
 {
 	int version;
 	s>>version;

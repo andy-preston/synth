@@ -116,32 +116,13 @@ install:
 		../../ChannelHandler.h \
 		../../Sample.h
 
-../SpiralPluginGUI.o: ../SpiralPluginGUI.C \
-		../SpiralPluginGUI.h \
-		../SpiralPlugin.h \
-		../../ChannelHandler.h \
-		../../../GUI/Widgets/SpiralGUI.H
-
-../../../GUI/Widgets/SpiralGUI.o: ../../../GUI/Widgets/SpiralGUI.C \
-		../../../GUI/Widgets/SpiralGUI.H
-
 ../../Sample.o: ../../Sample.C \
 		../../Sample.h
 
 LogicPlugin.o: LogicPlugin.C \
 		LogicPlugin.h \
-		LogicPluginGUI.h \
 		../../NoteTable.h \
-		../SpiralPlugin.h \
-		../SpiralPluginGUI.h \
-		SpiralIcon.xpm
-
-LogicPluginGUI.o: LogicPluginGUI.C \
-		LogicPlugin.h \
-		LogicPluginGUI.h \
-		../SpiralPlugin.h \
-		../SpiralPluginGUI.h \
-		../../../GUI/Widgets/SpiralGUI.H
+		../SpiralPlugin.h
 
 ../../ChannelHandler.o: ../../ChannelHandler.C \
 		../../ChannelHandler.h

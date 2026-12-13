@@ -16,9 +16,6 @@
  *  Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA 02111-1307, USA.
 */
 #include "SeqSelectorPlugin.h"
-#include "SeqSelectorPluginGUI.h"
-#include <FL/Fl_Button.h>
-#include "SpiralIcon.xpm"
 #include "../../NoteTable.h"
 
 using namespace std;
@@ -27,11 +24,6 @@ extern "C" {
 SpiralPlugin* SpiralPlugin_CreateInstance()
 {
 	return new SeqSelectorPlugin;
-}
-
-char** SpiralPlugin_GetIcon()
-{
-	return SpiralIcon_xpm;
 }
 
 int SpiralPlugin_GetID()
@@ -54,20 +46,20 @@ SeqSelectorPlugin::SeqSelectorPlugin()
 	m_PluginInfo.Height=200;
 	m_PluginInfo.NumInputs=1;
 	m_PluginInfo.NumOutputs=8;
-	m_PluginInfo.PortTips.push_back("Trigger");	
-	m_PluginInfo.PortTips.push_back("CV One");	
-	m_PluginInfo.PortTips.push_back("CV Two");	
-	m_PluginInfo.PortTips.push_back("CV Three");	
-	m_PluginInfo.PortTips.push_back("CV Four");	
-	m_PluginInfo.PortTips.push_back("CV Five");	
-	m_PluginInfo.PortTips.push_back("CV Six");	
-	m_PluginInfo.PortTips.push_back("CV Seven");	
-	m_PluginInfo.PortTips.push_back("CV Eight");	
-	
+	m_PluginInfo.PortTips.push_back("Trigger");
+	m_PluginInfo.PortTips.push_back("CV One");
+	m_PluginInfo.PortTips.push_back("CV Two");
+	m_PluginInfo.PortTips.push_back("CV Three");
+	m_PluginInfo.PortTips.push_back("CV Four");
+	m_PluginInfo.PortTips.push_back("CV Five");
+	m_PluginInfo.PortTips.push_back("CV Six");
+	m_PluginInfo.PortTips.push_back("CV Seven");
+	m_PluginInfo.PortTips.push_back("CV Eight");
+
 	m_Pos=0;
 	m_Triggered=false;
-	m_UseRange=false;	
-	
+	m_UseRange=false;
+
 	m_AudioCH->Register("Num",&m_GUIArgs.Num);
 	m_AudioCH->Register("Line",&m_GUIArgs.Line);
 	m_AudioCH->Register("Val",&m_GUIArgs.Val);
@@ -79,7 +71,7 @@ SeqSelectorPlugin::~SeqSelectorPlugin()
 }
 
 PluginInfo &SeqSelectorPlugin::Initialise(const HostInfo *Host)
-{	
+{
 	return SpiralPlugin::Initialise(Host);
 }
 
@@ -94,7 +86,7 @@ void SeqSelectorPlugin::Execute()
 {
 	for (int n=0; n<m_HostInfo->BUFSIZE; n++)
 	{
-		// Sends momentary spike of value when triggered, 
+		// Sends momentary spike of value when triggered,
 		// works on the note off, rather than the first
 		// detection of a trigger value
 		if (GetInput(0,n)>0.1)
@@ -102,11 +94,11 @@ void SeqSelectorPlugin::Execute()
 			m_Triggered=true;
 		}
 		else
-		{			
-			if (m_Triggered==true && m_Lines.size()>0)			
-			{								
+		{
+			if (m_Triggered==true && m_Lines.size()>0)
+			{
 				m_Pos++;
-				
+
 				if (m_UseRange)
 				{
 					if (m_Pos>=m_End)
@@ -121,23 +113,23 @@ void SeqSelectorPlugin::Execute()
 						m_Pos=0;
 					}
 				}
-								
+
 				for(int i=0; i<8; i++)
-				{			
+				{
 					SetOutputPitch(i,n,NoteTable[(int)m_Lines[m_Pos].Value[i]]);
-				}														
-			}					
+				}
+			}
 			else
 			{
 				for(int i=0; i<8; i++)
 				{
 					// zero frequency
-					SetOutputPitch(i,n,-1);		
+					SetOutputPitch(i,n,-1);
 				}
 			}
-			
-			m_Triggered=false;						
-		}		
+
+			m_Triggered=false;
+		}
 	}
 }
 
@@ -150,14 +142,14 @@ void SeqSelectorPlugin::ExecuteCommands()
 			case SET_BEGIN : m_Begin=m_GUIArgs.Line; break;
 			case SET_END   : m_End=m_GUIArgs.Line; break;
 			case RANGE     : m_UseRange=m_GUIArgs.Val; break;
-			case ADD_LINE  : 
+			case ADD_LINE  :
 				{
 					Line NewLine;
-					if (m_Lines.size()) 
+					if (m_Lines.size())
 					{
 						for (int n=0; n<NUM_VALUES; n++) NewLine.Value[n]=m_Lines[m_Lines.size()-1].Value[n];
 					}
-					else 
+					else
 					{
 						for (int n=0; n<NUM_VALUES; n++) NewLine.Value[n]=0;
 					}
@@ -174,7 +166,7 @@ void SeqSelectorPlugin::StreamOut(ostream &s)
 {
 	s<<m_Version<<" ";
 	s<<m_Lines.size()<<" ";
-	
+
 	if (m_Lines.size()>0)
 	{
 		for (vector<Line>::iterator i = m_Lines.begin();
@@ -189,13 +181,13 @@ void SeqSelectorPlugin::StreamOut(ostream &s)
 }
 
 void SeqSelectorPlugin::StreamIn(istream &s)
-{	
+{
 	int version;
 	s>>version;
-	
+
 	int Num;
 	s>>Num;
-	
+
 	for (int i=0; i<Num; i++)
 	{
 		Line NewLine;
@@ -204,5 +196,5 @@ void SeqSelectorPlugin::StreamIn(istream &s)
 			s>>NewLine.Value[n];
 		}
 		m_Lines.push_back(NewLine);
-	}	
+	}
 }

@@ -14,11 +14,8 @@
  *  You should have received a copy of the GNU General Public License
  *  along with this program; if not, write to the Free Software
  *  Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA 02111-1307, USA.
-*/ 
+*/
 #include "TrigPlugin.h"
-#include "TrigPluginGUI.h"
-#include <FL/Fl_Button.h>
-#include "SpiralIcon.xpm"
 #include "../../NoteTable.h"
 
 using namespace std;
@@ -30,11 +27,6 @@ extern "C" {
 SpiralPlugin* SpiralPlugin_CreateInstance()
 {
 	return new TrigPlugin;
-}
-
-char** SpiralPlugin_GetIcon()
-{
-	return SpiralIcon_xpm;
 }
 
 int SpiralPlugin_GetID()
@@ -60,9 +52,9 @@ m_Operator(SIN)
 	m_PluginInfo.Height=80;
 	m_PluginInfo.NumInputs=1;
 	m_PluginInfo.NumOutputs=1;
-	m_PluginInfo.PortTips.push_back("Input");	
+	m_PluginInfo.PortTips.push_back("Input");
 	m_PluginInfo.PortTips.push_back("Output");
-		
+
 	m_AudioCH->Register("Operator",(int*)&m_Operator);
 }
 
@@ -71,7 +63,7 @@ TrigPlugin::~TrigPlugin()
 }
 
 PluginInfo &TrigPlugin::Initialise(const HostInfo *Host)
-{	
+{
 	return SpiralPlugin::Initialise(Host);
 }
 
@@ -83,22 +75,22 @@ SpiralGUIType *TrigPlugin::CreateGUI()
 }
 
 void TrigPlugin::Execute()
-{	
+{
 	float Freq=0, OldFreq=0;
-	
-	switch (m_Operator) 
+
+	switch (m_Operator)
 	{
-		case SIN : 
+		case SIN :
 			for (int n=0; n<m_HostInfo->BUFSIZE; n++)
 			{
 				SetOutput(0,n,sin(GetInput(0,n)*RAD));
-			} 
+			}
 			break;
-		case COS : 
+		case COS :
 			for (int n=0; n<m_HostInfo->BUFSIZE; n++)
 			{
 				SetOutput(0,n,cos(GetInput(0,n)*RAD));
-			} 
+			}
 			break;
 		case TAN :
 			for (int n=0; n<m_HostInfo->BUFSIZE; n++)

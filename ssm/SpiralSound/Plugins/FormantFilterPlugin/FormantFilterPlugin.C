@@ -17,9 +17,6 @@
 */
 #include <math.h>
 #include "FormantFilterPlugin.h"
-#include "FormantFilterPluginGUI.h"
-#include <FL/Fl_Button.h>
-#include "SpiralIcon.xpm"
 
 using namespace std;
 
@@ -61,11 +58,6 @@ SpiralPlugin* SpiralPlugin_CreateInstance()
 	return new FormantFilterPlugin;
 }
 
-char** SpiralPlugin_GetIcon()
-{
-	return SpiralIcon_xpm;
-}
-
 int SpiralPlugin_GetID()
 {
 	return 42;
@@ -96,9 +88,9 @@ m_Vowel(0)
 	m_PluginInfo.NumInputs=2;
 	m_PluginInfo.NumOutputs=1;
 	m_PluginInfo.PortTips.push_back("Input");
-	m_PluginInfo.PortTips.push_back("Vowel CV");	
-	m_PluginInfo.PortTips.push_back("Output");	
-	
+	m_PluginInfo.PortTips.push_back("Vowel CV");
+	m_PluginInfo.PortTips.push_back("Output");
+
 	m_AudioCH->Register("Vowel",&m_Vowel);
 }
 
@@ -107,8 +99,8 @@ FormantFilterPlugin::~FormantFilterPlugin()
 }
 
 PluginInfo &FormantFilterPlugin::Initialise(const HostInfo *Host)
-{	
-	return SpiralPlugin::Initialise(Host);		
+{
+	return SpiralPlugin::Initialise(Host);
 }
 
 SpiralGUIType *FormantFilterPlugin::CreateGUI()
@@ -121,12 +113,12 @@ SpiralGUIType *FormantFilterPlugin::CreateGUI()
 void FormantFilterPlugin::Execute()
 {
 	float res,o[5],out=0, in=0;
-	
+
 	for (int n=0; n<m_HostInfo->BUFSIZE; n++)
-	{		
+	{
 		//reset memory if disconnected, and skip out (prevents CPU spike)
-		if (! InputExists(0)) 
-		{	
+		if (! InputExists(0))
+		{
 			for (int i = 0; i < 5; i++)
 			{
 				for (int j = 0; j < 10; j++)
@@ -134,16 +126,16 @@ void FormantFilterPlugin::Execute()
 					memory[i][j] = 0;
 				}
 			}
-			out = 0;	 
+			out = 0;
 		}
 		else
 		{
 			in = GetInput(0,n);
-			
+
 			for (int v=0; v<5; v++)
 			{
 				res= (float) (coeff[v][0]*(in*0.1f) +
-						  coeff[v][1]*memory[v][0] +  
+						  coeff[v][1]*memory[v][0] +
 						  coeff[v][2]*memory[v][1] +
 						  coeff[v][3]*memory[v][2] +
 						  coeff[v][4]*memory[v][3] +
@@ -164,38 +156,38 @@ void FormantFilterPlugin::Execute()
 				memory[v][2]=memory[v][1];
 				memory[v][1]=memory[v][0];
 				memory[v][0]=(double) res;
-			
+
 				o[v]=res;
 			}
-			
-			if (InputExists(1)) 
-			{	
+
+			if (InputExists(1))
+			{
 				m_Vowel=fabs(GetInput(1,n))*4.0f;
 			}
-		
+
 			// mix between vowel sounds
-			if (m_Vowel<1) out=Linear(0,1,m_Vowel,o[1],o[0]); 
+			if (m_Vowel<1) out=Linear(0,1,m_Vowel,o[1],o[0]);
 			else if (m_Vowel>1 && m_Vowel<2) out=Linear(0,1,m_Vowel-1.0f,o[2],o[1]);
 			else if (m_Vowel>2 && m_Vowel<3) out=Linear(0,1,m_Vowel-2.0f,o[3],o[2]);
 			else if (m_Vowel>3 && m_Vowel<4) out=Linear(0,1,m_Vowel-3.0f,o[4],o[3]);
 			else if (m_Vowel==4) out=o[4];
-		}		
-		SetOutput(0,n,out);	 
+		}
+		SetOutput(0,n,out);
 	}
-		
+
 }
-	
+
 void FormantFilterPlugin::Randomise()
 {
 }
-	
+
 void FormantFilterPlugin::StreamOut(ostream &s)
 {
 	s<<m_Version<<" "<<m_Vowel<<" ";
 }
 
 void FormantFilterPlugin::StreamIn(istream &s)
-{	
+{
 	int version;
 	s>>version;
 	s>>m_Vowel;

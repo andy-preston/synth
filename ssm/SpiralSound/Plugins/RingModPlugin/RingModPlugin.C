@@ -17,9 +17,6 @@
 */
 #include <math.h>
 #include "RingModPlugin.h"
-#include "RingModPluginGUI.h"
-#include <FL/Fl_Button.h>
-#include "SpiralIcon.xpm"
 
 using namespace std;
 
@@ -27,11 +24,6 @@ extern "C" {
 SpiralPlugin* SpiralPlugin_CreateInstance()
 {
 	return new RingModPlugin;
-}
-
-char** SpiralPlugin_GetIcon()
-{
-	return SpiralIcon_xpm;
 }
 
 int SpiralPlugin_GetID()
@@ -55,10 +47,10 @@ m_Amount(1.0f)
 	m_PluginInfo.Height=80;
 	m_PluginInfo.NumInputs=2;
 	m_PluginInfo.NumOutputs=1;
-	m_PluginInfo.PortTips.push_back("Input 1");	
-	m_PluginInfo.PortTips.push_back("Input 2");	
-	m_PluginInfo.PortTips.push_back("Output");	
-	
+	m_PluginInfo.PortTips.push_back("Input 1");
+	m_PluginInfo.PortTips.push_back("Input 2");
+	m_PluginInfo.PortTips.push_back("Output");
+
 	m_AudioCH->Register("Amount",&m_Amount);
 }
 
@@ -67,7 +59,7 @@ RingModPlugin::~RingModPlugin()
 }
 
 PluginInfo &RingModPlugin::Initialise(const HostInfo *Host)
-{	
+{
 	return SpiralPlugin::Initialise(Host);
 }
 
@@ -83,20 +75,20 @@ void RingModPlugin::Execute()
 	for (int n=0; n<m_HostInfo->BUFSIZE; n++)
 	{
 		SetOutput(0,n,GetInput(0,n)*GetInput(1,n)*m_Amount);
-	}		
+	}
 }
-	
+
 void RingModPlugin::Randomise()
 {
 }
-	
+
 void RingModPlugin::StreamOut(ostream &s)
 {
 	s<<m_Version<<" "<<m_Amount<<" ";
 }
 
 void RingModPlugin::StreamIn(istream &s)
-{	
+{
 	int version;
 	s>>version;
 	s>>m_Amount;

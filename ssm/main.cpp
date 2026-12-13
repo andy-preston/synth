@@ -22,8 +22,6 @@
 
 #include <iostream>
 #include <cstdlib>
-#include <FL/Fl.H>
-#include <FL/Fl_Tooltip.h>
 #include <unistd.h>
 #include <sys/time.h>
 #include <sys/resource.h>
@@ -150,68 +148,60 @@ int main(int argc, char **argv)
 				<<"--PluginPath <PATH> : look for plugins in the specified directory"<<endl;
 				exit(0);
 			}
-			else if (!strcmp(argv[a],"-v")) 
+			else if (!strcmp(argv[a],"-v"))
 			{
 				cout<<VER_STRING<<endl; exit(0);
-			} 			
+			}
 			else if (!strcmp(argv[a],"--PluginPath"))
 			{
 				a++;
 				cmd_pluginPath=argv[a];
 			}
-			else 
+			else
 			{
 				cmd_filename = argv[1];
 				cmd_specd = true;
 			}
 		}
-    }	
-	
-	// set some fltk defaults
-	Fl_Tooltip::size(10);	
-	Fl::visible_focus(false);
-	Fl::visual(FL_DOUBLE|FL_RGB);
-	
+    }
+
 	synth=new SynthModular;
 
-	// setup the synth
-	Fl_Window* win = synth->CreateWindow();
-	
-	synth->LoadPlugins(cmd_pluginPath);
+
+    synth->LoadPlugins(cmd_pluginPath);
 	win->xclass("");
-	if (GUI) win->show(1, argv); // prevents stuff happening before the plugins have loaded
-	
+
 	// spawn the audio thread
-	if (FIFO) 
-	{	
+	if (FIFO)
+	{
 		pthread_create_realtime(&watchdogthread,(void*(*)(void*))watchdog,NULL,sched_get_priority_max(SCHED_FIFO));
 		pthread_create_realtime(&loopthread,(void*(*)(void*))audioloop,NULL,sched_get_priority_max(SCHED_FIFO)-1);
 	}
-	else 
+	else
 	{
 		pthread_create(&loopthread,NULL,(void*(*)(void*))audioloop,NULL);
 		// reduce the priority of the gui
 		if (setpriority(PRIO_PROCESS,0,20)) cerr<<"Could not set priority for GUI thread"<<endl;
 	}
-	
-	// do we need to load a patch on startup? 
-    if (cmd_specd) synth->LoadPatch(cmd_filename.c_str());        
-	
+
+	// do we need to load a patch on startup?
+    if (cmd_specd) synth->LoadPatch(cmd_filename.c_str());
+
 	if (!GUI)
-	{	
+	{
 		// if there is no gui needed, there is nothing more to do here
 		Fl::check();
 		for (;;) sleep(1);
 	}
-	
+
     for (;;)
 	{
-    	if (!Fl::check()) break;    	
+    	if (!Fl::check()) break;
 		synth->UpdatePluginGUIs(); // deletes any if necc
 		usleep(10000);
 		gui_watchdog_check=1;
   	}
-	
+
 	//pthread_cancel(loopthread);
         delete synth;
 
@@ -223,7 +213,7 @@ int pthread_create_realtime (pthread_t *new_thread,
 			 void *(*start)(void *), void *arg,
 			 int priority)
 
-{	
+{
 	pthread_attr_t *rt_attributes;
 	struct sched_param *rt_param;
 	int retval;
@@ -244,12 +234,12 @@ int pthread_create_realtime (pthread_t *new_thread,
 		cerr << "Cannot set FIFO scheduling attributes for RT thread" << endl;
 
 	    }
-	    
+
 	    if (pthread_attr_setscope (rt_attributes, PTHREAD_SCOPE_SYSTEM)) {
 		cerr << "Cannot set scheduling scope for RT thread" << endl;
 
 	    }
-	    
+
 	    rt_param->sched_priority = priority;
 	    if (pthread_attr_setschedparam (rt_attributes, rt_param)) {
 		cerr << "Cannot set scheduling priority for RT thread" << endl;

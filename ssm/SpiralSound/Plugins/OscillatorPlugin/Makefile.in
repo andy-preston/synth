@@ -132,42 +132,11 @@ install:
 		../../ChannelHandler.h \
 		../../Sample.h
 
-../SpiralPluginGUI.o: ../SpiralPluginGUI.C \
-		../SpiralPluginGUI.h \
-		../SpiralPlugin.h \
-		../../ChannelHandler.h \
-		../../../GUI/Widgets/SpiralGUI.H
-
-../Widgets/Fl_Knob.o: ../Widgets/Fl_Knob.cxx \
-		../Widgets/Fl_Knob.H
-
-../Widgets/Fl_LED_Button.o: ../Widgets/Fl_LED_Button.cxx \
-		../Widgets/Fl_LED_Button.H
-
-../../../GUI/Widgets/SpiralGUI.o: ../../../GUI/Widgets/SpiralGUI.C \
-		../../../GUI/Widgets/SpiralGUI.H
-
 ../../Sample.o: ../../Sample.C \
 		../../Sample.h
 
 OscillatorPlugin.o: OscillatorPlugin.C \
 		OscillatorPlugin.h \
-		OscillatorPluginGUI.h \
-		../SpiralPlugin.h \
-		../SpiralPluginGUI.h \
-		../../Sample.h \
-		SpiralIcon.xpm
-
-OscillatorPluginGUI.o: OscillatorPluginGUI.C \
-		OscillatorPluginGUI.h \
-		OscillatorPlugin.h \
-		../Widgets/Fl_Knob.H \
-		../../../GUI/Widgets/SpiralGUI.H \
-		../Widgets/Fl_LED_Button.H \
-                ../GUI/WS_Square.h \
-                ../GUI/WS_Noise.h \
-                ../GUI/WS_Saw.h \
-		../SpiralPluginGUI.h \
 		../SpiralPlugin.h \
 		../../Sample.h
 

@@ -14,11 +14,8 @@
  *  You should have received a copy of the GNU General Public License
  *  along with this program; if not, write to the Free Software
  *  Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA 02111-1307, USA.
-*/ 
+*/
 #include "SplitterPlugin.h"
-#include "SplitterPluginGUI.h"
-#include <FL/Fl_Button.h>
-#include "SpiralIcon.xpm"
 
 using namespace std;
 
@@ -26,11 +23,6 @@ extern "C" {
 SpiralPlugin* SpiralPlugin_CreateInstance()
 {
 	return new SplitterPlugin;
-}
-
-char** SpiralPlugin_GetIcon()
-{
-	return SpiralIcon_xpm;
 }
 
 int SpiralPlugin_GetID()
@@ -53,7 +45,7 @@ SplitterPlugin::SplitterPlugin()
 	m_PluginInfo.Height=125;
 	m_PluginInfo.NumInputs=1;
 	m_PluginInfo.NumOutputs=4;
-	m_PluginInfo.PortTips.push_back("Input");	
+	m_PluginInfo.PortTips.push_back("Input");
 	m_PluginInfo.PortTips.push_back("Out one");
 	m_PluginInfo.PortTips.push_back("Out two");
 	m_PluginInfo.PortTips.push_back("Out three");
@@ -65,7 +57,7 @@ SplitterPlugin::~SplitterPlugin()
 }
 
 PluginInfo &SplitterPlugin::Initialise(const HostInfo *Host)
-{	
+{
 	return SpiralPlugin::Initialise(Host);
 }
 
@@ -82,7 +74,7 @@ void SplitterPlugin::Execute()
 	GetOutputBuf(2)->Zero();
 	GetOutputBuf(1)->Zero();
 
-	if (InputExists(0))  
+	if (InputExists(0))
 	{
 		GetOutputBuf(0)->Mix(*GetInput(0),0);
 		GetOutputBuf(1)->Mix(*GetInput(0),0);

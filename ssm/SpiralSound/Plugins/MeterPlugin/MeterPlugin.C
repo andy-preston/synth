@@ -16,8 +16,6 @@
  *  Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA 02111-1307, USA.
 */
 #include "MeterPlugin.h"
-#include "MeterPluginGUI.h"
-#include "SpiralIcon.xpm"
 #include <stdio.h>
 
 using namespace std;
@@ -25,8 +23,6 @@ using namespace std;
 extern "C" {
 
 SpiralPlugin* SpiralPlugin_CreateInstance() { return new MeterPlugin; }
-
-char** SpiralPlugin_GetIcon() { return SpiralIcon_xpm; }
 
 int SpiralPlugin_GetID() { return 123; }
 

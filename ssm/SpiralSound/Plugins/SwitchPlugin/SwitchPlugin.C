@@ -16,9 +16,6 @@
  *  Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA 02111-1307, USA.
 */
 #include "SwitchPlugin.h"
-#include "SwitchPluginGUI.h"
-#include <FL/Fl_Button.h>
-#include "SpiralIcon.xpm"
 #include "../../NoteTable.h"
 
 using namespace std;
@@ -27,11 +24,6 @@ extern "C" {
 SpiralPlugin* SpiralPlugin_CreateInstance()
 {
 	return new SwitchPlugin;
-}
-
-char** SpiralPlugin_GetIcon()
-{
-	return SpiralIcon_xpm;
 }
 
 int SpiralPlugin_GetID()
@@ -80,7 +72,7 @@ SpiralGUIType *SwitchPlugin::CreateGUI()
 }
 
 void SwitchPlugin::Execute()
-{	
+{
 	for (int n=0; n<m_HostInfo->BUFSIZE; n++)
 	{
 		if (!m_Mix)
@@ -104,14 +96,14 @@ void SwitchPlugin::Execute()
 void SwitchPlugin::ExecuteCommands()
 {
 }
-	
-void SwitchPlugin::StreamOut(ostream &s) 
+
+void SwitchPlugin::StreamOut(ostream &s)
 {
 	s<<m_Version<<endl;
 	s<<m_Mix<<" ";
 }
 
-void SwitchPlugin::StreamIn(istream &s) 
+void SwitchPlugin::StreamIn(istream &s)
 {
 	int version;
 	s>>version;

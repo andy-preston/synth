@@ -126,37 +126,13 @@ install:
 		../../ChannelHandler.h \
 		../../Sample.h
 
-../SpiralPluginGUI.o: ../SpiralPluginGUI.C \
-		../SpiralPluginGUI.h \
-		../SpiralPlugin.h \
-		../../ChannelHandler.h \
-		../../../GUI/Widgets/SpiralGUI.H
-
-../Widgets/Fl_Knob.o: ../Widgets/Fl_Knob.cxx \
-		../Widgets/Fl_Knob.H
-
-../../../GUI/Widgets/SpiralGUI.o: ../../../GUI/Widgets/SpiralGUI.C \
-		../../../GUI/Widgets/SpiralGUI.H
-
 ../../Sample.o: ../../Sample.C \
 		../../Sample.h
 
 DelayPlugin.o: DelayPlugin.C \
 		DelayPlugin.h \
-		DelayPluginGUI.h \
 		../SpiralPlugin.h \
-		../SpiralPluginGUI.h \
-		../../Sample.h \
-		SpiralIcon.xpm
-
-DelayPluginGUI.o: DelayPluginGUI.C \
-		DelayPluginGUI.h \
-		DelayPlugin.h \
-		../SpiralPlugin.h \
-		../SpiralPluginGUI.h \
-		../../Sample.h \
-		../../../GUI/Widgets/SpiralGUI.H \
-		../Widgets/Fl_Knob.H
+		../../Sample.h
 
 ../../ChannelHandler.o: ../../ChannelHandler.C \
 		../../ChannelHandler.h

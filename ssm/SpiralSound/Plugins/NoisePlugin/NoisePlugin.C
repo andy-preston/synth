@@ -16,10 +16,7 @@
  *  Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA 02111-1307, USA.
 */
 #include "NoisePlugin.h"
-#include "NoisePluginGUI.h"
-#include <FL/Fl_Button.h>
 #include <limits.h>
-#include "SpiralIcon.xpm"
 
 using namespace std;
 
@@ -27,11 +24,6 @@ extern "C" {
 SpiralPlugin* SpiralPlugin_CreateInstance()
 {
 	return new NoisePlugin;
-}
-
-char** SpiralPlugin_GetIcon()
-{
-	return SpiralIcon_xpm;
 }
 
 int SpiralPlugin_GetID()
@@ -56,10 +48,10 @@ m_Type(WHITE)
 	m_PluginInfo.NumInputs=0;
 	m_PluginInfo.NumOutputs=1;
 	m_PluginInfo.PortTips.push_back("Output");
-	
+
 	b0=b1=b2=b3=b4=b5=b6=0;
-	
-	m_AudioCH->Register("Type",(char*)&m_Type);	
+
+	m_AudioCH->Register("Type",(char*)&m_Type);
 }
 
 NoisePlugin::~NoisePlugin()
@@ -67,7 +59,7 @@ NoisePlugin::~NoisePlugin()
 }
 
 PluginInfo &NoisePlugin::Initialise(const HostInfo *Host)
-{	
+{
 	return SpiralPlugin::Initialise(Host);
 }
 
@@ -75,7 +67,7 @@ SpiralGUIType *NoisePlugin::CreateGUI()
 {
 	return new NoisePluginGUI(m_PluginInfo.Width,
 										  m_PluginInfo.Height,
-										  this,m_AudioCH,m_HostInfo);									  
+										  this,m_AudioCH,m_HostInfo);
 }
 
 void NoisePlugin::Execute()
@@ -86,7 +78,7 @@ void NoisePlugin::Execute()
 		for (int n=0; n<m_HostInfo->BUFSIZE; n++)
 		{
 			White=(1.0f-((rand()%INT_MAX)/(float)INT_MAX)*2.0)*0.2f;
-		
+
 			b0 = 0.99886f * b0 + White * 0.0555179f;
  		 	b1 = 0.99332f * b1 + White * 0.0750759f;
   			b2 = 0.96900f * b2 + White * 0.1538520f;
@@ -95,7 +87,7 @@ void NoisePlugin::Execute()
   			b5 = -0.7616f * b5 - White * 0.0168980f;
   			Pink = b0 + b1 + b2 + b3 + b4 + b5 + b6 + White * 0.5362f;
   			b6 = White * 0.115926f;
-			
+
 			SetOutput(0,n,Pink);
 		}
 	}

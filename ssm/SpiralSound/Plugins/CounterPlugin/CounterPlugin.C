@@ -14,11 +14,8 @@
  *  You should have received a copy of the GNU General Public License
  *  along with this program; if not, write to the Free Software
  *  Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA 02111-1307, USA.
-*/ 
+*/
 #include "CounterPlugin.h"
-#include "CounterPluginGUI.h"
-#include <FL/Fl_Button.h>
-#include "SpiralIcon.xpm"
 #include "../../NoteTable.h"
 
 using namespace std;
@@ -27,11 +24,6 @@ extern "C" {
 SpiralPlugin* SpiralPlugin_CreateInstance()
 {
 	return new CounterPlugin;
-}
-
-char** SpiralPlugin_GetIcon()
-{
-	return SpiralIcon_xpm;
 }
 
 int SpiralPlugin_GetID()
@@ -58,7 +50,7 @@ m_CurrentLevel(1.0f)
 	m_PluginInfo.Height=50;
 	m_PluginInfo.NumInputs=1;
 	m_PluginInfo.NumOutputs=1;
-	m_PluginInfo.PortTips.push_back("Input");	
+	m_PluginInfo.PortTips.push_back("Input");
 	m_PluginInfo.PortTips.push_back("Output");
 
 	m_AudioCH->Register("Count",&m_Count);
@@ -69,7 +61,7 @@ CounterPlugin::~CounterPlugin()
 }
 
 PluginInfo &CounterPlugin::Initialise(const HostInfo *Host)
-{	
+{
 	return SpiralPlugin::Initialise(Host);
 }
 
@@ -81,9 +73,9 @@ SpiralGUIType *CounterPlugin::CreateGUI()
 }
 
 void CounterPlugin::Execute()
-{	
+{
 	bool Triggered;
-	
+
 	for (int n=0; n<m_HostInfo->BUFSIZE; n++)
 	{
 		if (GetInput(0,n)>0)
@@ -108,7 +100,7 @@ void CounterPlugin::Execute()
 			m_CurrentLevel=-m_CurrentLevel;
 			m_Current=0;
 		}
-		
+
 		SetOutput(0,n,m_CurrentLevel);
 	}
 }
@@ -116,14 +108,14 @@ void CounterPlugin::Execute()
 void CounterPlugin::ExecuteCommands()
 {
 }
-	
-void CounterPlugin::StreamOut(ostream &s) 
+
+void CounterPlugin::StreamOut(ostream &s)
 {
 	s<<m_Version<<endl;
 	s<<m_Count<<" "<<m_Current<<" ";
 }
 
-void CounterPlugin::StreamIn(istream &s) 
+void CounterPlugin::StreamIn(istream &s)
 {
 	int version;
 	s>>version;

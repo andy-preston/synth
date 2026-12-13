@@ -16,9 +16,6 @@
  *  Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA 02111-1307, USA.
 */
 #include "SmoothPlugin.h"
-#include "SmoothPluginGUI.h"
-#include <FL/Fl_Button.h>
-#include "SpiralIcon.xpm"
 
 using namespace std;
 
@@ -26,11 +23,6 @@ extern "C" {
 SpiralPlugin* SpiralPlugin_CreateInstance()
 {
 	return new SmoothPlugin;
-}
-
-char** SpiralPlugin_GetIcon()
-{
-	return SpiralIcon_xpm;
 }
 
 int SpiralPlugin_GetID()
@@ -56,9 +48,9 @@ m_Value(0)
 	m_PluginInfo.Height=80;
 	m_PluginInfo.NumInputs=1;
 	m_PluginInfo.NumOutputs=1;
-	m_PluginInfo.PortTips.push_back("Input");	
+	m_PluginInfo.PortTips.push_back("Input");
 	m_PluginInfo.PortTips.push_back("Output");
-	
+
 	m_AudioCH->Register("Up",&m_Up);
 	m_AudioCH->Register("Down",&m_Down);
 }
@@ -68,7 +60,7 @@ SmoothPlugin::~SmoothPlugin()
 }
 
 PluginInfo &SmoothPlugin::Initialise(const HostInfo *Host)
-{	
+{
 	return SpiralPlugin::Initialise(Host);
 }
 
@@ -85,15 +77,15 @@ void SmoothPlugin::Execute()
 	for (int n=0; n<m_HostInfo->BUFSIZE; n++)
 	{
 		Value = GetInput(0,n);
-		
+
 		if (Value>m_Value) m_Value+=m_Up*0.0001f;
 		else m_Value-=m_Down*0.0001f;
-		
+
 		SetOutput(0,n,m_Value);
 	}
 }
 
-void SmoothPlugin::StreamOut(ostream &s) 
+void SmoothPlugin::StreamOut(ostream &s)
 {
 	s<<m_Version<<" ";
 	s<<m_Up<<" "<<m_Down;
@@ -105,4 +97,4 @@ void SmoothPlugin::StreamIn(istream &s)
 	s>>m_Up>>m_Down;
 }
 
- 
+

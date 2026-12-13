@@ -24,9 +24,7 @@
 #include <cstring>
 #include <cmath>
 
-#include "SpiralIcon.xpm"
 #include "LADSPAPlugin.h"
-#include "LADSPAPluginGUI.h"
 #include "LADSPAInfo.h"
 
 using namespace std;
@@ -39,11 +37,6 @@ extern "C" {
 SpiralPlugin* SpiralPlugin_CreateInstance()
 {
 	return new LADSPAPlugin;
-}
-
-char** SpiralPlugin_GetIcon()
-{
-	return SpiralIcon_xpm;
 }
 
 int SpiralPlugin_GetID()
@@ -65,7 +58,7 @@ LADSPAPlugin::LADSPAPlugin()
 	if (!m_LADSPAInfo)
 	{
 		m_LADSPAInfo = new LADSPAInfo(false, "");
-	}	
+	}
 
 	m_PlugDesc = NULL;
 
@@ -133,7 +126,7 @@ LADSPAPlugin::~LADSPAPlugin()
 	{
 		delete m_LADSPAInfo;
 		m_LADSPAInfo = NULL;
-	}	
+	}
 }
 
 PluginInfo &LADSPAPlugin::Initialise(const HostInfo *Host)

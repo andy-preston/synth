@@ -14,12 +14,9 @@
  *  You should have received a copy of the GNU General Public License
  *  along with this program; if not, write to the Free Software
  *  Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA 02111-1307, USA.
-*/ 
+*/
 #include <math.h>
 #include "AnotherFilterPlugin.h"
-#include "AnotherFilterPluginGUI.h"
-#include <FL/Fl_Button.h>
-#include "SpiralIcon.xpm"
 
 #define PI 3.141592654
 
@@ -31,11 +28,6 @@ extern "C" {
 SpiralPlugin* SpiralPlugin_CreateInstance()
 {
 	return new AnotherFilterPlugin;
-}
-
-char** SpiralPlugin_GetIcon()
-{
-	return SpiralIcon_xpm;
 }
 
 int SpiralPlugin_GetID()
@@ -62,11 +54,11 @@ vibraspeed(0.0f)
 	m_PluginInfo.Height=110;
 	m_PluginInfo.NumInputs=3;
 	m_PluginInfo.NumOutputs=1;
-	m_PluginInfo.PortTips.push_back("Input");	
-	m_PluginInfo.PortTips.push_back("Cutoff CV");	
-	m_PluginInfo.PortTips.push_back("Emphasis CV");	
+	m_PluginInfo.PortTips.push_back("Input");
+	m_PluginInfo.PortTips.push_back("Cutoff CV");
+	m_PluginInfo.PortTips.push_back("Emphasis CV");
 	m_PluginInfo.PortTips.push_back("LowPass output");
-	
+
 	m_AudioCH->Register("Cutoff",&Cutoff);
 	m_AudioCH->Register("Resonance",&Resonance);
 }
@@ -76,8 +68,8 @@ AnotherFilterPlugin::~AnotherFilterPlugin()
 }
 
 PluginInfo &AnotherFilterPlugin::Initialise(const HostInfo *Host)
-{	
-	return SpiralPlugin::Initialise(Host);		
+{
+	return SpiralPlugin::Initialise(Host);
 }
 
 SpiralGUIType *AnotherFilterPlugin::CreateGUI()
@@ -90,7 +82,7 @@ SpiralGUIType *AnotherFilterPlugin::CreateGUI()
 void AnotherFilterPlugin::Execute()
 {
 	float in;
-					
+
     for (int n=0; n<m_HostInfo->BUFSIZE; n++)
 	{
 		if (n%GRANULARITY==0)
@@ -118,18 +110,18 @@ void AnotherFilterPlugin::Execute()
   		SetOutput(0,n,vibrapos);
 	}
 }
-	
+
 void AnotherFilterPlugin::Randomise()
 {
 }
-	
+
 void AnotherFilterPlugin::StreamOut(ostream &s)
 {
 	s<<m_Version<<" "<<Cutoff<<" "<<Resonance<<" ";
 }
 
 void AnotherFilterPlugin::StreamIn(istream &s)
-{	
+{
 	int version;
 	s>>version;
 	s>>Cutoff>>Resonance;

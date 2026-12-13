@@ -17,8 +17,6 @@
 */
 
 #include "TransposePlugin.h"
-#include "TransposePluginGUI.h"
-#include "SpiralIcon.xpm"
 #include "../../NoteTable.h"
 
 using namespace std;
@@ -27,10 +25,6 @@ extern "C" {
 
 SpiralPlugin* SpiralPlugin_CreateInstance () {
     return new TransposePlugin;
-}
-
-char** SpiralPlugin_GetIcon () {
-    return SpiralIcon_xpm;
 }
 
 int SpiralPlugin_GetID () {

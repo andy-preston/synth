@@ -14,11 +14,9 @@
  *  You should have received a copy of the GNU General Public License
  *  along with this program; if not, write to the Free Software
  *  Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA 02111-1307, USA.
-*/ 
+*/
 #include <math.h>
 #include "SVFilterPlugin.h"
-#include "SVFilterPluginGUI.h"
-#include "SpiralIcon.xpm"
 
 using namespace std;
 
@@ -29,11 +27,6 @@ extern "C" {
 SpiralPlugin* SpiralPlugin_CreateInstance()
 {
 	return new SVFilterPlugin;
-}
-
-char** SpiralPlugin_GetIcon()
-{
-	return SpiralIcon_xpm;
 }
 
 int SpiralPlugin_GetID()
@@ -59,7 +52,7 @@ m_f(0.0f),
 m_q(0.0f),
 m_qnrm(0.0f),
 m_h(0.0f),
-m_b(0.0f), 
+m_b(0.0f),
 m_l(0.0f),
 m_p(0.0f),
 m_n(0.0f)
@@ -116,9 +109,9 @@ void SVFilterPlugin::Execute()
 		in = GetInput(0,n);
 
 		if (in == 0)
-			Clear();	 
-		else 
-		{				
+			Clear();
+		else
+		{
 			float scale=0.5f;
 
 			m_l = m_l + m_f*m_b;
@@ -127,7 +120,7 @@ void SVFilterPlugin::Execute()
 			m_n = m_l + m_h;
 			m_p = m_l - m_h;
 		}
-		
+
 		SetOutput(0,n,m_l);
 		SetOutput(1,n,m_b);
 		SetOutput(2,n,m_h);

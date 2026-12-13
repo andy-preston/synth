@@ -116,32 +116,13 @@ install:
 		../../ChannelHandler.h \
 		../../Sample.h
 
-../SpiralPluginGUI.o: ../SpiralPluginGUI.C \
-		../SpiralPluginGUI.h \
-		../SpiralPlugin.h \
-		../../ChannelHandler.h \
-		../../../GUI/Widgets/SpiralGUI.H
-
-../../../GUI/Widgets/SpiralGUI.o: ../../../GUI/Widgets/SpiralGUI.C \
-		../../../GUI/Widgets/SpiralGUI.H
-
 ../../Sample.o: ../../Sample.C \
 		../../Sample.h
 
 SwitchPlugin.o: SwitchPlugin.C \
 		SwitchPlugin.h \
-		SwitchPluginGUI.h \
 		../SpiralPlugin.h \
-		../SpiralPluginGUI.h \
-		../../NoteTable.h \
-		SpiralIcon.xpm
-
-SwitchPluginGUI.o: SwitchPluginGUI.C \
-		SwitchPlugin.h \
-		SwitchPluginGUI.h \
-		../SpiralPlugin.h \
-		../SpiralPluginGUI.h \
-		../../../GUI/Widgets/SpiralGUI.H
+		../../NoteTable.h
 
 ../../ChannelHandler.o: ../../ChannelHandler.C \
 		../../ChannelHandler.h

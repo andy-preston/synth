@@ -17,8 +17,6 @@
  *  Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA 02111-1307, USA.
 */
 #include "WaveShaperPlugin.h"
-#include "WaveShaperPluginGUI.h"
-#include "SpiralIcon.xpm"
 
 using namespace std;
 
@@ -26,10 +24,6 @@ extern "C" {
 
 SpiralPlugin* SpiralPlugin_CreateInstance() {
   return new WaveShaperPlugin;
-}
-
-char** SpiralPlugin_GetIcon() {
-  return SpiralIcon_xpm;
 }
 
 int SpiralPlugin_GetID() {

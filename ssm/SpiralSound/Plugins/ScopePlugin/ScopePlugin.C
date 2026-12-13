@@ -16,17 +16,12 @@
  *  Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA 02111-1307, USA.
 */
 #include "ScopePlugin.h"
-#include "ScopePluginGUI.h"
-#include <FL/Fl_Button.h>
-#include "SpiralIcon.xpm"
 
 using namespace std;
 
 extern "C"
 {
 SpiralPlugin* SpiralPlugin_CreateInstance() { return new ScopePlugin; }
-
-char** SpiralPlugin_GetIcon() { return SpiralIcon_xpm; }
 
 int SpiralPlugin_GetID() { return 0x0001; }
 

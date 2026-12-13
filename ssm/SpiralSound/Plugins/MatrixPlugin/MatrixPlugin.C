@@ -16,9 +16,6 @@
  *  Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA 02111-1307, USA.
 */
 #include "MatrixPlugin.h"
-#include "MatrixPluginGUI.h"
-#include <FL/Fl_Button.h>
-#include "SpiralIcon.xpm"
 #include "../../NoteTable.h"
 
 using namespace std;
@@ -27,11 +24,6 @@ extern "C" {
 SpiralPlugin* SpiralPlugin_CreateInstance()
 {
 	return new MatrixPlugin;
-}
-
-char** SpiralPlugin_GetIcon()
-{
-	return SpiralIcon_xpm;
 }
 
 int SpiralPlugin_GetID()
@@ -72,14 +64,14 @@ m_PatReset(false)
 	m_PluginInfo.Height=270;
 	m_PluginInfo.NumInputs=5;
 	m_PluginInfo.NumOutputs=19;
-	m_PluginInfo.PortTips.push_back("Play Trigger");	
-	m_PluginInfo.PortTips.push_back("StepTime CV");	
-	m_PluginInfo.PortTips.push_back("Input Pitch CV");	
+	m_PluginInfo.PortTips.push_back("Play Trigger");
+	m_PluginInfo.PortTips.push_back("StepTime CV");
+	m_PluginInfo.PortTips.push_back("Input Pitch CV");
 	m_PluginInfo.PortTips.push_back("Input Trigger CV");
 	m_PluginInfo.PortTips.push_back("External Clock");
 	//m_PluginInfo.PortTips.push_back("Pattern Advance");
 	//m_PluginInfo.PortTips.push_back("Pattern Reset");
-	m_PluginInfo.PortTips.push_back("Output Pitch");	
+	m_PluginInfo.PortTips.push_back("Output Pitch");
 	m_PluginInfo.PortTips.push_back("Output Trigger");
 	m_PluginInfo.PortTips.push_back("Trigger 1");
 	m_PluginInfo.PortTips.push_back("Trigger 2");
@@ -97,14 +89,14 @@ m_PatReset(false)
 	m_PluginInfo.PortTips.push_back("Trigger 14");
 	m_PluginInfo.PortTips.push_back("Trigger 15");
 	m_PluginInfo.PortTips.push_back("Trigger 16");
-	m_PluginInfo.PortTips.push_back("Reset Trigger");	
-		
+	m_PluginInfo.PortTips.push_back("Reset Trigger");
+
 	for (int n=0; n<NUM_PATTERNS; n++)
 	{
 		m_Matrix[n].Length=64;
 		m_Matrix[n].Speed=1.0f;
 		m_Matrix[n].Octave=0;
-		
+
 		for (int x=0; x<MATX; x++)
 		for (int y=0; y<MATY; y++)
 		{
@@ -141,7 +133,7 @@ MatrixPlugin::~MatrixPlugin()
 }
 
 PluginInfo &MatrixPlugin::Initialise(const HostInfo *Host)
-{	
+{
 	PluginInfo& Info = SpiralPlugin::Initialise(Host);
 	m_TickTime = 1.0f/(float)m_HostInfo->SAMPLERATE;
 	return Info;
@@ -155,24 +147,24 @@ SpiralGUIType *MatrixPlugin::CreateGUI()
 }
 
 void MatrixPlugin::Execute()
-{	
+{
 	for (int n=0; n<m_HostInfo->BUFSIZE; n++)
 	{
 		if (InputExists(1)) m_StepTime = GetInput(1,n);
-		
-		// inc time 
+
+		// inc time
 		m_Time+=m_TickTime;
-		
+
 		SetOutputPitch(0,n,m_CurrentNoteCV);
 		SetOutput(1,n,m_CurrentTriggerCV);
-                
+
 		// clear the pattern sync
         SetOutput(18, n, 0);
-		
+
 		bool ExternalClock = InputExists(4);
 		bool ExternalClockTriggered=false;
-		 
-		if (GetInputPitch(0,n)>0) 
+
+		if (GetInputPitch(0,n)>0)
 		{
 			if (!m_Triggered)
 			{
@@ -182,14 +174,14 @@ void MatrixPlugin::Execute()
 				for (int i=0; i<NUM_PATTERNS; i++)
 				{
 					if (feq(Freq,NoteTable[i],0.01f))
-					{						
+					{
 						m_Current=i;
 						break;
 					}
 				}
-				
+
 				// make it so the next note to trigger
-				// will be the first one								
+				// will be the first one
 				m_Time=m_StepTime*(1/m_Matrix[m_Current].Speed);
 				m_Step=-1;
 				ExternalClockTriggered=true;
@@ -204,7 +196,7 @@ void MatrixPlugin::Execute()
 
 		// set the individual triggers
 		for (int t=0; t<NUM_PATTERNS; t++) SetOutput(t+2,n,m_TriggerLevel[t]);
-		
+
 		if (ExternalClock)
 		{
 			if (GetInput(4,n)>0)
@@ -223,7 +215,7 @@ void MatrixPlugin::Execute()
 					ExternalClockTriggered=true;
 				}
 			}
-			
+
 			// reset the position on a signal from input 1
 			if (InputExists(0) && GetInput(0,n)!=0)
 			{

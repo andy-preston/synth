@@ -14,11 +14,8 @@
  *  You should have received a copy of the GNU General Public License
  *  along with this program; if not, write to the Free Software
  *  Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA 02111-1307, USA.
-*/ 
+*/
 #include "FlipflopPlugin.h"
-#include "FlipflopPluginGUI.h"
-#include <FL/Fl_Button.h>
-#include "SpiralIcon.xpm"
 #include "../../NoteTable.h"
 
 using namespace std;
@@ -27,11 +24,6 @@ extern "C" {
 SpiralPlugin* SpiralPlugin_CreateInstance()
 {
 	return new FlipflopPlugin;
-}
-
-char** SpiralPlugin_GetIcon()
-{
-	return SpiralIcon_xpm;
 }
 
 int SpiralPlugin_GetID()
@@ -61,7 +53,7 @@ m_TriggerSamples(0)
 	m_PluginInfo.Height=100;
 	m_PluginInfo.NumInputs=1;
 	m_PluginInfo.NumOutputs=1;
-	m_PluginInfo.PortTips.push_back("Input");	
+	m_PluginInfo.PortTips.push_back("Input");
 	m_PluginInfo.PortTips.push_back("Output");
 
 	m_AudioCH->Register("TriggerTime",&m_TriggerTime);
@@ -73,7 +65,7 @@ FlipflopPlugin::~FlipflopPlugin()
 }
 
 PluginInfo &FlipflopPlugin::Initialise(const HostInfo *Host)
-{	
+{
 	return SpiralPlugin::Initialise(Host);
 }
 
@@ -85,9 +77,9 @@ SpiralGUIType *FlipflopPlugin::CreateGUI()
 }
 
 void FlipflopPlugin::Execute()
-{	
+{
 	bool Triggered;
-	
+
 	if (m_Monostable)
 	{
 		for (int n=0; n<m_HostInfo->BUFSIZE; n++)
@@ -105,16 +97,16 @@ void FlipflopPlugin::Execute()
 			{
 				m_Triggered=false;
 			}
-			
+
 			if (m_TriggerSamples<=0)
 			{
 				m_CurrentLevel=-1.0f;
 			}
-			
+
 			if (m_TriggerSamples>0) m_TriggerSamples--;
-			
+
 			SetOutput(0,n,m_CurrentLevel);
-		}	
+		}
 	}
 	else
 	{
@@ -135,7 +127,7 @@ void FlipflopPlugin::Execute()
 					m_Triggered=false;
 				}
 			}
-			
+
 			SetOutput(0,n,m_CurrentLevel);
 		}
 	}
@@ -144,14 +136,14 @@ void FlipflopPlugin::Execute()
 void FlipflopPlugin::ExecuteCommands()
 {
 }
-	
-void FlipflopPlugin::StreamOut(ostream &s) 
+
+void FlipflopPlugin::StreamOut(ostream &s)
 {
 	s<<m_Version<<" ";
 	s<<m_TriggerTime<<" "<<m_Monostable<<" "<<endl;
 }
 
-void FlipflopPlugin::StreamIn(istream &s) 
+void FlipflopPlugin::StreamIn(istream &s)
 {
 	int version;
 	s>>version;
