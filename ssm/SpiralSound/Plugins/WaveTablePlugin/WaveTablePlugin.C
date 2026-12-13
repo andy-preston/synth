@@ -87,11 +87,6 @@ PluginInfo &WaveTablePlugin::Initialise(const HostInfo *Host)
 	return Info;
 }
 
-SpiralGUIType *WaveTablePlugin::CreateGUI()
-{
-	return new WaveTablePluginGUI(m_PluginInfo.Width,m_PluginInfo.Height,this,m_AudioCH,m_HostInfo);
-}
-
 void WaveTablePlugin::WriteWaves()
 {
 	float RadCycle = (M_PI/180)*360;

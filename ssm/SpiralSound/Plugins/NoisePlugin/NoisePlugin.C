@@ -63,13 +63,6 @@ PluginInfo &NoisePlugin::Initialise(const HostInfo *Host)
 	return SpiralPlugin::Initialise(Host);
 }
 
-SpiralGUIType *NoisePlugin::CreateGUI()
-{
-	return new NoisePluginGUI(m_PluginInfo.Width,
-										  m_PluginInfo.Height,
-										  this,m_AudioCH,m_HostInfo);
-}
-
 void NoisePlugin::Execute()
 {
 	float White,Pink;

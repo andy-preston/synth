@@ -67,13 +67,6 @@ PluginInfo &XFadePlugin::Initialise(const HostInfo *Host)
 	return SpiralPlugin::Initialise(Host);;
 }
 
-SpiralGUIType *XFadePlugin::CreateGUI()
-{
-	return new XFadePluginGUI(m_PluginInfo.Width,
-							 m_PluginInfo.Height,
-							 this,m_AudioCH,m_HostInfo);
-}
-
 void XFadePlugin::Execute()
 {
  	float x;
@@ -94,7 +87,7 @@ void XFadePlugin::Randomise()
 
 void XFadePlugin::StreamOut(ostream &s)
 {
-	s<<m_Version<<" "<<m_Mix<<" "<<endl;
+	s<<m_Version<<" "<<m_Mix<<" "<<std::endl;
 }
 
 void XFadePlugin::StreamIn(istream &s)

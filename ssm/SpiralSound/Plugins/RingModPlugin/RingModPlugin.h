@@ -14,10 +14,9 @@
  *  You should have received a copy of the GNU General Public License
  *  along with this program; if not, write to the Free Software
  *  Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA 02111-1307, USA.
-*/ 
+*/
 
 #include "../SpiralPlugin.h"
-#include <FL/Fl_Pixmap.H>
 
 #ifndef RINGMODPLUGIN
 #define RINGMODPLUGIN
@@ -27,20 +26,19 @@ class RingModPlugin : public SpiralPlugin
 public:
  	RingModPlugin();
 	virtual ~RingModPlugin();
-	
+
 	virtual PluginInfo &Initialise(const HostInfo *Host);
-	virtual SpiralGUIType *CreateGUI();
 	virtual void Execute();
 	virtual void StreamOut(std::ostream &s);
 	virtual void StreamIn(std::istream &s);
-			
+
 	float GetAmount()       { return m_Amount; }
-	
+
 	void Randomise();
 
 private:
 	float m_Amount;
-	
+
 	friend std::istream &operator>>(std::istream &s, RingModPlugin &o);
 	friend std::ostream &operator<<(std::ostream &s, RingModPlugin &o);
 };

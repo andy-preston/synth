@@ -61,11 +61,6 @@ PluginInfo &SplitterPlugin::Initialise(const HostInfo *Host)
 	return SpiralPlugin::Initialise(Host);
 }
 
-SpiralGUIType *SplitterPlugin::CreateGUI()
-{
-	return NULL;
-}
-
 void SplitterPlugin::Execute()
 {
 	// Just copy the data through.

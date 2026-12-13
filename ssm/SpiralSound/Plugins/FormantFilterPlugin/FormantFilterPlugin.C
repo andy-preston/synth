@@ -103,13 +103,6 @@ PluginInfo &FormantFilterPlugin::Initialise(const HostInfo *Host)
 	return SpiralPlugin::Initialise(Host);
 }
 
-SpiralGUIType *FormantFilterPlugin::CreateGUI()
-{
-	return new FormantFilterPluginGUI(m_PluginInfo.Width,
-								  	    m_PluginInfo.Height,
-										this,m_AudioCH,m_HostInfo);
-}
-
 void FormantFilterPlugin::Execute()
 {
 	float res,o[5],out=0, in=0;

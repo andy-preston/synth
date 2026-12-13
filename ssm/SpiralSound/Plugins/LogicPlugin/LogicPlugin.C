@@ -63,13 +63,6 @@ PluginInfo &LogicPlugin::Initialise(const HostInfo *Host)
 	return SpiralPlugin::Initialise(Host);
 }
 
-SpiralGUIType *LogicPlugin::CreateGUI()
-{
-	return new LogicPluginGUI(m_PluginInfo.Width,
-						     m_PluginInfo.Height,
-							 this,m_AudioCH,m_HostInfo);
-}
-
 void LogicPlugin::Execute (void) {
     float Freq=0, OldFreq=0;
     for (int n=0; n<m_HostInfo->BUFSIZE; n++) {

@@ -69,13 +69,6 @@ PluginInfo &FlipflopPlugin::Initialise(const HostInfo *Host)
 	return SpiralPlugin::Initialise(Host);
 }
 
-SpiralGUIType *FlipflopPlugin::CreateGUI()
-{
-	return new FlipflopPluginGUI(m_PluginInfo.Width,
-						     m_PluginInfo.Height,
-							 this,m_AudioCH,m_HostInfo);
-}
-
 void FlipflopPlugin::Execute()
 {
 	bool Triggered;
@@ -140,7 +133,7 @@ void FlipflopPlugin::ExecuteCommands()
 void FlipflopPlugin::StreamOut(ostream &s)
 {
 	s<<m_Version<<" ";
-	s<<m_TriggerTime<<" "<<m_Monostable<<" "<<endl;
+	s<<m_TriggerTime<<" "<<m_Monostable<<" "<<std::endl;
 }
 
 void FlipflopPlugin::StreamIn(istream &s)

@@ -48,7 +48,7 @@ static void swap_be_to_le_float(float *a)
 {
 	float tmp;
 	char *src, *dst;
-	
+
  	src = (char*)a;
 	dst = (char*)&tmp;
 	dst[0] = src[3];
@@ -95,39 +95,39 @@ int WavFile::Open(string FileName, Mode mode, Channels channels)
 #ifdef USE_LIBSNDFILE
 	if (m_FileHandle!=NULL)
 	{
-		cerr<<"WavFile: File already open ["<<FileName<<"]"<<endl;
+		std::cerr<<"WavFile: File already open ["<<FileName<<"]"<<std::endl;
 		return 0;
 	}
-	
+
 	if (mode==WRITE) {
 		if (channels==STEREO)
 			m_FileInfo.channels = 2;
 		else
   			m_FileInfo.channels = 1;
-  
+
 		switch (m_BitsPerSample) {
 			case 8 :
-				m_FileInfo.format = SF_FORMAT_WAV | SF_FORMAT_PCM_S8; 
+				m_FileInfo.format = SF_FORMAT_WAV | SF_FORMAT_PCM_S8;
 				break;
 
 			case 16 :
-				m_FileInfo.format = SF_FORMAT_WAV | SF_FORMAT_PCM_16; 
+				m_FileInfo.format = SF_FORMAT_WAV | SF_FORMAT_PCM_16;
 				break;
 
 			case 24 :
-				m_FileInfo.format = SF_FORMAT_WAV | SF_FORMAT_PCM_24; 
+				m_FileInfo.format = SF_FORMAT_WAV | SF_FORMAT_PCM_24;
 				break;
 
 			case 32 :
-				m_FileInfo.format = SF_FORMAT_WAV | SF_FORMAT_FLOAT; 
+				m_FileInfo.format = SF_FORMAT_WAV | SF_FORMAT_FLOAT;
 				break;
-  
+
 			default :
 				m_FileInfo.format = SF_FORMAT_WAV | SF_FORMAT_PCM_16;
-		}		
+		}
 	} else
 		m_FileInfo.format = 0;
-	
+
 	m_FileHandle = sf_open (FileName.c_str(), (mode==WRITE)?SFM_WRITE:SFM_READ, &m_FileInfo);
 
 	if (mode==WRITE)//auto-update header on write so everything written before is valid even in case of unexpected crash/close
@@ -135,7 +135,7 @@ int WavFile::Open(string FileName, Mode mode, Channels channels)
 
 	if (m_FileHandle == NULL)
 	{
-		cerr<<"WavFile: File ["<<FileName<<"] does not exist"<<endl;
+		std::cerr<<"WavFile: File ["<<FileName<<"] does not exist"<<std::endl;
 		return 0;
 	}
 
@@ -143,7 +143,7 @@ int WavFile::Open(string FileName, Mode mode, Channels channels)
 #else
 	if (m_Stream!=NULL)
 	{
-		cerr<<"WavFile: File already open ["<<FileName<<"]"<<endl;
+		std::cerr<<"WavFile: File already open ["<<FileName<<"]"<<std::endl;
 		return 0;
 	}
 
@@ -152,7 +152,7 @@ int WavFile::Open(string FileName, Mode mode, Channels channels)
 
 	if (m_Stream == (FILE*)0)
 	{
-		cerr<<"WavFile: File ["<<FileName<<"] does not exist"<<endl;
+		std::cerr<<"WavFile: File ["<<FileName<<"] does not exist"<<std::endl;
 		return 0;
 	}
 
@@ -178,17 +178,17 @@ int WavFile::Open(string FileName, Mode mode, Channels channels)
 		m_Header.FmtName[3]=' ';
 
 		m_Header.FmtLength=0x00000010; // length of fmt data (16 bytes)
-		
+
 		if (WavFile::m_BitsPerSample==32)
 			m_Header.FmtTag=0x0003;        // Format tag: 3 = IEEE FLOAT32
 		else
 			m_Header.FmtTag=0x0001;        // Format tag: 1 = PCM
-			
-		if (channels==STEREO) 
+
+		if (channels==STEREO)
 			m_Header.FmtChannels=2;
-		else 
+		else
 			m_Header.FmtChannels=1;
-			
+
 		m_Header.FmtSamplerate=WavFile::m_Samplerate;
 
 		m_Header.FmtBitsPerSample=WavFile::m_BitsPerSample;//(WavFile::m_BitsPerSample==24)?32:WavFile::m_BitsPerSample;
@@ -236,15 +236,15 @@ int WavFile::Open(string FileName, Mode mode, Channels channels)
 		WavFile::m_Samplerate=m_Header.FmtSamplerate;
 
 		#ifdef TRACE_OUT
-		cerr<<FileName<<endl;
-		cerr<<"RiffFileLength "<<m_Header.RiffFileLength<<endl;
-		cerr<<"FmtLength "<<m_Header.FmtLength<<endl;
-		cerr<<"FmtTag "<<m_Header.FmtTag<<endl;
-		cerr<<"FmtChannels "<<m_Header.FmtChannels<<endl;
-		cerr<<"FmtSamplerate "<<m_Header.FmtSamplerate<<endl;
-		cerr<<"FmtBytesPerSec "<<m_Header.FmtBytesPerSec<<endl;
-		cerr<<"FmtBlockAlign "<<m_Header.FmtBlockAlign<<endl;
-		cerr<<"FmtBitsPerSample "<<m_Header.FmtBitsPerSample<<endl;
+		std::cerr<<FileName<<std::endl;
+		std::cerr<<"RiffFileLength "<<m_Header.RiffFileLength<<std::endl;
+		std::cerr<<"FmtLength "<<m_Header.FmtLength<<std::endl;
+		std::cerr<<"FmtTag "<<m_Header.FmtTag<<std::endl;
+		std::cerr<<"FmtChannels "<<m_Header.FmtChannels<<std::endl;
+		std::cerr<<"FmtSamplerate "<<m_Header.FmtSamplerate<<std::endl;
+		std::cerr<<"FmtBytesPerSec "<<m_Header.FmtBytesPerSec<<std::endl;
+		std::cerr<<"FmtBlockAlign "<<m_Header.FmtBlockAlign<<std::endl;
+		std::cerr<<"FmtBitsPerSample "<<m_Header.FmtBitsPerSample<<std::endl;
 		#endif
 
 		// skip the rest of the fmt header if necissary
@@ -266,7 +266,7 @@ int WavFile::Open(string FileName, Mode mode, Channels channels)
 			// if we need to to try and get to the data header
 			if (feof(m_Stream) || fseek(m_Stream,-(sizeof(DataHeader)-1),SEEK_CUR)==-1)
 			{
-				cerr<<"WavFile: File open error, wrong format ["<<FileName<<"]"<<endl;
+				std::cerr<<"WavFile: File open error, wrong format ["<<FileName<<"]"<<std::endl;
 				return 0;
 			}
 
@@ -277,9 +277,9 @@ int WavFile::Open(string FileName, Mode mode, Channels channels)
 		m_CurSeekPos=m_DataStart;
 
 		#ifdef TRACE_OUT
-		cerr<<m_DataHeader.DataName[0]<<m_DataHeader.DataName[1]<<
-		      m_DataHeader.DataName[2]<<m_DataHeader.DataName[3]<<endl;
-		cerr<<"DataLengthBytes "<<m_DataHeader.DataLengthBytes<<endl;
+		std::cerr<<m_DataHeader.DataName[0]<<m_DataHeader.DataName[1]<<
+		      m_DataHeader.DataName[2]<<m_DataHeader.DataName[3]<<std::endl;
+		std::cerr<<"DataLengthBytes "<<m_DataHeader.DataLengthBytes<<std::endl;
 		#endif
 
 		// check we have a wav file here
@@ -292,7 +292,7 @@ int WavFile::Open(string FileName, Mode mode, Channels channels)
 		}
 
 		fclose(m_Stream);
-		cerr<<"WavFile: File open error, wrong format ["<<FileName<<"]"<<endl;
+		std::cerr<<"WavFile: File open error, wrong format ["<<FileName<<"]"<<std::endl;
 		return 0;
 	}
 	return 0;
@@ -334,12 +334,12 @@ int WavFile::Save(Sample &data)
 	{
 		return 0;
 	}
-	
+
 	if (sf_writef_float(m_FileHandle, data.GetNonConstBuffer(), data.GetLength()) != data.GetLength())
 	{
-		cerr<<"WavFile: an error occured writing to the file"<<endl;
+		std::cerr<<"WavFile: an error occured writing to the file"<<std::endl;
 		return 0;
-	}	
+	}
 
 	m_FileInfo.frames += data.GetLength();
 	return 1;
@@ -348,7 +348,7 @@ int WavFile::Save(Sample &data)
 	{
 		return 0;
 	}
-	
+
 	for (int n=0; n<data.GetLength(); n++)
 	{
 		float m=(float)data[n];
@@ -358,20 +358,20 @@ int WavFile::Save(Sample &data)
 		{
 			case 16:
 				write_float_as_16bit_short(m, m_Stream);
-			break;	
+			break;
 
 			case 24:
 				write_float_as_24bit_int(m, m_Stream);
-			break;	
+			break;
 
 			case 32:
 				write_float_as_32bit_float(m, m_Stream);
-			break;	
+			break;
 
 			default: return 0;
 		}
 	}
-	
+
 	m_DataHeader.DataLengthBytes+=data.GetLength()*(WavFile::m_BitsPerSample/8);
 
 	return 1;
@@ -385,7 +385,7 @@ int WavFile::Save(short *data, int Bytes)
 	{
 		return 0;
 	}
-	
+
 	sf_write_short(m_FileHandle, data, Bytes*m_FileInfo.channels/2);
 
 	return 1;
@@ -394,7 +394,7 @@ int WavFile::Save(short *data, int Bytes)
 	{
 		return 0;
 	}
-	
+
 	m_DataHeader.DataLengthBytes+=Bytes;
 	fwrite(data,sizeof(data),Bytes/4,m_Stream);
 	return 1;
@@ -417,7 +417,7 @@ int WavFile::Save(float *left, float *right, int Length)
 			TempBuf[(n*2)] = left[n];
 			TempBuf[(n*2)+1] = right[n];
 		}
- 
+
 		sf_write_float(m_FileHandle, TempBuf, Length*2);
 		delete[] TempBuf;
 	}
@@ -431,7 +431,7 @@ int WavFile::Save(float *left, float *right, int Length)
 
 			TempBuf[n]/=2;
 		}
- 
+
 		sf_write_float(m_FileHandle, TempBuf, Length);
 		delete[] TempBuf;
 	}
@@ -455,22 +455,22 @@ int WavFile::Save(float *left, float *right, int Length)
 			case 16:
 				write_float_as_16bit_short(l, m_Stream);
 				write_float_as_16bit_short(r, m_Stream);
-			break;	
+			break;
 
 			case 24:
 				write_float_as_24bit_int(l, m_Stream);
 				write_float_as_24bit_int(r, m_Stream);
-			break;	
+			break;
 
 			case 32:
 				write_float_as_32bit_float(l, m_Stream);
 				write_float_as_32bit_float(r, m_Stream);
-			break;	
+			break;
 
 			default: return 0;
 		}
 	}
-	
+
 	m_DataHeader.DataLengthBytes+=Length*2*(WavFile::m_BitsPerSample/8);
 
 	return 1;
@@ -479,22 +479,22 @@ int WavFile::Save(float *left, float *right, int Length)
 
 #ifndef USE_LIBSNDFILE
 int WavFile::GetSize()
-{	
+{
         int Bps = m_Header.FmtBitsPerSample/8;
 	if ((Bps<1) || (Bps>4))
 	{
-		cerr<<"WavFile Warning: FmtBitsPerSample="<<m_Header.FmtBitsPerSample<<" (can't cope, treating as 16)"<<endl;
+		std::cerr<<"WavFile Warning: FmtBitsPerSample="<<m_Header.FmtBitsPerSample<<" (can't cope, treating as 16)"<<std::endl;
 		m_Header.FmtBitsPerSample=16;
 		Bps=2;
 	}
-	
+
 	int ret=0;
-	
-	if (IsStereo()) 
+
+	if (IsStereo())
           ret=m_DataHeader.DataLengthBytes/(Bps*2);
-	else 
+	else
           ret=m_DataHeader.DataLengthBytes/Bps;
-	
+
 	return ret;
 }
 #endif
@@ -505,14 +505,14 @@ int WavFile::Load(Sample &data)
 	if (m_FileInfo.channels>1) // mix the channels into a mono buffer
 	{
 		#ifdef TRACE_OUT
-		cerr<<"WavFile::Load - Channels = "<<m_FileInfo.channels<<
-		" Mixing down to mono..."<<endl;
+		std::cerr<<"WavFile::Load - Channels = "<<m_FileInfo.channels<<
+		" Mixing down to mono..."<<std::endl;
 		#endif
 
 		float *TempBuf = new float[GetSize()*m_FileInfo.channels];
 		if (GetSize()*m_FileInfo.channels!= sf_read_float(m_FileHandle, TempBuf, GetSize()*m_FileInfo.channels))
 		{
-			cerr<<"WavFile: Read error"<<endl;
+			std::cerr<<"WavFile: Read error"<<std::endl;
 			return 0;
 		}
 
@@ -534,29 +534,29 @@ int WavFile::Load(Sample &data)
 	    	float *TempBuf = new float[GetSize()];
 		if (GetSize()!= sf_read_float(m_FileHandle, TempBuf, GetSize()))
 		{
-			cerr<<"WavFile: Read error"<<endl;
+			std::cerr<<"WavFile: Read error"<<std::endl;
 			return 0;
 		}
-		
+
 		for (int n=0; n<GetSize(); n++)
 			data.Set(n,TempBuf[n]);
-		
+
 		delete[] TempBuf;
 	}
-	
+
 	return 1;
 #else
 	if (m_Header.FmtChannels>1) // mix the channels into a mono buffer
 	{
 		#ifdef TRACE_OUT
-		cerr<<"WavFile::Load - Channels = "<<m_Header.FmtChannels<<
-		" Mixing down to mono..."<<endl;
+		std::cerr<<"WavFile::Load - Channels = "<<m_Header.FmtChannels<<
+		" Mixing down to mono..."<<std::endl;
 		#endif
 
 		short *TempBuf = new short[m_DataHeader.DataLengthBytes];
 		if (m_DataHeader.DataLengthBytes!=(int)fread(TempBuf,1,m_DataHeader.DataLengthBytes,m_Stream))
     	{
-    	    cerr<<"WavFile: Read error"<<endl;
+    	    std::cerr<<"WavFile: Read error"<<std::endl;
     		return 0;
     	}
 
@@ -585,20 +585,20 @@ int WavFile::Load(Sample &data)
 		int t=(int)fread(TempBuf,1,m_DataHeader.DataLengthBytes,m_Stream);
 		if (m_DataHeader.DataLengthBytes!=t)
     	{
-    	    cerr<<"WavFile: Read error read "<<t<<" expected "<<m_DataHeader.DataLengthBytes<<endl;
-    		//return 0; 
+    	    std::cerr<<"WavFile: Read error read "<<t<<" expected "<<m_DataHeader.DataLengthBytes<<std::endl;
+    		//return 0;
     	}
-		
+
 		for (int n=0; n<GetSize(); n++)
 		{
 			short s = TempBuf[n];
 			SWAPSHORT(s);
 			data.Set(n,s/(float)SHRT_MAX);
 		}
-		
+
 		delete[] TempBuf;
 	}
-	
+
 	return 1;
 #endif
 }
@@ -606,17 +606,17 @@ int WavFile::Load(Sample &data)
 int WavFile::Load(short *data)
 {
 #ifdef USE_LIBSNDFILE
-	if (m_FileInfo.channels>1) // mix the channels into a mono buffer 
+	if (m_FileInfo.channels>1) // mix the channels into a mono buffer
 	{
-		#ifdef TRACE_OUT		
-		cerr<<"WavFile::Load - Channels = "<<m_FileInfo.channels<<
-		" Mixing down to mono..."<<endl;
+		#ifdef TRACE_OUT
+		std::cerr<<"WavFile::Load - Channels = "<<m_FileInfo.channels<<
+		" Mixing down to mono..."<<std::endl;
 		#endif
-		
+
 		short *TempBuf = new short[GetSize()*m_FileInfo.channels];
 		if (GetSize()*m_FileInfo.channels!= sf_read_short(m_FileHandle, TempBuf, GetSize()*m_FileInfo.channels))
 		{
-			cerr<<"WavFile: Read error"<<endl;
+			std::cerr<<"WavFile: Read error"<<std::endl;
 			return 0;
 		}
 
@@ -637,27 +637,27 @@ int WavFile::Load(short *data)
 	{
 		if (GetSize()!= sf_read_short(m_FileHandle, data, GetSize()))
 		{
-			cerr<<"WavFile: Read error"<<endl;
+			std::cerr<<"WavFile: Read error"<<std::endl;
 			return 0;
-		}	
-	}	
+		}
+	}
 
 	return 0;
 #else
-	if (m_Header.FmtChannels>1) // mix the channels into a mono buffer 
+	if (m_Header.FmtChannels>1) // mix the channels into a mono buffer
 	{
-		#ifdef TRACE_OUT		
-		cerr<<"WavFile::Load - Channels = "<<m_Header.FmtChannels<<
-		" Mixing down to mono..."<<endl;
+		#ifdef TRACE_OUT
+		std::cerr<<"WavFile::Load - Channels = "<<m_Header.FmtChannels<<
+		" Mixing down to mono..."<<std::endl;
 		#endif
-		
+
 		short *TempBuf = new short[m_DataHeader.DataLengthBytes];
 		if (m_DataHeader.DataLengthBytes!=(int)fread(TempBuf,1,m_DataHeader.DataLengthBytes,m_Stream))
     	{
-    	    cerr<<"WavFile: Read error"<<endl;
-    		return 0; 
+    	    std::cerr<<"WavFile: Read error"<<std::endl;
+    		return 0;
     	}
-		
+
 		for (int n=0; n<GetSize(); n++)
 		{
 			long value=0;
@@ -668,13 +668,13 @@ int WavFile::Load(short *data)
 				value+=s;
 			}
 			value/=m_Header.FmtChannels;
-			
+
 			data[n]=value;
 		}
-		
+
 		m_DataHeader.DataLengthBytes /= m_Header.FmtChannels;
 		m_Header.FmtChannels=1;
-		
+
 		delete[] TempBuf;
 	}
 	else // we can read the data directly in, it's mono.
@@ -689,11 +689,11 @@ int WavFile::Load(short *data)
 #endif
     	    return 1;
     	}
-	
-    	cerr<<"WavFile: Read error"<<endl;
+
+    	std::cerr<<"WavFile: Read error"<<std::endl;
     	return 0;
 	}
-	
+
 	return 0;
 #endif
 }
@@ -706,7 +706,7 @@ int WavFile::SeekToChunk(int Pos)
 
 	if (sf_seek(m_FileHandle, m_CurSeekPos, SEEK_SET)==-1)
 	{
-           cerr<<"WavFile::SeekToChunk: Seek error"<<endl;
+           std::cerr<<"WavFile::SeekToChunk: Seek error"<<std::endl;
            return 0;
 	}
 
@@ -717,12 +717,12 @@ int WavFile::SeekToChunk(int Pos)
 
 	m_CurSeekPos=m_DataStart+Pos;
 
-	#ifdef TRACE_OUT		
-	cerr<<"Seeking to "<<m_DataStart+Pos<<" "<<m_CurSeekPos<<endl;
+	#ifdef TRACE_OUT
+	std::cerr<<"Seeking to "<<m_DataStart+Pos<<" "<<m_CurSeekPos<<std::endl;
 	#endif
 	if (fseek(m_Stream, m_DataStart+Pos, SEEK_SET)!=0)
 	{
-		cerr<<"WavFile::SeekToChunk: Seek error"<<endl;
+		std::cerr<<"WavFile::SeekToChunk: Seek error"<<std::endl;
 	}
 
 	return 1;
@@ -734,12 +734,12 @@ int WavFile::LoadChunk(int NumSamples, Sample &ldata, Sample &rdata)
 #ifdef USE_LIBSNDFILE
 	float *TempBuf = new float[NumSamples * m_FileInfo.channels];
 	int ChunkSize = 0;
-  	    
+
 	ChunkSize = (int)sf_read_float(m_FileHandle, TempBuf, NumSamples*m_FileInfo.channels);
-  	    
+
 	if ((NumSamples*m_FileInfo.channels)!=ChunkSize)
 	{
-		cerr<<"WavFile: Only recieved "<<ChunkSize<<" of "<<NumSamples<<": Read chunk error"<<endl;
+		std::cerr<<"WavFile: Only recieved "<<ChunkSize<<" of "<<NumSamples<<": Read chunk error"<<std::endl;
 		delete[] TempBuf;
 		return 0;
 	} else {
@@ -747,7 +747,7 @@ int WavFile::LoadChunk(int NumSamples, Sample &ldata, Sample &rdata)
 		for (int n=0; n<NumSamples; n++)
 		{
 			ldata.Set(n,TempBuf[n*m_FileInfo.channels]);
-  
+
 			if (m_FileInfo.channels>1)
 				rdata.Set(n,TempBuf[n*m_FileInfo.channels+1]);
 		}
@@ -763,7 +763,7 @@ int WavFile::LoadChunk(int NumSamples, Sample &ldata, Sample &rdata)
 
 	if (SizeBytes!=(int)fread(TempBuf,1,SizeBytes,m_Stream))
 	{
-		cerr<<"WavFile: Read chunk error"<<endl;
+		std::cerr<<"WavFile: Read chunk error"<<std::endl;
 		return 0;
 	} else {
 		m_CurSeekPos+=SizeBytes;

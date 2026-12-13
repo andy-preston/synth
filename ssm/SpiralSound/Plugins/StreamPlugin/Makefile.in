@@ -39,35 +39,20 @@ mandir = @mandir@
 ####### Files
 
 HEADERS =	StreamPlugin.h \
-		StreamPluginGUI.h \
 		../SpiralPlugin.h \
-		../SpiralPluginGUI.h \
 		../../ChannelHandler.h \
 		../../Sample.h \
-		../../RiffWav.h \
-		../Widgets/Fl_Knob.H \
-		../Widgets/Fl_SevenSeg.H \
-		../../../GUI/Widgets/SpiralGUI.H
+		../../RiffWav.h
 SOURCES =	StreamPlugin.C \
-		StreamPluginGUI.C \
 		../SpiralPlugin.C \
-		../SpiralPluginGUI.C \
 		../../ChannelHandler.C \
 		../../Sample.C \
-		../../RiffWav.C \
-                ../Widgets/Fl_Knob.cxx \
-		../Widgets/Fl_SevenSeg.cxx \
-		../../../GUI/Widgets/SpiralGUI.C
+		../../RiffWav.C
 OBJECTS =	StreamPlugin.o \
-		StreamPluginGUI.o \
 		../SpiralPlugin.o \
-		../SpiralPluginGUI.o \
 		../../ChannelHandler.o \
 		../../Sample.o \
-		../../RiffWav.o \
-		../Widgets/Fl_Knob.o \
-		../Widgets/Fl_SevenSeg.o \
-		../../../GUI/Widgets/SpiralGUI.o
+		../../RiffWav.o
 INTERFACES =
 UICDECLS =
 UICIMPLS =

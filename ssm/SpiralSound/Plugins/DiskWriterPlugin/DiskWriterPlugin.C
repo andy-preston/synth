@@ -84,11 +84,6 @@ PluginInfo &DiskWriterPlugin::Initialise(const HostInfo *Host)
 	return Info;
 }
 
-SpiralGUIType *DiskWriterPlugin::CreateGUI()
-{
-	return new DiskWriterPluginGUI(m_PluginInfo.Width, m_PluginInfo.Height, this, m_AudioCH, m_HostInfo);
-}
-
 void DiskWriterPlugin::Execute()
 {
 	if(m_GUIArgs.Recording && m_Wav.IsOpen())

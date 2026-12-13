@@ -44,7 +44,6 @@ HEADERS =	AnotherFilterPlugin.h \
 		../SpiralPluginGUI.h \
 		../../ChannelHandler.h \
 		../../Sample.h \
-		../Widgets/Fl_Knob.H \
 		../../../GUI/Widgets/SpiralGUI.H
 SOURCES =	AnotherFilterPlugin.C \
 		AnotherFilterPluginGUI.C \
@@ -52,7 +51,6 @@ SOURCES =	AnotherFilterPlugin.C \
 		../SpiralPluginGUI.C \
 		../../ChannelHandler.C \
 		../../Sample.C \
-		../Widgets/Fl_Knob.cxx \
 		../../../GUI/Widgets/SpiralGUI.C
 OBJECTS =	AnotherFilterPlugin.o \
 		AnotherFilterPluginGUI.o \
@@ -60,7 +58,6 @@ OBJECTS =	AnotherFilterPlugin.o \
 		../SpiralPluginGUI.o \
 		../../ChannelHandler.o \
                 ../../Sample.o \
-		../Widgets/Fl_Knob.o \
 		../../../GUI/Widgets/SpiralGUI.o
 INTERFACES =
 UICDECLS =

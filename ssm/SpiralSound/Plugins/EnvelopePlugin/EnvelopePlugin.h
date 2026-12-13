@@ -14,10 +14,9 @@
  *  You should have received a copy of the GNU General Public License
  *  along with this program; if not, write to the Free Software
  *  Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA 02111-1307, USA.
-*/ 
+*/
 
 #include "../SpiralPlugin.h"
-#include <FL/Fl_Pixmap.H>
 
 #ifndef EnvelopePLUGIN
 #define EnvelopePLUGIN
@@ -29,25 +28,24 @@ class EnvelopePlugin : public SpiralPlugin
 public:
  	EnvelopePlugin();
 	virtual ~EnvelopePlugin();
-	
+
 	virtual PluginInfo &Initialise(const HostInfo *Host);
-	virtual SpiralGUIType *CreateGUI();
 	virtual void Execute();
 	virtual void StreamOut(std::ostream &s);
 	virtual void StreamIn(std::istream &s);
-		
+
 	float GetAttack()           { return m_Attack;     }
-	float GetDecay()            { return m_Decay;      }	
-	float GetSustain()          { return m_Sustain;    }	
-	float GetRelease()          { return m_Release;    }	
-	float GetVolume()           { return m_Volume;     }	
+	float GetDecay()            { return m_Decay;      }
+	float GetSustain()          { return m_Sustain;    }
+	float GetRelease()          { return m_Release;    }
+	float GetVolume()           { return m_Volume;     }
 	float GetTrigThresh()       { return m_TrigThresh; }
-		
+
 private:
 	// Voice specific parameters
 	bool   m_Trigger;
 	float  m_t;
-	
+
 	// Common voice parameters
 	float m_Attack;
 	float m_Decay;
@@ -56,7 +54,7 @@ private:
 	float m_Volume;
 	float m_TrigThresh;
 	float m_SampleTime;
-	
+
 	friend std::istream &operator>>(std::istream &s, EnvelopePlugin &o);
 	friend std::ostream &operator<<(std::ostream &s, EnvelopePlugin &o);
 };

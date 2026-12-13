@@ -39,29 +39,17 @@ mandir = @mandir@
 ####### Files
 
 HEADERS =	NoisePlugin.h \
-		NoisePluginGUI.h \
 		../SpiralPlugin.h \
-		../SpiralPluginGUI.h \
 		../../ChannelHandler.h \
-		../../Sample.h \
-		../Widgets/Fl_LED_Button.H \
-		../../../GUI/Widgets/SpiralGUI.H
+		../../Sample.h
 SOURCES =	NoisePlugin.C \
-		NoisePluginGUI.C \
 		../SpiralPlugin.C \
-		../SpiralPluginGUI.C \
 		../../ChannelHandler.C \
-		../../Sample.C \
-		../Widgets/Fl_LED_Button.cxx \
-		../../../GUI/Widgets/SpiralGUI.C
+		../../Sample.C
 OBJECTS =	NoisePlugin.o \
-		NoisePluginGUI.o \
 		../SpiralPlugin.o \
-		../SpiralPluginGUI.o \
 		../../ChannelHandler.o \
-		../../Sample.o \
-		../Widgets/Fl_LED_Button.o \
-		../../../GUI/Widgets/SpiralGUI.o
+		../../Sample.o
 INTERFACES =
 UICDECLS =
 UICIMPLS =
@@ -125,9 +113,6 @@ install:
 		../SpiralPlugin.h \
 		../../ChannelHandler.h \
 		../../Sample.h
-
-../Widgets/Fl_LED_Button.o: ../Widgets/Fl_LED_Button.cxx \
-		../Widgets/Fl_LED_Button.H
 
 ../../Sample.o: ../../Sample.C \
 		../../Sample.h

@@ -14,10 +14,9 @@
  *  You should have received a copy of the GNU General Public License
  *  along with this program; if not, write to the Free Software
  *  Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA 02111-1307, USA.
-*/ 
+*/
 
 #include "../SpiralPlugin.h"
-#include <FL/Fl_Pixmap.H>
 
 #ifndef PLUGIN
 #define PLUGIN
@@ -27,17 +26,16 @@ class SwitchPlugin : public SpiralPlugin
 public:
  	SwitchPlugin();
 	virtual ~SwitchPlugin();
-	
+
 	virtual PluginInfo& Initialise(const HostInfo *Host);
-	virtual SpiralGUIType*  CreateGUI();
 	virtual void 		Execute();
 	virtual void 		ExecuteCommands();
 	virtual void	    StreamOut(std::ostream &s);
 	virtual void	    StreamIn(std::istream &s);
 	virtual std::string GetGroupName() { return "Maths/Logic"; }
-	
+
 	bool      GetMix() { return m_Mix; }
-	
+
 private:
 	bool       m_Mix;
 };

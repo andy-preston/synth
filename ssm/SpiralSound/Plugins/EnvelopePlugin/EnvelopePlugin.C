@@ -77,13 +77,6 @@ PluginInfo &EnvelopePlugin::Initialise(const HostInfo *Host)
 	return Info;
 }
 
-SpiralGUIType *EnvelopePlugin::CreateGUI()
-{
-	return new EnvelopePluginGUI(m_PluginInfo.Width,
-								  	    m_PluginInfo.Height,
-										this,m_AudioCH,m_HostInfo);
-}
-
 void EnvelopePlugin::Execute()
 {
 	float temp=0;
@@ -128,8 +121,6 @@ void EnvelopePlugin::Execute()
 			// in the decay
 			if (m_t<m_Attack+m_Decay)
 			{
-				//if (n==0) cerr<<"in decay"<<endl;
-				// normalised position in m_Attack->m_Decay range
 				float nt=(m_t-m_Attack)/m_Decay;
 
 				// volume between 1 and m_Sustain
@@ -138,7 +129,6 @@ void EnvelopePlugin::Execute()
 			else
 			// in the release
 			{
-				//if (n==0) cerr<<"in release"<<endl;
 				// normalised position in m_Decay->m_Release range
 				float nt=(m_t-(m_Attack+m_Decay))/m_Release;
 

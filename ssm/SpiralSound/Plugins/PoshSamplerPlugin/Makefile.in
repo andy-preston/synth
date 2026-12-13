@@ -39,32 +39,20 @@ mandir = @mandir@
 ####### Files
 
 HEADERS =	PoshSamplerPlugin.h \
-		PoshSamplerPluginGUI.h \
 		../SpiralPlugin.h \
-		../SpiralPluginGUI.h \
 		../../ChannelHandler.h \
 		../../Sample.h \
-		../../RiffWav.h \
-		../Widgets/Fl_Knob.H \
-		../../../GUI/Widgets/SpiralGUI.H
+		../../RiffWav.h
 SOURCES =	PoshSamplerPlugin.C \
-		PoshSamplerPluginGUI.C \
 		../SpiralPlugin.C \
-		../SpiralPluginGUI.C \
 		../../ChannelHandler.C \
 		../../Sample.C \
-		../../RiffWav.C \
-		../Widgets/Fl_Knob.cxx \
-		../../../GUI/Widgets/SpiralGUI.C
+		../../RiffWav.C
 OBJECTS =	PoshSamplerPlugin.o \
-		PoshSamplerPluginGUI.o \
 		../SpiralPlugin.o \
-		../SpiralPluginGUI.o \
 		../../ChannelHandler.o \
 		../../Sample.o \
-		../../RiffWav.o \
-		../Widgets/Fl_Knob.o \
-		../../../GUI/Widgets/SpiralGUI.o
+		../../RiffWav.o
 INTERFACES =
 UICDECLS =
 UICIMPLS =

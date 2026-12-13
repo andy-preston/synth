@@ -55,11 +55,6 @@ PluginInfo &ScopePlugin::Initialise(const HostInfo *Host)
 	return Info;
 }
 
-SpiralGUIType *ScopePlugin::CreateGUI()
-{
-	return new ScopePluginGUI(m_PluginInfo.Width, m_PluginInfo.Height, this, m_AudioCH, m_HostInfo);
-}
-
 void ScopePlugin::Execute() {
      // Just copy the data through.
      m_DataReady = InputExists (0);

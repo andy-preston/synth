@@ -66,10 +66,6 @@ PluginInfo &DistributorPlugin::Initialise (const HostInfo *Host) {
            return SpiralPlugin::Initialise (Host);
 }
 
-SpiralGUIType *DistributorPlugin::CreateGUI() {
-              return NULL;
-}
-
 void DistributorPlugin::Execute() {
      const int Stream = 0;
      const int Switch = 1;

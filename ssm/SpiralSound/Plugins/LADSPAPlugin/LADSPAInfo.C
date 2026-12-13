@@ -77,8 +77,8 @@ LADSPAInfo::RescanPlugins(void)
 
 		} else {
 
-			cerr << "WARNING: LADSPA_PATH environment variable not set" << endl;
-			cerr << "         Assuming /usr/lib/ladspa:/usr/local/lib/ladspa" << endl;
+			std::cerr << "WARNING: LADSPA_PATH environment variable not set" << std::endl;
+			std::cerr << "         Assuming /usr/lib/ladspa:/usr/local/lib/ladspa" << std::endl;
 
 			ScanPathList("/usr/lib/ladspa:/usr/local/lib/ladspa", &LADSPAInfo::ExaminePluginLibrary);
 		}
@@ -91,9 +91,9 @@ LADSPAInfo::RescanPlugins(void)
 
 // Do we have any plugins now?
 	if (m_Plugins.size() == 0) {
-		cerr << "WARNING: No plugins found" << endl;
+		std::cerr << "WARNING: No plugins found" << std::endl;
 	} else {
-		cerr << m_Plugins.size() << " plugins found in " << m_Libraries.size() << " libraries" << endl;
+		std::cerr << m_Plugins.size() << " plugins found in " << m_Libraries.size() << " libraries" << std::endl;
 
 #ifdef HAVE_LIBLRDF
 	// Got some plugins. Now search for RDF data
@@ -106,8 +106,8 @@ LADSPAInfo::RescanPlugins(void)
 			ScanPathList(rdf_path, &LADSPAInfo::ExamineRDFFile);
 
 		} else {
-			cerr << "WARNING: LADSPA_RDF_PATH environment variable not set" << endl;
-			cerr << "         Assuming /usr/share/ladspa/rdf:/usr/local/share/ladspa/rdf" << endl;
+			std::cerr << "WARNING: LADSPA_RDF_PATH environment variable not set" << std::endl;
+			std::cerr << "         Assuming /usr/share/ladspa/rdf:/usr/local/share/ladspa/rdf" << std::endl;
 
 		// Examine rdf info
 			ScanPathList("/usr/share/ladspa/rdf:/usr/local/share/ladspa/rdf", &LADSPAInfo::ExamineRDFFile);
@@ -184,7 +184,7 @@ const LADSPA_Descriptor *
 LADSPAInfo::GetDescriptorByID(unsigned long unique_id)
 {
 	if (m_IDLookup.find(unique_id) == m_IDLookup.end()) {
-		cerr << "LADSPA Plugin ID " << unique_id << " not found!" << endl;
+		std::cerr << "LADSPA Plugin ID " << unique_id << " not found!" << std::endl;
 		return NULL;
 	}
 
@@ -212,7 +212,7 @@ void
 LADSPAInfo::DiscardDescriptorByID(unsigned long unique_id)
 {
 	if (m_IDLookup.find(unique_id) == m_IDLookup.end()) {
-		cerr << "LADSPA Plugin ID " << unique_id << " not found!" << endl;
+		std::cerr << "LADSPA Plugin ID " << unique_id << " not found!" << std::endl;
 	} else {
 
 	// Get plugin index
@@ -247,7 +247,7 @@ LADSPAInfo::GetIDFromFilenameAndLabel(std::string filename,
 	bool library_loaded = false;
 
 	if (m_FilenameLookup.find(filename) == m_FilenameLookup.end()) {
-		cerr << "LADSPA Library " << filename << " not found!" << endl;
+		std::cerr << "LADSPA Library " << filename << " not found!" << std::endl;
 		return 0;
 	}
 
@@ -277,7 +277,7 @@ LADSPAInfo::GetIDFromFilenameAndLabel(std::string filename,
 		}
 	}
 
-	cerr << "Plugin " << label << " not found in library " << filename << endl;
+	std::cerr << "Plugin " << label << " not found in library " << filename << std::endl;
 	return 0;
 }
 
@@ -495,7 +495,7 @@ LADSPAInfo::ScanPathList(const char *path_list,
 
 				dp = opendir(path);
 				if (!dp) {
-					cerr << "WARNING: Could not open path " << path << endl;
+					std::cerr << "WARNING: Could not open path " << path << std::endl;
 				} else {
 					while ((ep = readdir(dp))) {
 
@@ -534,10 +534,10 @@ LADSPAInfo::ExaminePluginLibrary(const string path,
 	handle = dlopen(fullpath.c_str(), RTLD_LAZY);
 
 	if (!handle) {
-		cerr << "WARNING: File " << fullpath
-			<< " could not be examined" << endl;
-		cerr << "dlerror() output:" << endl;
-		cerr << dlerror() << endl;
+		std::cerr << "WARNING: File " << fullpath
+			<< " could not be examined" << std::endl;
+		std::cerr << "dlerror() output:" << std::endl;
+		std::cerr << dlerror() << std::endl;
 	} else {
 
 	// It's a DLL, so now see if it's a LADSPA plugin library
@@ -546,10 +546,10 @@ LADSPAInfo::ExaminePluginLibrary(const string path,
 		if (!desc_func) {
 
 		// Is DLL, but not a LADSPA one
-			cerr << "WARNING: DLL " << fullpath
-				<< " has no ladspa_descriptor function" << endl;
-			cerr << "dlerror() output:" << endl;
-			cerr << dlerror() << endl;
+			std::cerr << "WARNING: DLL " << fullpath
+				<< " has no ladspa_descriptor function" << std::endl;
+			std::cerr << "dlerror() output:" << std::endl;
+			std::cerr << dlerror() << std::endl;
 		} else {
 
 		// Got ladspa_descriptor, so we can now get plugin info
@@ -564,15 +564,15 @@ LADSPAInfo::ExaminePluginLibrary(const string path,
 					unsigned long library_index = m_Plugins[plugin_index].LibraryIndex;
 					unsigned long path_index = m_Libraries[library_index].PathIndex;
 
-					cerr << "WARNING: Duplicated Plugin ID ("
-						<< desc->UniqueID << ") found:" << endl;
+					std::cerr << "WARNING: Duplicated Plugin ID ("
+						<< desc->UniqueID << ") found:" << std::endl;
 
-					cerr << "  Plugin " << m_Plugins[plugin_index].Index
+					std::cerr << "  Plugin " << m_Plugins[plugin_index].Index
 						<< " in library: " << m_Paths[path_index]
 						<< m_Libraries[library_index].Basename
-						<< " [First instance found]" << endl;
-					cerr << "  Plugin " << i << " in library: " << fullpath
-						<< " [Duplicate not added]" << endl;
+						<< " [First instance found]" << std::endl;
+					std::cerr << "  Plugin " << i << " in library: " << fullpath
+						<< " [Duplicate not added]" << std::endl;
 				} else {
 					if (CheckPlugin(desc)) {
 
@@ -623,7 +623,7 @@ LADSPAInfo::ExaminePluginLibrary(const string path,
 						m_IDLookup[desc->UniqueID] = m_Plugins.size() - 1;
 
 					} else {
-						cerr << "WARNING: Plugin " << desc->UniqueID << " not added" << endl;
+						std::cerr << "WARNING: Plugin " << desc->UniqueID << " not added" << std::endl;
 					}
 				}
 
@@ -643,7 +643,7 @@ LADSPAInfo::ExamineRDFFile(const std::string path,
 	string fileuri = "file://" + path + basename;
 
 	if (lrdf_read_file(fileuri.c_str())) {
-		cerr << "WARNING: File " << path + basename << " could not be parsed [Ignored]" << endl;
+		std::cerr << "WARNING: File " << path + basename << " could not be parsed [Ignored]" << std::endl;
 	}
 }
 
@@ -726,7 +726,7 @@ LADSPAInfo::CheckPlugin(const LADSPA_Descriptor *desc)
 {
 #define test(t, m) { \
 	if (!(t)) { \
-		cerr << m << endl; \
+		std::cerr << m << std::endl; \
 		return false; \
 	} \
 }
@@ -761,10 +761,10 @@ LADSPAInfo::GetDescriptorFunctionForLibrary(unsigned long library_index)
 		if (!(li->Handle)) {
 
 		// Plugin library changed since last path scan
-			cerr << "WARNING: Plugin library " << fullpath << " cannot be loaded" << endl;
-			cerr << "Rescan of plugins recommended" << endl;
-			cerr << "dlerror() output:" << endl;
-			cerr << dlerror() << endl;
+			std::cerr << "WARNING: Plugin library " << fullpath << " cannot be loaded" << std::endl;
+			std::cerr << "Rescan of plugins recommended" << std::endl;
+			std::cerr << "dlerror() output:" << std::endl;
+			std::cerr << dlerror() << std::endl;
 			return NULL;
 		}
 	}
@@ -775,11 +775,11 @@ LADSPAInfo::GetDescriptorFunctionForLibrary(unsigned long library_index)
 	if (!desc_func) {
 
 	// Is DLL, but not a LADSPA one (changed since last path scan?)
-		cerr << "WARNING: DLL " << m_Paths[li->PathIndex] << li->Basename
-			<< " has no ladspa_descriptor function" << endl;
-		cerr << "Rescan of plugins recommended" << endl;
-		cerr << "dlerror() output:" << endl;
-		cerr << dlerror() << endl;
+		std::cerr << "WARNING: DLL " << m_Paths[li->PathIndex] << li->Basename
+			<< " has no ladspa_descriptor function" << std::endl;
+		std::cerr << "Rescan of plugins recommended" << std::endl;
+		std::cerr << "dlerror() output:" << std::endl;
+		std::cerr << dlerror() << std::endl;
 
 	// Unload library
 		dlclose(li->Handle);

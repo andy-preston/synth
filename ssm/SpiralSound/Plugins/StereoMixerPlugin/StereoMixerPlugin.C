@@ -75,13 +75,6 @@ PluginInfo &StereoMixerPlugin::Initialise(const HostInfo *Host)
 	return SpiralPlugin::Initialise(Host);
 }
 
-SpiralGUIType *StereoMixerPlugin::CreateGUI()
-{
-	return new StereoMixerPluginGUI(m_PluginInfo.Width,
-								  	    m_PluginInfo.Height,
-										this,m_AudioCH,m_HostInfo);
-}
-
 void StereoMixerPlugin::Execute()
 {
 	float Pan[4];

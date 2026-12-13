@@ -39,40 +39,17 @@ mandir = @mandir@
 ####### Files
 
 HEADERS =	WaveTablePlugin.h \
-		WaveTablePluginGUI.h \
 		../SpiralPlugin.h \
-		../SpiralPluginGUI.h \
 		../../ChannelHandler.h \
-                ../../Sample.h \
-                ../GUI/WS_Square.h \
-                ../GUI/WS_Saw.h \
-                ../GUI/WS_RevSaw.h \
-                ../GUI/WS_Tri.h \
-                ../GUI/WS_Sine.h \
-                ../GUI/WS_Pulse1.h \
-                ../GUI/WS_Pulse2.h \
-                ../GUI/WS_InvSine.h \
-                ../Widgets/Fl_Knob.H \
-		../Widgets/Fl_LED_Button.H \
-		../../../GUI/Widgets/SpiralGUI.H
+                ../../Sample.h
 SOURCES =	WaveTablePlugin.C \
-		WaveTablePluginGUI.C \
 		../SpiralPlugin.C \
-		../SpiralPluginGUI.C \
 		../../ChannelHandler.C \
-		../../Sample.C \
-		../Widgets/Fl_Knob.cxx \
-		../Widgets/Fl_LED_Button.cxx \
-		../../../GUI/Widgets/SpiralGUI.C
+		../../Sample.C
 OBJECTS =	WaveTablePlugin.o \
-		WaveTablePluginGUI.o \
 		../SpiralPlugin.o \
-		../SpiralPluginGUI.o \
 		../../ChannelHandler.o \
-		../../Sample.o \
-		../Widgets/Fl_Knob.o \
-		../Widgets/Fl_LED_Button.o \
-		../../../GUI/Widgets/SpiralGUI.o
+		../../Sample.o
 INTERFACES =
 UICDECLS =
 UICIMPLS =

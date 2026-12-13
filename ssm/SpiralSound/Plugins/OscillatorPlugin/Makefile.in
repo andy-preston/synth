@@ -39,35 +39,17 @@ mandir = @mandir@
 ####### Files
 
 HEADERS =	OscillatorPlugin.h \
-		OscillatorPluginGUI.h \
 		../SpiralPlugin.h \
-		../SpiralPluginGUI.h \
 		../../ChannelHandler.h \
-                ../../Sample.h \
-                ../GUI/WS_Square.h \
-                ../GUI/WS_Noise.h \
-                ../GUI/WS_Saw.h \
-		../Widgets/Fl_Knob.H \
-		../Widgets/Fl_LED_Button.H \
-		../../../GUI/Widgets/SpiralGUI.H
+                ../../Sample.h
 SOURCES =	OscillatorPlugin.C \
-		OscillatorPluginGUI.C \
 		../SpiralPlugin.C \
-		../SpiralPluginGUI.C \
 		../../ChannelHandler.C \
-		../../Sample.C \
-		../Widgets/Fl_Knob.cxx \
-		../Widgets/Fl_LED_Button.cxx \
-		../../../GUI/Widgets/SpiralGUI.C
+		../../Sample.C
 OBJECTS =	OscillatorPlugin.o \
-		OscillatorPluginGUI.o \
 		../SpiralPlugin.o \
-		../SpiralPluginGUI.o \
 		../../ChannelHandler.o \
-		../../Sample.o \
-		../Widgets/Fl_Knob.o \
-		../Widgets/Fl_LED_Button.o \
-		../../../GUI/Widgets/SpiralGUI.o
+		../../Sample.o
 INTERFACES =
 UICDECLS =
 UICIMPLS =

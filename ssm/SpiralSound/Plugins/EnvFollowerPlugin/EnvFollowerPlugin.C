@@ -64,13 +64,6 @@ PluginInfo &EnvFollowerPlugin::Initialise(const HostInfo *Host)
 	return SpiralPlugin::Initialise(Host);
 }
 
-SpiralGUIType *EnvFollowerPlugin::CreateGUI()
-{
-	return new EnvFollowerPluginGUI(m_PluginInfo.Width,
-								  	    m_PluginInfo.Height,
-										this,m_AudioCH,m_HostInfo);
-}
-
 void EnvFollowerPlugin::Execute()
 {
 	float Value;

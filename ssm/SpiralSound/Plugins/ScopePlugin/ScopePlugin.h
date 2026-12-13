@@ -14,20 +14,18 @@
  *  You should have received a copy of the GNU General Public License
  *  along with this program; if not, write to the Free Software
  *  Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA 02111-1307, USA.
-*/ 
+*/
 
 #ifndef SCOPEPLUGIN
 #define SCOPEPLUGIN
 
 #include "../SpiralPlugin.h"
-#include <FL/Fl_Pixmap.H>
 
 class ScopePlugin : public SpiralPlugin {
    public:
       ScopePlugin();
       virtual ~ScopePlugin();
       virtual PluginInfo& Initialise(const HostInfo *Host);
-      virtual SpiralGUIType* CreateGUI();
       virtual void Execute();
       virtual void StreamOut(std::ostream &s) {}
       virtual void StreamIn(std::istream &s) {}

@@ -76,11 +76,6 @@ PluginInfo &EchoPlugin::Initialise (const HostInfo *Host)
 	return Info;
 }
 
-SpiralGUIType *EchoPlugin::CreateGUI()
-{
-	return new EchoPluginGUI (m_PluginInfo.Width, m_PluginInfo.Height, this, m_AudioCH, m_HostInfo);
-}
-
 void EchoPlugin::Execute()
 {
      float Delay;

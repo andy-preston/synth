@@ -25,47 +25,21 @@
 #include "SpiralSound/Plugins/SpiralPlugin.h"
 #include "SpiralSound/ChannelHandler.h"
 
-const static string VER_STRING = "0.2.2";
-
-typedef Fl_Double_Window SpiralWindowType;
-// typedef Fl_Window SpiralWindowType;
-
-class DeviceWin
-{
-public:
-	DeviceWin() : m_DeviceGUI(NULL) {}
-	~DeviceWin();
-
-	int 		  m_PluginID;
-	SpiralPlugin* m_Device;
-	Fl_DeviceGUI* m_DeviceGUI;
-};
-
-class Fl_ToolButton : public Fl_Button
-{
-public:
-	Fl_ToolButton(int x, int y, int w, int h, const char *n=NULL) :
-		Fl_Button(x,y,w,h,n) {}
-	virtual void draw() { draw_label(); }
-};
-
-class SynthModular
-{
+class SynthModular {
 public:
 	SynthModular();
 	~SynthModular();
-
-	SpiralWindowType * CreateWindow();
 	void LoadPlugins(string pluginPath);
 	void Update();
 	void AddDevice(int n, int x, int y);
-	void AddComment(int n);
 	void ClearUp();
 	void UpdateHostInfo();
 	bool CallbackMode() { return m_CallbackUpdateMode; }
 	bool IsBlockingOutputPluginReady() { return m_BlockingOutputPluginIsReady; }
 	void UpdatePluginGUIs();
 	void LoadPatch(const char *fn);
+
+    ChannelHandler m_CH; // used for threadsafe communication
 
 	void PauseAudio()
 	{
@@ -90,8 +64,6 @@ private:
 
 	HostInfo m_Info;
 
-	static DeviceGUIInfo BuildDeviceGUIInfo(PluginInfo &PInfo);
-
 	// currently static, to allow the callback
 	// cb_UpdatePluginInfo to access the map.
 	static map<int,DeviceWin*> m_DeviceWinMap;
@@ -102,59 +74,6 @@ private:
 	static bool m_BlockingOutputPluginIsReady;
 	string m_FilePath;
 
-	// Main GUI stuff
-	void CreateGUI(int xoff=0, int yoff=0, char *name="");
-
-        Fl_Pack 	*m_Topbar, *m_ToolbarPanel, *m_Toolbar;
-        Fl_Group 	*m_GroupFiller;
-	Fl_Button       *m_Load;
-	Fl_Button       *m_Save;
-	Fl_Button       *m_New;
-	Fl_Button       *m_Options;
-	Fl_Button       *m_NewComment;
-        Fl_Tabs         *m_GroupTab;
-
-	Fl_Canvas 	*m_Canvas;
-	Fl_Scroll	*m_CanvasScroll;
-
-	map<string,Fl_Pack*> m_PluginGroupMap;
-
-	ChannelHandler m_CH; // used for threadsafe communication
-	bool m_PauseAudio;
-
-	inline void cb_NewDevice_i(Fl_Button* o, void* v);
-    static void cb_NewDevice(Fl_Button* o, void* v);
-	inline void cb_NewDeviceFromMenu_i(Fl_Canvas* o, void* v);
-	static void cb_NewDeviceFromMenu(Fl_Canvas* o, void* v);
-	inline void cb_NewComment_i(Fl_Button* o, void* v);
-    static void cb_NewComment(Fl_Button* o, void* v);
-	inline void cb_Load_i(Fl_Button* o, void* v);
-    static void cb_Load(Fl_Button* o, void* v);
-	inline void cb_Save_i(Fl_Button* o, void* v);
-    static void cb_Save(Fl_Button* o, void* v);
-	inline void cb_New_i(Fl_Button* o, void* v);
-    static void cb_New(Fl_Button* o, void* v);
-	inline void cb_Connection_i(Fl_Canvas* o, void* v);
-	static void cb_Connection(Fl_Canvas* o, void* v);
-	inline void cb_Unconnect_i(Fl_Canvas* o, void* v);
-	static void cb_Unconnect(Fl_Canvas* o, void* v);
-	inline void cb_Close_i(Fl_Window* o, void* v);
-	static void cb_Close(Fl_Window* o, void* v);
-
-	inline void cb_GroupTab_i(Fl_Tabs* o, void* v);
-	static void cb_GroupTab(Fl_Tabs* o, void* v);
-
-	inline void cb_Rload_i(Fl_Button* o, void* v);
-    static void cb_Rload(Fl_Button* o, void* v);
-
-    static void cb_Update(void* o, bool Mode);
-    static void cb_Blocking(void* o, bool Mode);
-	static void cb_UpdatePluginInfo(int ID, void *PluginInfo);
-
-
-	friend istream &operator>>(istream &s, SynthModular &o);
-	friend ostream &operator<<(ostream &s, SynthModular &o);
-};
 
 istream &operator>>(istream &s, SynthModular &o);
 ostream &operator<<(ostream &s, SynthModular &o);

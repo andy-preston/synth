@@ -123,12 +123,6 @@ PluginInfo &OutputPlugin::Initialise(const HostInfo *Host)
 	return Info;
 }
 
-SpiralGUIType *OutputPlugin::CreateGUI()
-{
-	return new OutputPluginGUI(m_PluginInfo.Width, m_PluginInfo.Height, this, m_AudioCH, m_HostInfo);
-}
-
-
 bool OutputPlugin::Kill()
 {
 	m_IsDead=true;
@@ -379,7 +373,7 @@ void OSSOutput::Read()
 
 bool OSSOutput::Close()
 {
-	cerr<<"Closing dsp output"<<endl;
+	cerr<<"Closing dsp output"<<std::endl;
 	close(m_Dspfd);
 
 	return true;
@@ -390,7 +384,7 @@ bool OSSOutput::Close()
 bool OSSOutput::OpenWrite()
 {
 	int result,val;
-	cerr<<"Opening dsp output"<<endl;
+	cerr<<"Opening dsp output"<<std::endl;
 
 	m_Dspfd = open(host->OUTPUTFILE.c_str(),O_WRONLY);
 	if(m_Dspfd<0)
@@ -419,7 +413,7 @@ bool OSSOutput::OpenWrite()
 
 	if (fgmtsize==0)
 	{
-		cerr<<"Fragment size ["<<host->FRAGSIZE<<"] must be power of two!"<<endl;
+		cerr<<"Fragment size ["<<host->FRAGSIZE<<"] must be power of two!"<<std::endl;
 		fgmtsize=256;
 	}
 
@@ -455,7 +449,7 @@ bool OSSOutput::OpenRead()
 {
 	int result,val;
 
-	cerr<<"Opening dsp input"<<endl;
+	cerr<<"Opening dsp input"<<std::endl;
 
 	m_Dspfd = open(host->OUTPUTFILE.c_str(),O_RDONLY);
 	if(m_Dspfd<0)
@@ -489,7 +483,7 @@ bool OSSOutput::OpenRead()
 bool OSSOutput::OpenReadWrite()
 {
 	int result,val;
-	cerr<<"Opening dsp output (duplex)"<<endl;
+	cerr<<"Opening dsp output (duplex)"<<std::endl;
 
 	m_Dspfd = open(host->OUTPUTFILE.c_str(),O_RDWR);
 	if(m_Dspfd<0)
@@ -518,7 +512,7 @@ bool OSSOutput::OpenReadWrite()
 
 	if (fgmtsize==0)
 	{
-		cerr<<"Fragment size ["<<host->FRAGSIZE<<"] must be power of two!"<<endl;
+		cerr<<"Fragment size ["<<host->FRAGSIZE<<"] must be power of two!"<<std::endl;
 		fgmtsize=256;
 	}
 

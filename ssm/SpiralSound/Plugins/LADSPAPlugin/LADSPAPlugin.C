@@ -106,7 +106,7 @@ LADSPAPlugin::LADSPAPlugin()
 		m_AudioCH->RegisterData("GetInputPortValues", ChannelHandler::OUTPUT, m_OutData.InputPortValues, sizeof(PortValue) * m_MaxInputPortCount);
 		m_AudioCH->RegisterData("GetInputPortDefaults", ChannelHandler::OUTPUT, m_OutData.InputPortDefaults, sizeof(float) * m_MaxInputPortCount);
 	} else {
-		cerr<<"LADSPA Plugin: Memory allocation error"<<endl;
+		cerr<<"LADSPA Plugin: Memory allocation error"<<std::endl;
 	}
 }
 
@@ -137,12 +137,6 @@ PluginInfo &LADSPAPlugin::Initialise(const HostInfo *Host)
 	return Info;
 }
 
-SpiralGUIType *LADSPAPlugin::CreateGUI()
-{
-	return new LADSPAPluginGUI(m_PluginInfo.Width, m_PluginInfo.Height,
-	                           this, m_AudioCH, m_HostInfo, m_LADSPAInfo->GetMenuList());
-}
-
 void LADSPAPlugin::Execute()
 {
 	if (m_PlugDesc)
@@ -157,12 +151,12 @@ void LADSPAPlugin::Execute()
 					float Offset=m_InputPortMin[n];
 					float Scale=m_InputPortMax[n]-m_InputPortMin[n];
 
-					//cerr<<n<<" ["<<Scale<<"] ["<<Offset<<"]"<<endl;
+					//cerr<<n<<" ["<<Scale<<"] ["<<Offset<<"]"<<std::endl;
 
 					for (int i=0; i<m_HostInfo->BUFSIZE; i++)
 					{
 						m_LADSPABufVec[n][i]=Offset+(GetInput(n,i)*0.5f+0.5f)*Scale;
-						//cerr<<Scale<<" "<<Offset<<" "<<m_LADSPABufVec[n][i]<<endl;
+						//cerr<<Scale<<" "<<Offset<<" "<<m_LADSPABufVec[n][i]<<std::endl;
 					}
 				} else {
 					// pass input as is
@@ -866,7 +860,7 @@ bool LADSPAPlugin::SelectPlugin(unsigned long UniqueID)
 	if (m_PlugDesc) {
 	// Create instance
 		if (!(m_PlugInstHandle = m_PlugDesc->instantiate(m_PlugDesc, m_HostInfo->SAMPLERATE))) {
-			cerr << "WARNING: Could not instantiate plugin " << UniqueID << endl;
+			cerr << "WARNING: Could not instantiate plugin " << UniqueID << std::endl;
 			m_LADSPAInfo->DiscardDescriptorByID(UniqueID);
 			m_PlugDesc = 0;
 			return false;

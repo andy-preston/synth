@@ -70,13 +70,6 @@ PluginInfo &DelayPlugin::Initialise(const HostInfo *Host)
 	return Info;
 }
 
-SpiralGUIType *DelayPlugin::CreateGUI()
-{
-	return new DelayPluginGUI(m_PluginInfo.Width,
-								  	    m_PluginInfo.Height,
-										this,m_AudioCH,m_HostInfo);
-}
-
 void DelayPlugin::Execute () {
   int Delay;
   float max_pos = MAX_DELAY * m_HostInfo->SAMPLERATE;
@@ -86,9 +79,9 @@ void DelayPlugin::Execute () {
     if (Delay < 0) Delay=0;
     /* This used to give an error message - but we could get a segfault
     if (m_ReadHeadPos<0 || m_ReadHeadPos>=MAX_DELAY*m_HostInfo->SAMPLERATE)
-      cerr<<"read agh! "<<m_ReadHeadPos<<endl;
+      std::cerr<<"read agh! "<<m_ReadHeadPos<<std::endl;
     if (m_WriteHeadPos<0 || m_WriteHeadPos>=MAX_DELAY*m_HostInfo->SAMPLERATE)
-      cerr<<"write agh! "<<m_WriteHeadPos<<endl;
+      std::cerr<<"write agh! "<<m_WriteHeadPos<<std::endl;
     */
     if (m_ReadHeadPos >= max_pos) m_ReadHeadPos = max_pos - 1;
     if (m_ReadHeadPos < 0) m_ReadHeadPos = 0;

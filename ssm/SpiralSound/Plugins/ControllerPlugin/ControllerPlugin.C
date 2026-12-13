@@ -79,13 +79,6 @@ PluginInfo &ControllerPlugin::Initialise(const HostInfo *Host)
 	return SpiralPlugin::Initialise(Host);
 }
 
-SpiralGUIType *ControllerPlugin::CreateGUI()
-{
-	return new ControllerPluginGUI(m_PluginInfo.Width,
-								  	    m_PluginInfo.Height,
-										this,m_AudioCH,m_HostInfo);
-}
-
 void ControllerPlugin::Execute()
 {
 	for(int c=0; c<m_Num; c++)
@@ -169,25 +162,25 @@ void ControllerPlugin::StreamOut(ostream &s)
 	{
 		case 5:
 		{
-			s<<m_Num<<endl;
+			s<<m_Num<<std::endl;
 			for (int n=0; n<m_Num; n++)
 			{
 				s<<m_Names[n].size()<<" ";
 				s<<m_Names[n]<<" ";
 				s<<m_MinVal[n]<<" ";
 				s<<m_MaxVal[n]<<" ";
-				s<<m_ChannelVal[n]<<endl;
+				s<<m_ChannelVal[n]<<std::endl;
 			}
 		} break;
 		case 4:
 		{
-			s<<m_Num<<endl;
+			s<<m_Num<<std::endl;
 			for (int n=0; n<m_Num; n++)
 			{
 				s<<m_Names[n]<<" ";
 				s<<m_MinVal[n]<<" ";
 				s<<m_MaxVal[n]<<" ";
-				s<<m_ChannelVal[n]<<endl;
+				s<<m_ChannelVal[n]<<std::endl;
 			}
 		} break;
 		case 3:
@@ -197,7 +190,7 @@ void ControllerPlugin::StreamOut(ostream &s)
 			{
 				s<<m_ChannelVal[n]<<" ";
 			}
-			s<<1<<endl;
+			s<<1<<std::endl;
 			s<<m_Num<<" ";
 			for (int n=0; n<m_Num; n++)
 			{
@@ -205,12 +198,12 @@ void ControllerPlugin::StreamOut(ostream &s)
 				s<<m_Names[n]<<" ";
 				s<<m_MinVal[n]<<" ";
 				s<<m_MaxVal[n]<<" ";
-				s<<m_ChannelVal[n]<<endl;
+				s<<m_ChannelVal[n]<<std::endl;
 			}
 
 		} break;
 		default :
-			cerr<<"ControllerPlugin - I dont support this streaming version any more"<<endl;
+			std::cerr<<"ControllerPlugin - I dont support this streaming version any more"<<std::endl;
 		break;
 	}
 }
@@ -323,7 +316,7 @@ void ControllerPlugin::StreamIn(istream &s)
 		} break;
 
 		default :
-			cerr<<"ControllerPlugin - I dont support this streaming version any more"<<endl;
+			std::cerr<<"ControllerPlugin - I dont support this streaming version any more"<<std::endl;
 		break;
 	}
 }

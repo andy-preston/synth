@@ -95,13 +95,6 @@ PluginInfo &FilterPlugin::Initialise(const HostInfo *Host)
 	return Info;
 }
 
-SpiralGUIType *FilterPlugin::CreateGUI()
-{
-	return new FilterPluginGUI(m_PluginInfo.Width,
-								  	    m_PluginInfo.Height,
-										this,m_AudioCH,m_HostInfo);
-}
-
 void FilterPlugin::Execute()
 {
 	float Cutoff;

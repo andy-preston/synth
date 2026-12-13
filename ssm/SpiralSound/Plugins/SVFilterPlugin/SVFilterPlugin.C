@@ -86,13 +86,6 @@ PluginInfo &SVFilterPlugin::Initialise(const HostInfo *Host)
 	return Info;
 }
 
-SpiralGUIType *SVFilterPlugin::CreateGUI()
-{
-	return new SVFilterPluginGUI(m_PluginInfo.Width,
-								  	    m_PluginInfo.Height,
-										this,m_AudioCH,m_HostInfo);
-}
-
 void SVFilterPlugin::Execute()
 {
 	float in;

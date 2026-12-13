@@ -65,13 +65,6 @@ PluginInfo &CounterPlugin::Initialise(const HostInfo *Host)
 	return SpiralPlugin::Initialise(Host);
 }
 
-SpiralGUIType *CounterPlugin::CreateGUI()
-{
-	return new CounterPluginGUI(m_PluginInfo.Width,
-						     m_PluginInfo.Height,
-							 this,m_AudioCH,m_HostInfo);
-}
-
 void CounterPlugin::Execute()
 {
 	bool Triggered;
@@ -111,7 +104,7 @@ void CounterPlugin::ExecuteCommands()
 
 void CounterPlugin::StreamOut(ostream &s)
 {
-	s<<m_Version<<endl;
+	s<<m_Version<<std::endl;
 	s<<m_Count<<" "<<m_Current<<" ";
 }
 

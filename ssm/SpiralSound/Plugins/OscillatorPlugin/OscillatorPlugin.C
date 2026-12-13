@@ -89,13 +89,6 @@ PluginInfo &OscillatorPlugin::Initialise(const HostInfo *Host)
 	return SpiralPlugin::Initialise(Host);
 }
 
-SpiralGUIType *OscillatorPlugin::CreateGUI()
-{
-	return new OscillatorPluginGUI(m_PluginInfo.Width,
-										  m_PluginInfo.Height,
-										  this,m_AudioCH,m_HostInfo);
-}
-
 void OscillatorPlugin::Execute()
 {
 	short noisev=0;

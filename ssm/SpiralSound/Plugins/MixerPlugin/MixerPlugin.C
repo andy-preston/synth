@@ -61,10 +61,6 @@ PluginInfo &MixerPlugin::Initialise (const HostInfo *Host) {
     return SpiralPlugin::Initialise (Host);
 }
 
-SpiralGUIType *MixerPlugin::CreateGUI() {
-    return new MixerPluginGUI (m_PluginInfo.Width, m_PluginInfo.Height, this, m_AudioCH, m_HostInfo);
-}
-
 void MixerPlugin::Execute () {
      // Mix the inputs
      for (int n=0; n<m_HostInfo->BUFSIZE; n++) {

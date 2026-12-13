@@ -68,13 +68,6 @@ PluginInfo &NoteSnapPlugin::Initialise(const HostInfo *Host)
 	return SpiralPlugin::Initialise(Host);
 }
 
-SpiralGUIType *NoteSnapPlugin::CreateGUI()
-{
-	return new NoteSnapPluginGUI(m_PluginInfo.Width,
-						     m_PluginInfo.Height,
-							 this,m_AudioCH,m_HostInfo);
-}
-
 void NoteSnapPlugin::Execute()
 {
 	float Freq=0;
@@ -119,7 +112,7 @@ void NoteSnapPlugin::ExecuteCommands()
 
 void NoteSnapPlugin::StreamOut(ostream &s)
 {
-	s<<m_Version<<endl;
+	s<<m_Version<<std::endl;
 	for (int n=0; n<12; n++)
 	{
 		s<<m_Filter[n]<<" ";

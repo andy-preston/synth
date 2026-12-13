@@ -14,10 +14,9 @@
  *  You should have received a copy of the GNU General Public License
  *  along with this program; if not, write to the Free Software
  *  Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA 02111-1307, USA.
-*/ 
+*/
 
 #include "../SpiralPlugin.h"
-#include <FL/Fl_Pixmap.H>
 #include "iir_filter.h"
 
 #ifndef FilterPLUGIN
@@ -30,13 +29,12 @@ class FilterPlugin : public SpiralPlugin
 public:
  	FilterPlugin();
 	virtual ~FilterPlugin();
-	
+
 	virtual PluginInfo &Initialise(const HostInfo *Host);
-	virtual SpiralGUIType *CreateGUI();
 	virtual void Execute();
 	virtual void StreamOut(std::ostream &s);
 	virtual void StreamIn(std::istream &s);
-		
+
 	void Reset();
 	void SetupCoeffs();
 
@@ -44,20 +42,20 @@ public:
 	double GetResonance() {return Q;}
 	bool GetRevCutoffMod() {return m_RevCutoffMod;}
 	bool GetRevResonanceMod() {return m_RevResonanceMod;}
-	
+
 private:
 	// Voice specifics
-	FILTER   iir; 
-   	
+	FILTER   iir;
+
 	// Voice independant
-	float    *coef; 
-    float   fs, fc;     // Sampling frequency, cutoff frequency  
-    float   Q;          // Resonance > 1.0 < 1000  
+	float    *coef;
+    float   fs, fc;     // Sampling frequency, cutoff frequency
+    float   Q;          // Resonance > 1.0 < 1000
 	float   m_LastFC;
 	float   m_LastQ;
-    unsigned nInd; 
-    double   a0, a1, a2, b0, b1, b2; 
-    double   k;          // overall gain factor 
+    unsigned nInd;
+    double   a0, a1, a2, b0, b1, b2;
+    double   k;          // overall gain factor
 	bool	 m_RevCutoffMod;
 	bool	 m_RevResonanceMod;
 

@@ -61,13 +61,6 @@ KeyboardPlugin::~KeyboardPlugin()
 {
 }
 
-SpiralGUIType *KeyboardPlugin::CreateGUI()
-{
-	return new KeyboardPluginGUI(m_PluginInfo.Width,
-										  m_PluginInfo.Height,
-										  this,m_AudioCH,m_HostInfo);
-}
-
 void KeyboardPlugin::Execute()
 {
 	for (int n=0; n<m_HostInfo->BUFSIZE; n++)
@@ -95,7 +88,7 @@ void  KeyboardPlugin::ExecuteCommands()
 
 void KeyboardPlugin::StreamOut(ostream &s)
 {
-	s<<m_Version<<endl;
+	s<<m_Version<<std::endl;
 }
 
 void KeyboardPlugin::StreamIn(istream &s)

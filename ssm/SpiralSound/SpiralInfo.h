@@ -46,28 +46,16 @@ class SpiralInfo {
       static int    SAMPLERATE;
       static long   MAXSAMPLE;
       static float  VALUECONV;
-      static bool   WANTMIDI;
       static int    FILTERGRAN;
       static string OUTPUTFILE;
       static string MIDIFILE;
       static bool   USEPLUGINLIST;
       static int    POLY;
       static string LOCALE;
-      static unsigned GUI_COLOUR;
-      static unsigned SCOPE_BG_COLOUR;
-      static unsigned SCOPE_FG_COLOUR;
-      static unsigned SCOPE_SEL_COLOUR;
-      static unsigned SCOPE_IND_COLOUR;
-      static unsigned SCOPE_MRK_COLOUR;
       static SpiralInfo* Get();
       void SetColours();
       static string PLUGIN_PATH;
       static vector<string> PLUGINVEC;
-      static int GUICOL_Tool;
-      static int GUICOL_Button;
-      static int GUICOL_Canvas;
-      static int GUICOL_Device;
-      static int GUIDEVICE_Box;
    private:
       string m_ResFileName;
       int m_Version;

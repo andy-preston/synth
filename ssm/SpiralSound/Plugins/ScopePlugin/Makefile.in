@@ -39,29 +39,17 @@ mandir = @mandir@
 ####### Files
 
 HEADERS =	ScopePlugin.h \
-		ScopePluginGUI.h \
 		../SpiralPlugin.h \
-		../SpiralPluginGUI.h \
 		../../ChannelHandler.h \
-		../../Sample.h \
-		../Widgets/Fl_Knob.H \
-		../../../GUI/Widgets/SpiralGUI.H
+		../../Sample.h
 SOURCES =	ScopePlugin.C \
-		ScopePluginGUI.C \
 		../SpiralPlugin.C \
-		../SpiralPluginGUI.C \
 		../../ChannelHandler.C \
-		../../Sample.C \
-		../Widgets/Fl_Knob.cxx \
-		../../../GUI/Widgets/SpiralGUI.C
+		../../Sample.C
 OBJECTS =	ScopePlugin.o \
-		ScopePluginGUI.o \
 		../SpiralPlugin.o \
-		../SpiralPluginGUI.o \
 		../../ChannelHandler.o \
-		../../Sample.o \
-		../Widgets/Fl_Knob.o \
-		../../../GUI/Widgets/SpiralGUI.o
+		../../Sample.o
 INTERFACES =
 UICDECLS =
 UICIMPLS =

@@ -22,10 +22,7 @@
 #define __ladspa_plugin_h__
 
 #include <config.h>
-
-#include <FL/Fl_Pixmap.H>
 #include <ladspa.h>
-
 #include "../SpiralPlugin.h"
 #include "LADSPAInfo.h"
 
@@ -50,7 +47,6 @@ public:
 	virtual ~LADSPAPlugin();
 
 	virtual PluginInfo &Initialise(const HostInfo *Host);
-	virtual SpiralGUIType *CreateGUI();
 	virtual void Execute();
 	virtual void ExecuteCommands();
 	virtual void StreamOut(std::ostream &s);
@@ -114,7 +110,7 @@ private:
 
 	static LADSPAInfo	*m_LADSPAInfo;
 	static int		InstanceCount;
-	
+
 	unsigned long   m_PluginIndex;
 	unsigned long   m_UniqueID;
 	int             m_Page;

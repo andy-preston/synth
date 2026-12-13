@@ -72,13 +72,6 @@ PluginInfo &AnotherFilterPlugin::Initialise(const HostInfo *Host)
 	return SpiralPlugin::Initialise(Host);
 }
 
-SpiralGUIType *AnotherFilterPlugin::CreateGUI()
-{
-	return new AnotherFilterPluginGUI(m_PluginInfo.Width,
-								  	    m_PluginInfo.Height,
-										this,m_AudioCH,m_HostInfo);
-}
-
 void AnotherFilterPlugin::Execute()
 {
 	float in;

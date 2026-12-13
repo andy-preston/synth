@@ -60,10 +60,6 @@ PluginInfo &MixSwitchPlugin::Initialise (const HostInfo *Host) {
   return SpiralPlugin::Initialise (Host);
 }
 
-SpiralGUIType *MixSwitchPlugin::CreateGUI () {
-  return new MixSwitchPluginGUI (m_PluginInfo.Width, m_PluginInfo.Height, this, m_AudioCH, m_HostInfo);
-}
-
 void MixSwitchPlugin::ExecuteCommands () {
   if (m_AudioCH->IsCommandWaiting ()) {
     switch (m_AudioCH->GetCommand()) {

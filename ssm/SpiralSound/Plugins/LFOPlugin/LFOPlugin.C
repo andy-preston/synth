@@ -61,10 +61,6 @@ PluginInfo &LFOPlugin::Initialise (const HostInfo *Host) {
            return Info;
 }
 
-SpiralGUIType *LFOPlugin::CreateGUI() {
-      return new LFOPluginGUI(m_PluginInfo.Width, m_PluginInfo.Height, this, m_AudioCH, m_HostInfo);
-}
-
 void LFOPlugin::WriteWaves() {
      float RadCycle = (M_PI/180) * 360;
      float Pos = 0;

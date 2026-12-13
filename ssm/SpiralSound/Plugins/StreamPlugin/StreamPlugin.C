@@ -89,10 +89,6 @@ PluginInfo &StreamPlugin::Initialise(const HostInfo *Host)
 	return Info;
 }
 
-SpiralGUIType *StreamPlugin::CreateGUI() {
-	return new StreamPluginGUI(m_PluginInfo.Width, m_PluginInfo.Height, this, m_AudioCH, m_HostInfo);
-}
-
 void StreamPlugin::Execute() {
      if (m_File.IsOpen()) {
         for (int n=0; n<m_HostInfo->BUFSIZE; n++) {
@@ -225,7 +221,7 @@ void StreamPlugin::StreamOut (ostream &s) {
        << m_Pos << " "
        << m_StreamPos << " "
        << m_GlobalPos << " "
-       << m_Pitch << " " << endl;
+       << m_Pitch << " " << std::endl;
 }
 
 void StreamPlugin::StreamIn(istream &s) {

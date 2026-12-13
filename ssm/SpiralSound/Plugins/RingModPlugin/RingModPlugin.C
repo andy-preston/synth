@@ -63,13 +63,6 @@ PluginInfo &RingModPlugin::Initialise(const HostInfo *Host)
 	return SpiralPlugin::Initialise(Host);
 }
 
-SpiralGUIType *RingModPlugin::CreateGUI()
-{
-	return new RingModPluginGUI(m_PluginInfo.Width,
-								  	    m_PluginInfo.Height,
-										this,m_AudioCH,m_HostInfo);
-}
-
 void RingModPlugin::Execute()
 {
 	for (int n=0; n<m_HostInfo->BUFSIZE; n++)

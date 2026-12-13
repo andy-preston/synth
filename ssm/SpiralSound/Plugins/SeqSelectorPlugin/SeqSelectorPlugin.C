@@ -75,13 +75,6 @@ PluginInfo &SeqSelectorPlugin::Initialise(const HostInfo *Host)
 	return SpiralPlugin::Initialise(Host);
 }
 
-SpiralGUIType *SeqSelectorPlugin::CreateGUI()
-{
-	return new SeqSelectorPluginGUI(m_PluginInfo.Width,
-								  	    m_PluginInfo.Height,
-										this,m_AudioCH,m_HostInfo);
-}
-
 void SeqSelectorPlugin::Execute()
 {
 	for (int n=0; n<m_HostInfo->BUFSIZE; n++)

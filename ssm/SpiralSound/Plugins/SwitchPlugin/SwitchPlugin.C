@@ -64,13 +64,6 @@ PluginInfo &SwitchPlugin::Initialise(const HostInfo *Host)
 	return SpiralPlugin::Initialise(Host);
 }
 
-SpiralGUIType *SwitchPlugin::CreateGUI()
-{
-	return new SwitchPluginGUI(m_PluginInfo.Width,
-						     m_PluginInfo.Height,
-							 this,m_AudioCH,m_HostInfo);
-}
-
 void SwitchPlugin::Execute()
 {
 	for (int n=0; n<m_HostInfo->BUFSIZE; n++)
@@ -99,7 +92,7 @@ void SwitchPlugin::ExecuteCommands()
 
 void SwitchPlugin::StreamOut(ostream &s)
 {
-	s<<m_Version<<endl;
+	s<<m_Version<<std::endl;
 	s<<m_Mix<<" ";
 }
 

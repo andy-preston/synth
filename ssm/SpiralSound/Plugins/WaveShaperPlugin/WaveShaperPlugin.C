@@ -70,10 +70,6 @@ PluginInfo &WaveShaperPlugin::Initialise (const HostInfo *Host) {
   return Info;
 }
 
-SpiralGUIType *WaveShaperPlugin::CreateGUI () {
-  return new WaveShaperPluginGUI (m_PluginInfo.Width, m_PluginInfo.Height, this, m_AudioCH, m_HostInfo);
-}
-
 void WaveShaperPlugin::ExecuteCommands () {
   if (m_AudioCH->IsCommandWaiting ()) {
     switch (m_AudioCH->GetCommand ()) {

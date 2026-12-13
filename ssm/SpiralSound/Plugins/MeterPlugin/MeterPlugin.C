@@ -57,10 +57,6 @@ PluginInfo &MeterPlugin::Initialise (const HostInfo *Host) {
   return Info;
 }
 
-SpiralGUIType *MeterPlugin::CreateGUI() {
-  return new MeterPluginGUI (m_PluginInfo.Width, m_PluginInfo.Height, this, m_AudioCH, m_HostInfo);
-}
-
 void MeterPlugin::Execute() {
      // Just copy the data through.
      m_DataReady = InputExists (0);

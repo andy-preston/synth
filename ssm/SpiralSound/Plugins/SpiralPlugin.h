@@ -24,11 +24,8 @@
 #include <string>
 #include <iostream>
 #include <math.h>
-#include <FL/Fl.h>
-#include <FL/Fl_Group.h>
 #include "../Sample.h"
 #include "../ChannelHandler.h"
-#include "../../GUI/Widgets/SpiralGUI.H"
 
 static const float MAX_FREQ = 13000;
 
@@ -53,14 +50,11 @@ struct HostInfo
 	std::string OUTPUTFILE;
 	std::string MIDIFILE;
 	int    POLY;
-        unsigned GUI_COLOUR;
         unsigned SCOPE_BG_COLOUR;
         unsigned SCOPE_FG_COLOUR;
         unsigned SCOPE_SEL_COLOUR;
         unsigned SCOPE_IND_COLOUR;
         unsigned SCOPE_MRK_COLOUR;
-        unsigned GUICOL_Device;
-        unsigned GUIDEVICE_Box;
 };
 
 /////////////////////////////////////////////////////////////////////
@@ -81,8 +75,6 @@ public:
 
 	// run the commands from the GUI
 	virtual void        ExecuteCommands() {}
-	// create the GUI, do not store the pointer - it wont be threadsafe to use it
-	virtual SpiralGUIType*  CreateGUI()=0;
 
 	// stream the plugins state
 	virtual void	    StreamOut(std::ostream &s)=0;
@@ -113,30 +105,30 @@ public:
 	// is the plugin connected to an external device (oss/alsa/jack)
 	bool IsTerminal() { return m_IsTerminal; }
 	bool IsDead() { return m_IsDead; }
-	 
+
     ChannelHandler *GetChannelHandler() { return m_AudioCH; }
-		
+
 protected:
-	
+
     ChannelHandler *m_AudioCH;
 
-	void  SetOutput(int n,int p, float s) 
+	void  SetOutput(int n,int p, float s)
 		{ if (m_Output[n]) m_Output[n]->Set(p,s); }
-		
-	float GetInput(int n,int p)  
+
+	float GetInput(int n,int p)
 		{ if (m_Input[n]) return (*m_Input[n])[p]; else return 0.0; }
-		
-	void  SetOutputPitch(int n,int p, float s) 
+
+	void  SetOutputPitch(int n,int p, float s)
 		{ if (m_Output[n]) m_Output[n]->Set(p,(s/MAX_FREQ*2)-1.0f); }
-		
+
 	float GetInputPitch(int n,int p)
 		{ if (m_Input[n]) return ((*m_Input[n])[p]+1.0f)*MAX_FREQ/2; else return 0.0; }
 
 	void  MixOutput(int n,int p, float s)
 		{ if (m_Output[n]) m_Output[n]->Set(p,s+(*m_Output[n])[p]); }
-	
+
 	bool InputExists(int n) { return m_Input[n]!=NULL; }
-	bool OutputExists(int n) { return m_Output[n]!=NULL; }	
+	bool OutputExists(int n) { return m_Output[n]!=NULL; }
 
 	void AddOutput();
 	void RemoveOutput();
@@ -145,34 +137,34 @@ protected:
 	void AddInput();
 	void RemoveInput();
 	void RemoveAllInputs();
-		
+
 	// the ID number assigned to us by ssm
 	int GetID() { return m_HostID; }
-	
-	Sample* GetOutputBuf(int n) { return m_Output[n]; }	
-	
+
+	Sample* GetOutputBuf(int n) { return m_Output[n]; }
+
 	const HostInfo *m_HostInfo;
 	PluginInfo      m_PluginInfo;
 	int             m_Version;
 
 	// needed for jack
-	void (*cb_Update)(void*o ,bool m);	
+	void (*cb_Update)(void*o ,bool m);
 	void  *m_Parent;
 
-	// tell the engine that we are taking control of the 
+	// tell the engine that we are taking control of the
 	// timing for output.
 	void (*cb_Blocking)(void*o ,bool m);
 
 	bool   m_IsTerminal;
 	bool   m_IsDead;
-	
+
 private:
 
 	std::vector<const Sample*> m_Input;
 	std::vector<Sample*> m_Output;
 
-	void (*UpdateInfo)(int n,void *);	
-	int    m_HostID;	
+	void (*UpdateInfo)(int n,void *);
+	int    m_HostID;
 };
 
 #endif

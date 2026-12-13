@@ -44,30 +44,21 @@ HEADERS =	DiskWriterPlugin.h \
 		../SpiralPluginGUI.h \
 		../../ChannelHandler.h \
 		../../Sample.h \
-		../../RiffWav.h \
-		../Widgets/Fl_LED_Button.H \
-		../Widgets/Fl_SevenSeg.H \
-		../../../GUI/Widgets/SpiralGUI.H
+		../../RiffWav.h
 SOURCES =	DiskWriterPlugin.C \
 		DiskWriterPluginGUI.C \
 		../SpiralPlugin.C \
 		../SpiralPluginGUI.C \
 		../../ChannelHandler.C \
 		../../Sample.C \
-		../../RiffWav.C \
-		../Widgets/Fl_LED_Button.cxx \
-		../Widgets/Fl_SevenSeg.cxx \
-		../../../GUI/Widgets/SpiralGUI.C
+		../../RiffWav.C
 OBJECTS =	DiskWriterPlugin.o \
 		DiskWriterPluginGUI.o \
 		../SpiralPlugin.o \
 		../SpiralPluginGUI.o \
 		../../ChannelHandler.o \
 		../../Sample.o \
-		../../RiffWav.o \
-		../Widgets/Fl_LED_Button.o \
-		../Widgets/Fl_SevenSeg.o \
-		../../../GUI/Widgets/SpiralGUI.o
+		../../RiffWav.o
 INTERFACES =
 UICDECLS =
 UICIMPLS =

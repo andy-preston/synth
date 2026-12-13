@@ -67,13 +67,6 @@ PluginInfo &OperatorPlugin::Initialise(const HostInfo *Host)
 	return SpiralPlugin::Initialise(Host);
 }
 
-SpiralGUIType *OperatorPlugin::CreateGUI()
-{
-	return new OperatorPluginGUI(m_PluginInfo.Width,
-						     m_PluginInfo.Height,
-							 this,m_AudioCH,m_HostInfo);
-}
-
 void OperatorPlugin::Execute()
 {
 	float Freq=0, OldFreq=0;
@@ -156,7 +149,7 @@ void OperatorPlugin::ExecuteCommands()
 
 void OperatorPlugin::StreamOut(ostream &s)
 {
-	s<<m_Version<<endl;
+	s<<m_Version<<std::endl;
 	s<<m_Constant<<" ";
 	s<<(int)m_Operator<<" ";
 }

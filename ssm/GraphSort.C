@@ -14,7 +14,7 @@
  *  You should have received a copy of the GNU General Public License
  *  along with this program; if not, write to the Free Software
  *  Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA 02111-1307, USA.
-*/ 
+*/
 
 #include <iostream>
 #include "GraphSort.h"
@@ -32,10 +32,10 @@ GraphSort::~GraphSort()
 {
 }
 
-void GraphSort::Clear() 
-{ 
+void GraphSort::Clear()
+{
 	//m_Sorted.clear();
-	m_Graph.clear(); 
+	m_Graph.clear();
 }
 
 const list<int> &GraphSort::GetSortedList()
@@ -49,13 +49,13 @@ void GraphSort::Sort()
 }
 
 void GraphSort::TestSort()
-{	
+{
 	m_Sorted.clear();
 
 	list<int> Candidates;
-	
+
 	#ifdef GRAPHSORT_TRACE
-	cerr<<"finding seed candidates"<<endl;
+	std::cerr<<"finding seed candidates"<<std::endl;
 	#endif
 
 	for (map<int,Node>::iterator i=m_Graph.begin();
@@ -72,7 +72,7 @@ void GraphSort::TestSort()
 			i->second.IsCandidate=true;
 
 			#ifdef GRAPHSORT_TRACE
-			cerr<<i->first<<" is seed candidate"<<endl;
+			std::cerr<<i->first<<" is seed candidate"<<std::endl;
 			#endif
 		}
 		else
@@ -80,12 +80,12 @@ void GraphSort::TestSort()
 			i->second.IsCandidate = false;
 		}
 	}
-		
+
 	while (!Candidates.empty())
 	{
 		int NodeToSort;
 		bool FoundNodeToSort=false;
-			
+
 		// look for an ideal candidate
 		for (list<int>::iterator i = Candidates.begin();
 			 i!=Candidates.end() && !FoundNodeToSort; i++)
@@ -94,13 +94,13 @@ void GraphSort::TestSort()
 			{
 				NodeToSort=*i;
 				FoundNodeToSort=true;
-			
+
 				#ifdef GRAPHSORT_TRACE
-				cerr<<"sorted "<<NodeToSort<<" (ideal)"<<endl;
+				std::cerr<<"sorted "<<NodeToSort<<" (ideal)"<<std::endl;
 				#endif
 			}
 		}
-			
+
 		if (!FoundNodeToSort)
 		{
 			// The latest, ie closest to the outputs, feedback source is
@@ -109,16 +109,16 @@ void GraphSort::TestSort()
 			NodeToSort=*Candidates.begin();
 
 			#ifdef GRAPHSORT_TRACE
-			cerr<<"sorted "<<NodeToSort<<" (feedback)"<<endl;
+			std::cerr<<"sorted "<<NodeToSort<<" (feedback)"<<std::endl;
 			#endif
 		}
-			
+
 		// put the chosen candidate on the sort list
 		Candidates.remove(NodeToSort);
 		m_Sorted.push_back(NodeToSort);
 		m_Graph[NodeToSort].IsCandidate=false;
 		m_Graph[NodeToSort].IsSorted=true;
-			
+
 		// all nodes which fed the candidate...
 		for (list<int>::iterator i=m_Graph[NodeToSort].Inputs.begin();
 			 i!=m_Graph[NodeToSort].Inputs.end(); i++)
@@ -133,7 +133,7 @@ void GraphSort::TestSort()
 				m_Graph[*i].IsCandidate=true;
 
 				#ifdef GRAPHSORT_TRACE
-				cerr<<*i<<" is now a candidate"<<endl;
+				std::cerr<<*i<<" is now a candidate"<<std::endl;
 				#endif
 			}
 		}
@@ -141,21 +141,21 @@ void GraphSort::TestSort()
 
 	#ifdef GRAPHSORT_TRACE
 	for(list<int>::iterator i=m_Sorted.begin();
-		i!=m_Sorted.end(); i++) 
+		i!=m_Sorted.end(); i++)
 	{
-		cerr<<*i<<" ";
+		std::cerr<<*i<<" ";
 	}
-	cerr<<endl;
+	std::cerr<<std::endl;
 	#endif
 }
 
 void GraphSort::OrigSort()
-{	
+{
 	// walk back from all the roots
 	m_Sorted.clear();
 	list<int> RootNodes;
 	bool FoundRoot=false;
-	
+
 	for (map<int,Node>::iterator i=m_Graph.begin();
 		 i!=m_Graph.end(); i++)
 	{
@@ -166,7 +166,7 @@ void GraphSort::OrigSort()
 			RecursiveWalk(i->first);
 		}
 	}
-	
+
 	// no roots found - try looking for a terminal node and recursing from
 	// there, this makes circular graphs work.
 	if (!FoundRoot)
@@ -176,41 +176,41 @@ void GraphSort::OrigSort()
 		{
 			// if there are no outputs, this must be a root
 			if (i->second.IsTerminal)
-			{	
+			{
 				RecursiveWalk(i->first);
 			}
 		}
 	}
-	
+
 	#ifdef GRAPHSORT_TRACE
 	for(list<int>::iterator i=m_Sorted.begin();
-		i!=m_Sorted.end(); i++) 
+		i!=m_Sorted.end(); i++)
 	{
-		cerr<<*i<<" ";
+		std::cerr<<*i<<" ";
 	}
-	cerr<<endl;
+	std::cerr<<std::endl;
 	#endif
 }
 
 void GraphSort::RecursiveWalk(int node)
 {
-	// check it's not been logged already 
+	// check it's not been logged already
 	// (don't want to execute the node twice)
 	if(find(m_Sorted.begin(),m_Sorted.end(),node)==m_Sorted.end())
 	{
 		#ifdef GRAPHSORT_TRACE
-		//cerr<<"adding "<<node<<" to list"<<endl;
+		//std::cerr<<"adding "<<node<<" to list"<<std::endl;
 		#endif
-		m_Sorted.push_back(node);	
+		m_Sorted.push_back(node);
 	}
 	else
-	{	
+	{
 		#ifdef GRAPHSORT_TRACE
-		//cerr<<"Node "<<node<<" already logged, ending this path"<<endl;
+		//std::cerr<<"Node "<<node<<" already logged, ending this path"<<std::endl;
 		#endif
 		return;
 	}
-	
+
 	// branch back into the inputs
 	map<int,Node>::iterator i=m_Graph.find(node);
 	for(list<int>::iterator ii=i->second.Inputs.begin();
@@ -225,23 +225,23 @@ void GraphSort::Dump()
 	for (map<int,Node>::iterator i=m_Graph.begin();
 		 i!=m_Graph.end(); i++)
 	{
-		cerr<<"Node "<<i->first<<endl;
-		cerr<<"i=";
+		std::cerr<<"Node "<<i->first<<std::endl;
+		std::cerr<<"i=";
 		for (list<int>::iterator ii=i->second.Inputs.begin();
 			 ii!=i->second.Inputs.end(); ii++)
 		{
-			cerr<<*ii<<" ";
+			std::cerr<<*ii<<" ";
 		}
-		
-		cerr<<endl<<"o=";
-		
+
+		std::cerr<<std::endl<<"o=";
+
 		for (list<int>::iterator oi=i->second.Outputs.begin();
 			 oi!=i->second.Outputs.end(); oi++)
 		{
-			cerr<<*oi<<" ";
+			std::cerr<<*oi<<" ";
 		}
-		
-		cerr<<endl;cerr<<endl;
+
+		std::cerr<<std::endl;std::cerr<<std::endl;
 	}
 }
 
@@ -253,8 +253,8 @@ void GraphSort::AddConnection(int SID, bool STerminal, int DID, bool DTerminal)
 		Node newnode;
 		newnode.IsTerminal = STerminal;
 		m_Graph[SID]=newnode;
-		#ifdef GRAPHSORT_TRACE		
-		cerr<<"added "<<SID<<endl;
+		#ifdef GRAPHSORT_TRACE
+		std::cerr<<"added "<<SID<<std::endl;
 		#endif
 	}
 
@@ -265,13 +265,13 @@ void GraphSort::AddConnection(int SID, bool STerminal, int DID, bool DTerminal)
 		newnode.IsTerminal = DTerminal;
 		m_Graph[DID]=newnode;
 		#ifdef GRAPHSORT_TRACE
-		cerr<<"added "<<DID<<endl;
+		std::cerr<<"added "<<DID<<std::endl;
 		#endif
 	}
-	
+
 	m_Graph[SID].Outputs.push_back(DID);
 	m_Graph[DID].Inputs.push_back(SID);
-	
+
 	Sort();
 }
 
@@ -280,29 +280,29 @@ void GraphSort::RemoveConnection(int SID, int DID)
 	map<int,Node>::iterator si=m_Graph.find(SID);
 	if (si==m_Graph.end())
 	{
-		cerr<<"GraphSort::RemoveConnection - can't find source node"<<endl;
+		std::cerr<<"GraphSort::RemoveConnection - can't find source node"<<std::endl;
 	}
 
 	map<int,Node>::iterator di=m_Graph.find(DID);
 	if (di==m_Graph.end())
 	{
-		cerr<<"GraphSort::RemoveConnection - can't find dest node"<<endl;
+		std::cerr<<"GraphSort::RemoveConnection - can't find dest node"<<std::endl;
 	}
-	
+
 	list<int>::iterator soi = find(si->second.Outputs.begin(), si->second.Outputs.end(), DID);
-	if (soi==si->second.Outputs.end()) cerr<<"GraphSort::RemoveConnection - can't find soi"<<endl;
+	if (soi==si->second.Outputs.end()) std::cerr<<"GraphSort::RemoveConnection - can't find soi"<<std::endl;
 	else si->second.Outputs.erase(soi);
-	
+
 	list<int>::iterator dii = find(di->second.Inputs.begin(), di->second.Inputs.end(), SID);
-	if (dii==di->second.Inputs.end()) cerr<<"GraphSort::RemoveConnection - can't find dii"<<endl;
+	if (dii==di->second.Inputs.end()) std::cerr<<"GraphSort::RemoveConnection - can't find dii"<<std::endl;
 	else di->second.Inputs.erase(dii);
-	
+
 	// check to remove the nodes
 	if (si->second.Outputs.empty() && si->second.Inputs.empty())
 	{
 		m_Graph.erase(si);
 		#ifdef GRAPHSORT_TRACE
-		cerr<<"removed "<<SID<<endl;
+		std::cerr<<"removed "<<SID<<std::endl;
 		#endif
 	}
 
@@ -310,10 +310,10 @@ void GraphSort::RemoveConnection(int SID, int DID)
 	{
 		m_Graph.erase(di);
 		#ifdef GRAPHSORT_TRACE
-		cerr<<"removed "<<DID<<endl;
+		std::cerr<<"removed "<<DID<<std::endl;
 		#endif
 	}
 
 	Sort();
-}	
+}
 

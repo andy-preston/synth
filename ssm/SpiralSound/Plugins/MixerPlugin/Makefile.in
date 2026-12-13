@@ -39,29 +39,17 @@ mandir = @mandir@
 ####### Files
 
 HEADERS =	MixerPlugin.h \
-		MixerPluginGUI.h \
 		../SpiralPlugin.h \
-		../SpiralPluginGUI.h \
 		../../ChannelHandler.h \
 		../../Sample.h \
-		../Widgets/Fl_LED_Button.H \
-		../../../GUI/Widgets/SpiralGUI.H
 SOURCES =	MixerPlugin.C \
-		MixerPluginGUI.C \
 		../SpiralPlugin.C \
-		../SpiralPluginGUI.C \
 		../../ChannelHandler.C \
-		../../Sample.C \
-		../Widgets/Fl_LED_Button.cxx \
-		../../../GUI/Widgets/SpiralGUI.C
+		../../Sample.C
 OBJECTS =	MixerPlugin.o \
-		MixerPluginGUI.o \
 		../SpiralPlugin.o \
-		../SpiralPluginGUI.o \
 		../../ChannelHandler.o \
-		../../Sample.o \
-		../Widgets/Fl_LED_Button.o \
-		../../../GUI/Widgets/SpiralGUI.o
+		../../Sample.o
 INTERFACES =
 UICDECLS =
 UICIMPLS =

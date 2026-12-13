@@ -39,35 +39,20 @@ mandir = @mandir@
 ####### Files
 
 HEADERS =	LADSPAPlugin.h \
-		LADSPAPluginGUI.h \
 		../SpiralPlugin.h \
-		../SpiralPluginGUI.h \
 		../../ChannelHandler.h \
 		../../Sample.h \
-		LADSPAInfo.h \
-		../Widgets/Fl_Knob.H \
-		../Widgets/Fl_LED_Button.H \
-		../../../GUI/Widgets/SpiralGUI.H
+		LADSPAInfo.h
 SOURCES =	LADSPAPlugin.C \
-		LADSPAPluginGUI.C \
 		../SpiralPlugin.C \
-		../SpiralPluginGUI.C \
 		../../ChannelHandler.C \
 		../../Sample.C \
-		LADSPAInfo.C \
-		../Widgets/Fl_Knob.cxx \
-		../Widgets/Fl_LED_Button.cxx \
-		../../../GUI/Widgets/SpiralGUI.C
+		LADSPAInfo.C
 OBJECTS =	LADSPAPlugin.o \
-		LADSPAPluginGUI.o \
 		../SpiralPlugin.o \
-		../SpiralPluginGUI.o \
 		../../ChannelHandler.o \
 		../../Sample.o \
-		LADSPAInfo.o \
-		../Widgets/Fl_Knob.o \
-		../Widgets/Fl_LED_Button.o \
-		../../../GUI/Widgets/SpiralGUI.o
+		LADSPAInfo.o
 INTERFACES =
 UICDECLS =
 UICIMPLS =

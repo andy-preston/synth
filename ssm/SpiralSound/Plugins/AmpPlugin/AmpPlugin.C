@@ -67,13 +67,6 @@ PluginInfo &AmpPlugin::Initialise(const HostInfo *Host)
 	return SpiralPlugin::Initialise(Host);
 }
 
-SpiralGUIType *AmpPlugin::CreateGUI()
-{
-	return new AmpPluginGUI(m_PluginInfo.Width,
-							 m_PluginInfo.Height,
-							 this,m_AudioCH,m_HostInfo);
-}
-
 void AmpPlugin::Execute()
 {
 	float in;
@@ -84,7 +77,6 @@ void AmpPlugin::Execute()
 		in *= m_Gain+GetInput(1,n);
 		in += (-m_DC)+GetInput(2,n);
 		SetOutput(0,n,in);
-                //cerr << m_Gain << " ";
 	}
 }
 

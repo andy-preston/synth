@@ -67,13 +67,6 @@ PluginInfo &TrigPlugin::Initialise(const HostInfo *Host)
 	return SpiralPlugin::Initialise(Host);
 }
 
-SpiralGUIType *TrigPlugin::CreateGUI()
-{
-	return new TrigPluginGUI(m_PluginInfo.Width,
-						     m_PluginInfo.Height,
-							 this,m_AudioCH,m_HostInfo);
-}
-
 void TrigPlugin::Execute()
 {
 	float Freq=0, OldFreq=0;
@@ -109,7 +102,7 @@ void TrigPlugin::ExecuteCommands()
 
 void TrigPlugin::StreamOut(ostream &s)
 {
-	s<<m_Version<<endl;
+	s<<m_Version<<std::endl;
 	s<<(int)m_Operator<<" ";
 }
 

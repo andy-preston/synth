@@ -18,7 +18,6 @@
 
 #include "../SpiralPlugin.h"
 #include "../../RiffWav.h"
-#include <FL/Fl_Pixmap.H>
 
 #ifndef OutputPLUGIN
 #define OutputPLUGIN
@@ -76,7 +75,6 @@ public:
 	virtual ~OutputPlugin();
 
 	virtual PluginInfo& Initialise(const HostInfo *Host);
-	virtual SpiralGUIType*  CreateGUI();
 	virtual void 		Execute();
 	virtual bool         	Kill();
 	virtual void 		ExecuteCommands();

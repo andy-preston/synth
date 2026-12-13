@@ -1,46 +1,13 @@
-#############################################################################
-# Makefile for building SpiralSynthModular
-#############################################################################
-
-SHELL = @SHELL@
-
-####### Compiler, tools and options
-
 CC	=	gcc
 CXX	=	g++
-CFLAGS	=	@CFLAGS@
-CXXFLAGS=	@CXXFLAGS@
+CFLAGS	=
+CXXFLAGS=
 INCPATH	=
 LINK	=	g++
 LFLAGS	=
 LIBS	=  -lm -ldl -lpthread
 MOC     = moc
 UIC	=
-
-TAR	=	tar -cf
-GZIP	=	gzip -9f
-
-INSTALL = @INSTALL@
-
-###### Autoconf variables
-
-prefix = @prefix@
-exec_prefix = @exec_prefix@
-
-bindir = @bindir@
-sbindir = @sbindir@
-libexecdir = @libexecdir@
-datadir = @datadir@
-sysconfdir = @sysconfdir@
-sharedstatedir = @sharedstatedir@
-localstatedir = @localstatedir@
-libdir = @libdir@
-infodir = @infodir@
-mandir = @mandir@
-
-SpiralPlugins = $(libdir)/SpiralPlugins
-
-####### Files
 
 HEADERS =	SpiralSynthModular.h \
 		GraphSort.h \
@@ -97,7 +64,6 @@ SUBDIRS	=	@PLUGINLIST@
 
 ####### Build rules
 
-
 all: $(TARGET)
 	list='$(SUBDIRS)'; \
 	for subdir in $$list; do \
@@ -109,15 +75,6 @@ $(TARGET): $(UICDECLS) $(OBJECTS) $(OBJMOC)
 
 moc: $(SRCMOC)
 
-tmake: Makefile
-
-Makefile: SpiralSynthModular.pro
-	tmake SpiralSynthModular.pro -o Makefile
-
-dist:
-	$(TAR) SpiralSynthModular.tar SpiralSynthModular.pro $(SOURCES) $(HEADERS) $(INTERFACES) $(DIST)
-	$(GZIP) SpiralSynthModular.tar
-
 clean:
 	-rm -f $(OBJECTS) $(OBJMOC) $(SRCMOC) $(UICIMPLS) $(UICDECLS) $(TARGET)
 	-rm -f *~ core
@@ -125,24 +82,6 @@ clean:
 	for subdir in $$list; do \
 		(cd SpiralSound/Plugins/$$subdir ; make clean) \
 		done;
-
-install: spiralsynthmodular
-	$(INSTALL) spiralsynthmodular $(bindir)
-	$(INSTALL) -d $(SpiralPlugins)
-	list='$(SUBDIRS)'; \
-	for subdir in $$list; do \
-		(cd SpiralSound/Plugins/$$subdir ; make install) \
-		done;
-
-uninstall:
-	rm -f $(bindir)/spiralsynthmodular
-	rm -rf $(SpiralPlugins)
-
-####### Sub-libraries
-
-
-###### Combined headers
-
 
 ####### Compile
 

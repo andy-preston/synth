@@ -139,13 +139,6 @@ PluginInfo &MatrixPlugin::Initialise(const HostInfo *Host)
 	return Info;
 }
 
-SpiralGUIType *MatrixPlugin::CreateGUI()
-{
-	return new MatrixPluginGUI(m_PluginInfo.Width,
-								  	    m_PluginInfo.Height,
-										this,m_AudioCH,m_HostInfo);
-}
-
 void MatrixPlugin::Execute()
 {
 	for (int n=0; n<m_HostInfo->BUFSIZE; n++)
@@ -385,11 +378,11 @@ bool MatrixPlugin::CanTransposeUp()
 void MatrixPlugin::StreamOut(ostream &s)
 {
 	s<<m_Version<<" ";
-	s<<m_Current<<" "<<m_Time<<" "<<m_Step<<" "<<m_Loop<<" "<<m_NoteCut<<" "<<endl;
+	s<<m_Current<<" "<<m_Time<<" "<<m_Step<<" "<<m_Loop<<" "<<m_NoteCut<<" "<<std::endl;
 
 	for (int n=0; n<NUM_PATTERNS; n++)
 	{
-		s<<m_Matrix[n].Length<<" "<<m_Matrix[n].Speed<<" "<<m_Matrix[n].Octave<<endl;
+		s<<m_Matrix[n].Length<<" "<<m_Matrix[n].Speed<<" "<<m_Matrix[n].Octave<<std::endl;
 
 		for (int y=0; y<MATY; y++)
 		{
@@ -400,7 +393,7 @@ void MatrixPlugin::StreamOut(ostream &s)
 		}
 		s<<"-1 ";
 	}
-	s<<endl;
+	s<<std::endl;
 	for (int n=0; n<NUM_PATSEQ; n++)
 	{
 		s<<m_PatSeq[n]<<" ";

@@ -14,10 +14,8 @@
  *  You should have received a copy of the GNU General Public License
  *  along with this program; if not, write to the Free Software
  *  Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA 02111-1307, USA.
-*/ 
+*/
 
-#include <FL/Fl_Double_Window.h>
-#include <FL/Fl_Pixmap.h>
 #include <iostream>
 #include <vector>
 #include "Plugins/SpiralPlugin.h"
@@ -49,13 +47,13 @@ public:
 	const HostsideInfo* GetPlugin(PluginID ID);
 	bool                IsValid(PluginID ID);
 	int					GetIdByName(string Name);
-				   
+
 private:
 
 	PluginManager();
 	~PluginManager();
 	HostsideInfo *GetPlugin_i(PluginID ID);
-	
+
 	vector<HostsideInfo*> m_PluginVec;
 	static PluginManager *m_Singleton;
-};	
+};

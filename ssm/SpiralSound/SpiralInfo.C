@@ -19,8 +19,6 @@
 #include <iostream>
 #include <fstream>
 #include <stdlib.h>
-#include "FL/fl_draw.h"
-#include "FL/fl_message.h"
 #include "SpiralInfo.h"
 #include "../SpiralSynthPluginLocation.h"
 
@@ -38,30 +36,11 @@ int    SpiralInfo::FRAGCOUNT   = 8;
 int    SpiralInfo::SAMPLERATE  = 44100;
 long   SpiralInfo::MAXSAMPLE   = 32767;
 float  SpiralInfo::VALUECONV   = 1.0f/MAXSAMPLE;
-bool   SpiralInfo::WANTMIDI    = false;
 int    SpiralInfo::FILTERGRAN  = 50;
 string SpiralInfo::OUTPUTFILE  = "/dev/dsp";
 string SpiralInfo::MIDIFILE    = "/dev/midi";
 int    SpiralInfo::POLY        = 1;
 bool   SpiralInfo::USEPLUGINLIST = false;
-unsigned SpiralInfo::GUI_COLOUR = 179;
-unsigned SpiralInfo::SCOPE_BG_COLOUR = fl_rgb_color (20, 60, 20);
-unsigned SpiralInfo::SCOPE_FG_COLOUR = fl_rgb_color (100, 200, 100);
-unsigned SpiralInfo::SCOPE_SEL_COLOUR = FL_WHITE;
-unsigned SpiralInfo::SCOPE_IND_COLOUR = fl_rgb_color (203, 255, 0);
-unsigned SpiralInfo::SCOPE_MRK_COLOUR = fl_rgb_color (155, 155, 50);
-
-/*int SpiralInfo::GUICOL_Tool=179;
-int SpiralInfo::GUICOL_Button=181;
-int SpiralInfo::GUICOL_Canvas=181;
-int SpiralInfo::GUICOL_Device=181;
-int SpiralInfo::GUIDEVICE_Box=30;*/
-
-int SpiralInfo::GUICOL_Tool=48;
-int SpiralInfo::GUICOL_Button=42;
-int SpiralInfo::GUICOL_Canvas=50;
-int SpiralInfo::GUICOL_Device=52;
-int SpiralInfo::GUIDEVICE_Box=30;
 
 vector<string> SpiralInfo::PLUGINVEC;
 
@@ -87,7 +66,7 @@ m_Version(1)
 void SpiralInfo::LoadPrefs() {
      ifstream i (m_ResFileName.c_str());
      if (!i) {
-        cerr << "Creating " << m_ResFileName << endl;
+        std::cerr << "Creating " << m_ResFileName << std::endl;
         SavePrefs ();
         return;
      }
@@ -109,7 +88,6 @@ void SpiralInfo::StreamInPrefs (istream &s) {
      s >> temp >> temp >> FRAGSIZE;
      s >> temp >> temp >> FRAGCOUNT;
      s >> temp >> temp >> SAMPLERATE;
-     s >> temp >> temp >> WANTMIDI;
      s >> temp >> temp >> FILTERGRAN;
      s >> temp >> temp >> OUTPUTFILE;
      s >> temp >> temp >> MIDIFILE;
@@ -149,42 +127,28 @@ void SpiralInfo::StreamInPrefs (istream &s) {
 
 void SpiralInfo::StreamOutPrefs (ostream &s) {
      // These lines are from SpiralInfo
-     s << "SpiralSound resource file" << endl << endl;
-     s << "Version           = " << m_Version << endl;
-     s << "Locale            = " << LOCALE << endl;
-     s << "BufferSize        = " << BUFSIZE << endl;
-     s << "FragmentSize      = " << FRAGSIZE << endl;
-     s << "FragmentCount     = " << FRAGCOUNT << endl;
-     s << "Samplerate        = " << SAMPLERATE << endl;
-     s << "WantMidi          = " << WANTMIDI << endl;
-     s << "FilterGranularity = " << FILTERGRAN << endl;
-     s << "Output            = " << OUTPUTFILE << endl;
-     s << "Midi              = " << MIDIFILE << endl;
-     s << "UsePluginList     = " << USEPLUGINLIST << endl;
-     s << "Polyphony         = " << POLY << endl;
-     s << "GUIColour         = " << GUI_COLOUR << endl;
-     s << "ScopeBGColour     = " << SCOPE_BG_COLOUR << endl;
-     s << "ScopeFGColour     = " << SCOPE_FG_COLOUR << endl;
-     s << "ScopeSelColour    = " << SCOPE_SEL_COLOUR << endl;
-     s << "ScopeIndColour    = " << SCOPE_IND_COLOUR << endl;
-     s << "ScopeMrkColour    = " << SCOPE_MRK_COLOUR << endl;
-     s << endl << "SpiralSynthModular Info:" << endl << endl;
-     s << "ToolBoxColour     = " << GUICOL_Tool << endl;
-     s << "ButtonColour      = " << GUICOL_Button << endl;
-     s << "CanvasColour      = " << GUICOL_Canvas << endl;
-     s << "DeviceColour      = " << GUICOL_Device << endl;
-     s << "DeviceBoxType     = " << GUIDEVICE_Box << endl << endl;
-     s << "PluginPath        = " << PLUGIN_PATH << endl << endl;
-     s << "PluginList        = " << endl;
+     s << "SpiralSound resource file" << std::endl << std::endl;
+     s << "Version           = " << m_Version << std::endl;
+     s << "Locale            = " << LOCALE << std::endl;
+     s << "BufferSize        = " << BUFSIZE << std::endl;
+     s << "FragmentSize      = " << FRAGSIZE << std::endl;
+     s << "FragmentCount     = " << FRAGCOUNT << std::endl;
+     s << "Samplerate        = " << SAMPLERATE << std::endl;
+     s << "FilterGranularity = " << FILTERGRAN << std::endl;
+     s << "Output            = " << OUTPUTFILE << std::endl;
+     s << "UsePluginList     = " << USEPLUGINLIST << std::endl;
+     s << "Polyphony         = " << POLY << std::endl;
+     s << std::endl << "SpiralSynthModular Info:" << std::endl << std::endl;
+     s << "PluginPath        = " << PLUGIN_PATH << std::endl << std::endl;
+     s << "PluginList        = " << std::endl;
      for (vector<string>::iterator i=PLUGINVEC.begin(); i!=PLUGINVEC.end(); i++) {
-         s << *i << endl;
+         s << *i << std::endl;
      }
-     s << "end" << endl;
+     s << "end" << std::endl;
 }
 
 void SpiralInfo::Alert (string Text) {
-     // fl_message (Text.c_str());
-     cerr << "Spiral alert: " << Text << endl;
+     std::cerr << "Spiral alert: " << Text << std::endl;
 }
 
 void SpiralInfo::Log (string Text) {

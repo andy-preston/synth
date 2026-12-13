@@ -67,13 +67,6 @@ PluginInfo &BeatMatchPlugin::Initialise(const HostInfo *Host)
 	return SpiralPlugin::Initialise(Host);
 }
 
-SpiralGUIType *BeatMatchPlugin::CreateGUI()
-{
-	return new BeatMatchPluginGUI(m_PluginInfo.Width,
-						     m_PluginInfo.Height,
-							 this,m_AudioCH,m_HostInfo);
-}
-
 void BeatMatchPlugin::Execute()
 {
 	for (int n=0; n<m_HostInfo->BUFSIZE; n++)
@@ -128,7 +121,7 @@ void BeatMatchPlugin::ExecuteCommands()
 
 void BeatMatchPlugin::StreamOut(ostream &s)
 {
-	s<<m_Version<<endl;
+	s<<m_Version<<std::endl;
 	s<<m_Sensitivity<<" ";
 }
 

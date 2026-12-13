@@ -62,11 +62,6 @@ PluginInfo &SampleHoldPlugin::Initialise(const HostInfo *Host)
 	return Info;
 }
 
-SpiralGUIType *SampleHoldPlugin::CreateGUI()
-{
-	return NULL;
-}
-
 void SampleHoldPlugin::Execute()
 {
 	// Just copy the data through.

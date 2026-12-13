@@ -79,13 +79,6 @@ PluginInfo &MasherPlugin::Initialise(const HostInfo *Host)
 	return SpiralPlugin::Initialise(Host);
 }
 
-SpiralGUIType *MasherPlugin::CreateGUI()
-{
-	return new MasherPluginGUI(m_PluginInfo.Width,
-							 m_PluginInfo.Height,
-							 this,m_AudioCH,m_HostInfo);
-}
-
 void MixPitch(Sample &src, Sample &dst, int Pos, float Pitch)
 {
 	float n=0;

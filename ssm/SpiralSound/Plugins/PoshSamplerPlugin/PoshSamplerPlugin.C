@@ -161,13 +161,6 @@ PluginInfo &PoshSamplerPlugin::Initialise(const HostInfo *Host)
 	return SpiralPlugin::Initialise(Host);;
 }
 
-SpiralGUIType *PoshSamplerPlugin::CreateGUI()
-{
-	return new PoshSamplerPluginGUI(m_PluginInfo.Width,
-								  	    m_PluginInfo.Height,
-										this,m_AudioCH,m_HostInfo);
-}
-
 void PoshSamplerPlugin::Execute()
 {
 	static bool Pong=false;

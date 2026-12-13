@@ -61,10 +61,6 @@ PluginInfo &TransposePlugin::Initialise (const HostInfo *Host) {
     return SpiralPlugin::Initialise (Host);
 }
 
-SpiralGUIType *TransposePlugin::CreateGUI() {
-    return new TransposePluginGUI (m_PluginInfo.Width, m_PluginInfo.Height, this, m_AudioCH, m_HostInfo);
-}
-
 void TransposePlugin::Execute () {
      int Match [2];
      for (int n=0; n<m_HostInfo->BUFSIZE; n++) {
@@ -87,7 +83,7 @@ void TransposePlugin::Execute () {
 }
 
 void TransposePlugin::StreamOut (ostream &s) {
-     s << m_Version << endl;
+     s << m_Version << std::endl;
      s << m_Amount;
 }
 

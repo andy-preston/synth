@@ -14,10 +14,9 @@
  *  You should have received a copy of the GNU General Public License
  *  along with this program; if not, write to the Free Software
  *  Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA 02111-1307, USA.
-*/ 
+*/
 
 #include "../SpiralPlugin.h"
-#include <FL/Fl_Pixmap.H>
 
 #ifndef DelayPLUGIN
 #define DelayPLUGIN
@@ -27,25 +26,24 @@ class DelayPlugin : public SpiralPlugin
 public:
  	DelayPlugin();
 	virtual ~DelayPlugin();
-	
+
 	virtual PluginInfo &Initialise(const HostInfo *Host);
-	virtual SpiralGUIType *CreateGUI();
 	virtual void Execute();
 	virtual void StreamOut(std::ostream &s);
 	virtual void StreamIn(std::istream &s);
-	
+
    	float GetDelay()    { return m_Delay;    }
 	float GetMix() { return m_Mix; }
-	
+
 	void Randomise();
-	
+
 private:
 	float m_Delay;
 	float m_Mix;
 
 	float m_ReadHeadPos;
 	float m_WriteHeadPos;
-	
+
 	Sample m_Buffer;
 
 	friend std::istream &operator>>(std::istream &s, DelayPlugin &o);

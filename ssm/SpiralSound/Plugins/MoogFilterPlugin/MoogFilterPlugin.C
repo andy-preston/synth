@@ -86,13 +86,6 @@ PluginInfo &MoogFilterPlugin::Initialise(const HostInfo *Host)
 	return Info;
 }
 
-SpiralGUIType *MoogFilterPlugin::CreateGUI()
-{
-	return new MoogFilterPluginGUI(m_PluginInfo.Width,
-								  	    m_PluginInfo.Height,
-										this,m_AudioCH,m_HostInfo);
-}
-
 void MoogFilterPlugin::Execute()
 {
 	float in, Q;
@@ -105,7 +98,7 @@ void MoogFilterPlugin::Execute()
 	{
 		if (!m_Input[0] || m_Input[0]->IsEmpty())
 		{
-			cerr<<"moog early out"<<endl;
+			cerr<<"moog early out"<<std::endl;
 
 			m_Output[0]->Zero();
 			m_Output[1]->Zero();

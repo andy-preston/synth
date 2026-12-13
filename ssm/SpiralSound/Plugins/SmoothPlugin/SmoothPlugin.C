@@ -64,13 +64,6 @@ PluginInfo &SmoothPlugin::Initialise(const HostInfo *Host)
 	return SpiralPlugin::Initialise(Host);
 }
 
-SpiralGUIType *SmoothPlugin::CreateGUI()
-{
-	return new SmoothPluginGUI(m_PluginInfo.Width,
-								  	    m_PluginInfo.Height,
-										this,m_AudioCH,m_HostInfo);
-}
-
 void SmoothPlugin::Execute()
 {
 	float Value;
